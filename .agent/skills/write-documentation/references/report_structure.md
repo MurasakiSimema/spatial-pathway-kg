@@ -1,6 +1,6 @@
 # Report Structure Specification
 
-This guide specifies the exact structure, mandatory subsections, LaTeX table structures, and required content for each section of the DataScientia KG Report, based on `Documentation/Template_KG2026_report-pdf.pdf` and `AGENT.md`.
+This guide specifies the exact structure, mandatory subsections, LaTeX table structures, and required content for each section of the DataScientia KG Report, based on `Documentation/Template_KG2026_report-pdf.pdf` and the project instructions.
 
 > **All concrete values below (scenario texts, persona profiles, versions, URIs, counts, dates, pass rates) are format examples.** Replace them with what the phase deliverables and evaluation outputs actually contain; if something is not available, write a TODO marker (SKILL.md, Ground Rule 2).
 >

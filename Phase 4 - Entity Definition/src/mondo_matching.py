@@ -30,7 +30,7 @@ from collections import Counter, defaultdict
 
 from common import MONDO_FILE, PROCESSED
 
-# D14: values that are not diseases (5 from Phase 1, completed with the user on 2026-11-18, D26)
+# D14: values that are not diseases (5 from Phase 1, completed on 2026-11-18, D26)
 NON_DISEASE = {
     "Undefined", "Pan-cancer", "SARS-CoV-2 vaccine", "Mild fibrosis", "Hepatitis C virus",
     # ageing

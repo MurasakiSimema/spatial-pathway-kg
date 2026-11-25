@@ -1,6 +1,6 @@
 # Scientific Guidelines, Scope Boundaries & Phrasing Rules
 
-When authoring the project documentation report, the agent must strictly enforce the scientific boundaries, negative constraints, and precise biological terminology established in [AGENT.md](../../../../AGENT.md).
+When authoring the project documentation report, the agent must strictly enforce the scientific boundaries, negative constraints, and precise biological terminology established in the project instructions.
 
 ---
 

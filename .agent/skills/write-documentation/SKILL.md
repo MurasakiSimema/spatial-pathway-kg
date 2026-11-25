@@ -5,7 +5,7 @@ description: >-
   documentation for the Spatial Transcriptomics Knowledge Graph project using the LaTeX
   template in Documentation/ (knowdive-files/ and section/S1-S9, secA-Appendix, secB-Appendix).
   Use this skill whenever the user asks to write, draft, complete, review, or compile the
-  KG project documentation, academic report, or handover report based on AGENT.md,
+  KG project documentation, academic report, or handover report based on the project instructions,
   Template_KG2026_report-pdf.pdf, and project phase deliverables.
 ---
 
@@ -15,7 +15,7 @@ This skill provides the end-to-end runbook, guidelines, and automated verificati
 
 The documentation follows the **iTelos methodology** developed by the KnowDive / DataScientia group (University of Trento) and must strictly comply with:
 1. The **DataScientia KG Report Template** specification defined in [Template_KG2026_report-pdf.pdf](../../../Documentation/Template_KG2026_report-pdf.pdf).
-2. The project scope, technical rules, and scientific boundaries established in [AGENT.md](../../../AGENT.md).
+2. The project scope, technical rules, and scientific boundaries established in the project instructions.
 3. The LaTeX document structure in [Documentation/knowdive-files/main.tex](../../../Documentation/knowdive-files/main.tex) and [Documentation/section/](../../../Documentation/section/).
 
 **Example report.** [docs/5_example.pdf](../../../docs/5_example.pdf) is a report from the previous year (KG 2025, *Territory and Health Facilities*), written on the 2025 version of the template. Use it as a reference for **structure, level of detail and tone** (one subsection per activity, a table for every "how many initially / finally" question, an explicit reason for every change). Do **not** take content, values, namespaces, tools or metric definitions from it. Where it differs from the 2026 template, the 2026 template wins:
@@ -27,7 +27,7 @@ The documentation follows the **iTelos methodology** developed by the KnowDive /
 
 ## Ground Rules (read first)
 
-1. **One phase at a time.** The project is built one iTelos phase at a time (AGENT.md, Sections 1 and 12). Document only the phase(s) the user names, and only once that phase's deliverables exist in the repository. Do not draft sections for phases that have not been carried out yet.
+1. **One phase at a time.** The project is built one iTelos phase at a time (the project instructions, Sections 1 and 12). Document only the phase(s) the user names, and only once that phase's deliverables exist in the repository. Do not draft sections for phases that have not been carried out yet.
 
    | Completed phase | Sections to write |
    |---|---|
@@ -49,7 +49,7 @@ The documentation follows the **iTelos methodology** developed by the KnowDive /
 
 - **Section-by-Section Template Guide**: [report_structure.md](./references/report_structure.md) — Detailed requirements, required subsections, and LaTeX tables for Sections 1–9, Appendix A, and Appendix B.
 - **iTelos Methodology Mapping**: [itelos_methodology.md](./references/itelos_methodology.md) — How project repository phases (`Phase 1` to `Phase 4`, `Evaluation`, `Metadata`) map to report sections.
-- **Scientific Boundaries & Phrasing Cautions**: [scientific_guidelines.md](./references/scientific_guidelines.md) — Mandatory terminology, negative constraints, and phrasing dos and don'ts from `AGENT.md`.
+- **Scientific Boundaries & Phrasing Cautions**: [scientific_guidelines.md](./references/scientific_guidelines.md) — Mandatory terminology, negative constraints, and phrasing dos and don'ts from the project instructions.
 - **LaTeX Conventions & Compilation**: [latex_conventions.md](./references/latex_conventions.md) — Style guide for `knowdive.cls`, Arial fonts, tables, listings, citations, and XeLaTeX compilation.
 - **Appendix A Questionnaire Rubric**: [appendix_a_guide.md](./references/appendix_a_guide.md) — Scoring guide for the Common Frequency Scale (CFS) across all 6 phases.
 - **Helper Scripts**:
@@ -176,7 +176,7 @@ Guide: `docs/2_language_definition.pdf` (worked examples: Oncovirus KG'25, slide
 2. **Knowledge Layer Evaluation**: Ontological consistency, CQ coverage, schema validation. The Phase 5 questionnaire also lists coverage metrics (CQs vs dataset, dataset vs CQs, language-definition coverage, knowledge-definition coverage); the example report shows them as ratios such as |ETypes in CQs ∩ ETypes in datasets| / |ETypes in CQs|. Report them only if they were actually computed in `Evaluation/`, with their formula written out.
 3. **Data Layer Evaluation**:
    - Missing-value rate / source completeness table for raw vs processed datasets.
-   - Entity connectivity: Formula $\frac{\text{Connected Entities}}{\text{Total Entities}} \times 100\%$, reported overall and per eType. This is the project's operational definition (AGENT.md §10.3); it differs from the entity connectivity of the example report and must not be presented as the same metric.
+   - Entity connectivity: Formula $\frac{\text{Connected Entities}}{\text{Total Entities}} \times 100\%$, reported overall and per eType. This is the project's operational definition (the project instructions §10.3); it differs from the entity connectivity of the example report and must not be presented as the same metric.
 4. **Query Execution**:
    - Formal evaluation of SPARQL implementations for CQ1–CQ4.
    - Synthetic test graph results (positive, no-match, empty list handling) vs real-data smoke test results.

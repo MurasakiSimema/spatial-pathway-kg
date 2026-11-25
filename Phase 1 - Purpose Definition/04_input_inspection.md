@@ -235,7 +235,7 @@ The (`disease_category`, `disease`) pairs with `disease_category` ≠ `Normal`: 
 over **825,639 records**, with **1,065 distinct strings** (`Multiple cancer` appears under both
 `Cancer` and `Disease`). We recomputed these three numbers on `human_cell_marker.txt`.
 
-### First results (prototype from `EDIT.md`, to be recomputed in Phase 2)
+### First results (prototype to be recomputed in Phase 2)
 
 The prototype normalizes the strings (lower case, `tumour` → `tumor`, no possessive `'s`,
 `- _ , /` → space) and looks them up among the non-obsolete MONDO terms: label first, then
@@ -249,7 +249,7 @@ synonyms. If nothing is found, it tries again without the final part in parenthe
 | no match | 477 (44.7%) | 198,971 (24.1%) |
 
 The record counts add up to the 825,639 records above. We could not recompute the match
-counts in this phase: the prototype script stayed in a temporary folder of another session.
+counts in this phase.
 
 The unmatched strings are mostly metastases (e.g. `Lung cancer brain metastasis`, 71,314
 records), qualified diseases or stages that MONDO does not have, typos (e.g. `Uuveitis`), and

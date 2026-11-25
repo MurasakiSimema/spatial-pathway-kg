@@ -48,7 +48,7 @@ Traditional ontology and KG engineering often suffers from scope creep, semantic
 
 | Repository Directory | iTelos Phase | Report Section | Key Deliverables & Evidence |
 |:---|:---|:---|:---|
-| Project Root (`AGENT.md`, `README.md`) | Inception / Design | Section 1 (Intro) & Section 2 (Project Design) | Scope boundaries, Domain of Interest, literature citations (`KnowDivePubs.bib`), informal purpose. |
+| Project Root (`README.md`) | Inception / Design | Section 1 (Intro) & Section 2 (Project Design) | Scope boundaries, Domain of Interest, literature citations (`KnowDivePubs.bib`), informal purpose. |
 | `Phase 1 - Purpose Definition/` | Phase 1: Purpose Definition | Section 3 (`S3.tex`) | Scenarios, personas, CQs, informal labels table, Purpose ER model, data sources inspection. |
 | `Phase 2 - Language Definition/` | Phase 2: Language Definition | Section 4 (`S4.tex`) | Language terms, Language Resource Table (LRT), UKC alignment, symbol normalization scripts. |
 | `Phase 3 - Knowledge Definition/` | Phase 3: Knowledge Definition | Section 5 (`S5.tex`) | Composed teleology ontology atoms, Knowledge Teleontology alignment, data shape constraints. |
@@ -79,7 +79,7 @@ Traditional ontology and KG engineering often suffers from scope creep, semantic
   - Concept alignment, one term at a time, to the chosen Language Teleontology (UKC and/or reference ontologies): if the concept exists, align to it; if not, define a new concept in the right place of the hierarchy, with a custom ID and gloss.
   - Produce the Language Resource Table (ConceptID, Word-en, Gloss-en) and the language teleontology OWL file (Protégé).
 - **Data Layer**:
-  - Dataset filtering (drop elements not defined by an LRT concept), cleaning and formatting (column headings renamed to the language terms, value formats standardized to the datatype ranges, missing values handled), HGNC resolution and MONDO matching (AGENT.md §5.1, §4.5).
+  - Dataset filtering (drop elements not defined by an LRT concept), cleaning and formatting (column headings renamed to the language terms, value formats standardized to the datatype ranges, missing values handled), HGNC resolution and MONDO matching (the project instructions §5.1, §4.5).
 - **Evaluation**: Report initial vs final term counts and teleontology alignments.
 
 ### Phase 3: Knowledge Definition

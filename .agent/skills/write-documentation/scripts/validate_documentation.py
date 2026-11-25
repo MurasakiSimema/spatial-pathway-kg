@@ -5,7 +5,7 @@ validate_documentation.py
 Audits the LaTeX documentation in Documentation/ for:
 1. Presence of all required section files (S1-S9, secA-Appendix, secB-Appendix).
 2. Detection of unmodified template prompt text from Template_KG2026_report-pdf.pdf.
-3. Violation of scientific and methodological cautions (forbidden phrasing from AGENT.md).
+3. Violation of scientific and methodological cautions (forbidden phrasing from the project instructions).
 4. Completion of the Appendix A LLM questionnaire across all 6 phases.
 5. Verification of main.tex metadata (title, author, revision history).
 
@@ -37,7 +37,7 @@ TEMPLATE_PHRASES = [
     "which are the issues remained open at the end of the project ?"
 ]
 
-# Forbidden scientific phrasing from AGENT.md Section 14
+# Forbidden scientific phrasing from the project instructions Section 14
 FORBIDDEN_PHRASES = [
     (re.compile(r"pathway\s+is\s+active\s+in", re.IGNORECASE), "Claiming pathway is active in cell type"),
     (re.compile(r"proves?\s+cell\s+presence", re.IGNORECASE), "Claiming proof of cell presence"),
@@ -99,7 +99,7 @@ def check_sections(section_dir):
         for pattern, reason in FORBIDDEN_PHRASES:
             match = pattern.search(text)
             if match:
-                errors.append(f"{sec} violates AGENT.md scientific caution: {reason} (matched: '{match.group(0)}')")
+                errors.append(f"{sec} violates the project instructions scientific caution: {reason} (matched: '{match.group(0)}')")
 
     return errors, warnings
 
@@ -161,7 +161,7 @@ def main():
             print(f"  - {w}")
 
     if all_errors:
-        print("\n[X] ERRORS (Violations of AGENT.md or missing critical files):")
+        print("\n[X] ERRORS (Violations of the project instructions or missing critical files):")
         for err in all_errors:
             print(f"  - {err}")
         print("\nAudit status: FAILED (Resolve errors before final submission)")

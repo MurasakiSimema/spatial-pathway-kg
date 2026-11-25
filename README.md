@@ -21,12 +21,14 @@ This project builds an integrated, queryable Knowledge Graph to provide biologic
 
 ## ❓ Competency Questions
 
-The Knowledge Graph is engineered to answer four core competency questions:
+The Knowledge Graph is engineered to answer four core competency questions (refined into sub-questions in `Phase 1 - Purpose Definition/03_competency_questions.md`):
 
 1. **CQ1**: Which human genes are associated with each of the 50 MSigDB Hallmark biological pathways?
 2. **CQ2**: Which biological pathways contain a given human gene?
 3. **CQ3**: Which cell types have marker genes in common with the genes of a selected biological pathway?
 4. **CQ4**: Which genes are shared between pathways identified as *activated* and pathways identified as *suppressed* from an upstream spatial transcriptomics analysis?
+
+Sub-question **CQ3.4**, added with the Disease scope, restricts CQ3 to the cell types that CellMarker reports in a given disease (optionally including its MONDO subclasses).
 
 ---
 
@@ -37,7 +39,11 @@ The Knowledge Graph is engineered to answer four core competency questions:
 - **HGNC (HUGO Gene Nomenclature Committee)**: Authoritative resource for human gene symbols, identifiers, and normalization ([HGNC](https://www.genenames.org/)).
 - **MONDO (Mondo Disease Ontology)**: Reference ontology used to identify the diseases reported by CellMarker ([MONDO](http://purl.obolibrary.org/obo/mondo.owl)).
 
-Reference ontologies considered for conceptual grounding include the Gene Ontology (GO), Cell Ontology (CL), Pathway Ontology (PW), and OBO Foundry registries.
+Language resources used to align the terms of the language teleontology (Phase 2):
+- **UKC (Universal Knowledge Core)**: the KnowDive lexical resource, the first reference for every term ([UKC](https://ukc.datascientia.eu/)).
+- **NCI Thesaurus (NCIt)**, **Experimental Factor Ontology (EFO)**, **Relation Ontology (RO)** and **EDAM**: used only for the names of terms that have no fitting UKC concept; they provide no data to the KG.
+
+The **Cell Ontology (CL)** IDs are kept as reported by CellMarker. The other ontologies named in the proposal (GO, PW, DOID) and UBERON were considered but not adopted as data sources.
 
 ---
 
@@ -47,15 +53,21 @@ The project follows the **iTelos** Knowledge Graph engineering methodology devel
 
 ```text
 spatial-pathway-kg/
-├── docs/                                # Step-by-step PDF methodological guides
+├── docs/                                # Course PDF guides (project summary, Phases 1–3, example report)
 ├── Documentation/                       # Academic report (LaTeX) & KnowDive template
-├── Phase 1 - Purpose Definition/        # Scenarios, personas, CQs, and informal ER models
-├── Phase 2 - Language Definition/       # Language Resource Table (LRT), language teleontology, data cleaning
-├── Phase 3 - Knowledge Definition/      # Teleology ontology atoms & schema alignments
-├── Phase 4 - Entity Definition/         # Data ingestion, entity mapping, and RDF generation
+├── Phase 1 - Purpose Definition/        # Purpose, personas & scenarios, CQs, input inspection, concepts, ER model
+├── Phase 2 - Language Definition/       # Decisions, language terms, concept alignment, data layer,
+│                                        # Language Resource Table (CSV) & language teleontology (Turtle)
+├── Phase 3 - Knowledge Definition/      # Teleology (next phase)
+├── Phase 4 - Entity Definition/
+│   ├── data/raw/                        # Raw sources (not committed, see SOURCES.md)
+│   ├── data/processed/                  # Filtered and cleaned CSVs produced in Phase 2
+│   └── src/                             # Python scripts (HGNC resolution, dataset preparation,
+│                                        # MONDO matching, language teleontology) and tests
 ├── Evaluation/                          # Quantitative graph metrics & SPARQL CQ validation
 ├── Metadata/                            # Resource catalog metadata (DC Terms, VoID)
 ├── .agent/                              # Automated agent skills & helper workflows
+├── requirements.txt                     # Python dependencies
 └── README.md                            # Project overview and reference guide
 ```
 
@@ -63,4 +75,39 @@ spatial-pathway-kg/
 
 ## 📈 Project Status
 
-This project is currently in the definition and specification phase and is developed incrementally following the iTelos lifecycle. Pipeline scripts, RDF graphs, and validation metrics will be integrated into their respective phase directories as development advances.
+*Updated on 2026-11-25.*
+
+| Phase | Status |
+|---|---|
+| 1. Purpose Definition | ✅ Completed |
+| 2. Language Definition | ✅ Completed (knowledge layer and data layer) |
+| 3. Knowledge Definition | ⏳ Next |
+| 4. Entity Definition | ⬜ Not started (the data-layer scripts of Phase 2 already live in its `src/` folder) |
+| 5. Evaluation & Metadata | ⬜ Not started |
+
+**Processed data after Phase 2** (`Phase 4 - Entity Definition/data/processed/`):
+
+| Element | Count |
+|---|---|
+| Gene (HGNC) | 26,893 |
+| Pathway (MSigDB Hallmark) | 50 |
+| CellType (CellMarker 3.0) | 12,460 |
+| Disease (MONDO) | 517 |
+| *participates in* (gene → pathway) | 7,321 |
+| *is marker for* (gene → cell type) | 873,776 (101,897 reported, 771,879 predicted) |
+| *observed in* (cell type → disease) | 10,254 |
+
+### Reproducing the processed data
+
+The raw files are listed in `Phase 4 - Entity Definition/data/raw/SOURCES.md`. With Python and the packages in `requirements.txt`, run from the repository root:
+
+```text
+python "Phase 4 - Entity Definition/src/hgnc_resolution.py"
+python "Phase 4 - Entity Definition/src/prepare_msigdb.py"
+python "Phase 4 - Entity Definition/src/prepare_cellmarker.py"
+python "Phase 4 - Entity Definition/src/prepare_genes.py"
+python "Phase 4 - Entity Definition/src/mondo_matching.py"
+python "Phase 4 - Entity Definition/src/build_language_teleontology.py"
+```
+
+The RDF graphs, the SPARQL validation of the CQs and the graph metrics will be added in the next phases.
