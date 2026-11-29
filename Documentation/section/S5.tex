@@ -1,32 +1,245 @@
 \section{Knowledge Definition}
-This section is dedicated to the description of the Knowledge Definition phase. Like in the previous section, it aims to describe the different sub activities performed by all the team members, as well as the phase outcomes produced. The knowledge definition sub activities include:
-\begin{itemize}
-    \item The activities aim at defining the knowledge structure of the information, using the language terms, to be considered to satisfy the project purpose. More in details, the producer process, in this phase, aims at defining the knowledge structure for each dataset to be formalize, singularly. The data within such datasets, are then aligned with the structure d knowledge.
-    
-    \begin{itemize}
-        \item Knowledge layer:
-        \begin{itemize}
-            \item Teleology definition: You are provided with fragments of ontologies (also known as atoms). You need to compose relevant fragments together to model the Teleology. Notice, in very specific aspects of your purpose, you might have to enrich the ontology fragments or, in extreme cases, create the fragment from scratch.
-            \item Knowledge Teleontology alignment: given the teleology, align the etype, object properties and data properties to their parents in the provided Knowledge Teleontology. In specific cases of your purpose, you might need to enrich and extend the Knowledge Teleontology with free etypes and free properties.
-        \end{itemize}
-        \item Data layer:
-        \begin{itemize}
-            \item Dataset cleaning and formatting following the shape (etype, object properties and data properties) of the knowledge layer.
-        \end{itemize}
-    \end{itemize}
-\end{itemize}
+\label{sec:knowledge}
 
-\noindent The report of the work done during this phase of the methodology, has to includes also the description of the  different choices made, with their strong and weak points. In other words the report should provide to the reader, a clear description of the reasoning conducted by all the different team members.
+This section reports the third iTelos phase. Its input is the language of Section~\ref{sec:language}: the Language Resource Table, the language teleontology and the processed datasets. Its output is the knowledge structure of the KG: a formal OWL teleology in which every entity type has a place in a class hierarchy, every object property has a domain and a range, and every data property has a domain and an XML Schema datatype; together with the rules that turn each row of the processed data into instances of this structure. Before starting, we took six decisions (K1--K6, Table~\ref{tab:k-decisions}); four of them close questions that Phase~1 had left open (O2, O4, O5, O8). The design material is in the folder \texttt{Phase 3 - Knowledge Definition/}; the scripts are in \texttt{Phase 4 - Entity Definition/src/}.
 
-\noident \textbf{Qualitative Evaluation:} A detailed description of the Knowledge layer evaluation over the knowledge layer of the KG -
-\begin{itemize}
-    \item How many etypes initially considered? How many etypes finally considered? How many etypes composed from the provided reference ontology fragments for modelling the Teleology? How many etypes could be aligned to the  knowledge teleontology? report each etype level details in a table.
-    \item How many object properties initially considered in the teleology? How many object properties finally considered? How many object properties could be aligned to the knowledge teleontology? report each object property details in a table.
-    \item How many data properties initially considered in the teleology? How many data properties finally considered?  How many data property could be aligned to the knowledge teleontology? report each data property term details in a table.
-    \item If valid, how was the knowledge teleontology enriched/adapted? report element level details in a table.
-    \item Did you have to return to change something in the Purpose Definition and/or Language Definition phase? If yes, report here.
-    \item If valid, report dataset-level formatting and transformations done in this phase?
-    \item Any remarks on LLM usage
-\end{itemize}
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|l|X|}
+\hline
+\textbf{ID} & \textbf{Question} & \textbf{Decision} \\ \hline
+K1 & Class hierarchy & Flat: the four ETypes are direct subclasses of \texttt{owl:Thing}, pairwise disjoint. They share no property, so a superclass would add nothing. \\ \hline
+K2 & Link from a Disease to MONDO (O8) & \texttt{rdfs:seeAlso}. The match was made on the CellMarker string, so the link is a reference, not a statement of identity (\texttt{owl:sameAs} and \texttt{skos:exactMatch} are not used). \\ \hline
+K3 & Disease class and the MONDO root (O5) & Only an annotation: \texttt{tpkg:Disease rdfs:seeAlso obo:MONDO\_0000001}. The class keeps its UKC alignment; no external class enters the hierarchy. \\ \hline
+K4 & Instance URIs (O2, O4) & Base \texttt{http://knowdive.disi.unitn.it/tpkg/}, separate from the namespace of the terms, with one path per EType and readable keys (Section~\ref{sec:uri-policy}). \\ \hline
+K5 & Link from a Gene to HGNC & The gene page of the HGNC site, built from the full HGNC ID. \\ \hline
+K6 & Property characteristics and restrictions & None: only domains, ranges, datatypes, \texttt{rdfs:subPropertyOf} and the disjointness of the classes. \\ \hline
+\end{tabularx}
+\caption{Decisions taken before starting the Knowledge Definition}
+\label{tab:k-decisions}
+\end{table}
 
-\noident \textbf{Answer phase specific LLM questionnaire in the appendix A}
+\subsection{Knowledge Layer}
+
+\subsubsection{Teleology Definition}
+
+The guide describes the teleology as composed of small ontology fragments (atoms), either provided or produced. No ready-made fragments exist for our domain, so we produced one fragment per entity type from the language teleontology of Phase~2: the class, its data properties and the object properties that leave from it. Composing the four fragments gives the teleology. Following the kTelos process, we placed the entity types in an IS-A hierarchy, gave each object property a domain and a range entity type, and gave each data property a domain entity type and a datatype.
+
+\noindent\textbf{Entity types.} \texttt{tpkg:Gene}, \texttt{tpkg:Pathway}, \texttt{tpkg:CellType} and \texttt{tpkg:Disease} are direct subclasses of \texttt{owl:Thing} (K1), as in the Health Facilities example. We considered a superclass: the guide suggests one when several entity types share significant properties (like \emph{HealthFacility}, whose subclasses all have an address and coordinates), and advises against it when they share only incidental ones (the Oncovirus project has no \emph{Protein} superclass). In our model every data property belongs to one entity type only and no object property has two possible domains, so a superclass would have no property to carry. The four classes are declared pairwise disjoint (\texttt{owl:AllDisjointClasses}): no resource can be both a gene and a pathway, or a cell type and a disease.
+
+\noindent\textbf{Object properties.} Every property goes from the entity type the competency questions start from to the one they reach: gene $\rightarrow$ pathway (\texttt{participatesIn}), gene $\rightarrow$ cell type (\texttt{isMarkerFor} and its two sub-properties), cell type $\rightarrow$ disease (\texttt{observedIn}). No inverse properties are declared, since SPARQL can follow a property in both directions. As in both examples of the guide, no characteristics (Functional, Transitive, Symmetric, \dots) and no class restrictions are set (K6). The two sub-properties of \texttt{isMarkerFor} are written in the data together with their parent (Phase~1, D17), so the queries do not depend on a reasoner.
+
+\noindent\textbf{Data properties.} Each of the 15 data properties has the entity type that owns it as domain and an XML Schema datatype as range: \texttt{xsd:anyURI} for the source URL of a pathway, \texttt{xsd:string} for all the others, which are identifiers, symbols, names and CellMarker categories. \texttt{rdfs:label} is reused for the names of the instances; in OWL it is an annotation property, so it is not redeclared.
+
+\noindent\textbf{Annotations.} Every class and property has an IRI in the namespace \texttt{http://knowdive.disi.unitn.it/etype\#} (prefix \texttt{tpkg:}), an English \texttt{rdfs:label}, a definition (\texttt{rdfs:comment} with the gloss of the Language Resource Table followed by the concept ID), the concept ID alone (\texttt{dcterms:identifier}), the source of the definition (\texttt{dcterms:source}), \texttt{rdfs:isDefinedBy} pointing to our ontology and, when the concept has an IRI, \texttt{rdfs:seeAlso} pointing to it. This follows the guide: each class has an IRI, a label, a definition and a source annotation.
+
+\noindent\textbf{Teleology file.} The teleology is written in \texttt{tpkg\_knowledge\_teleology.ttl} (OWL in Turtle, loadable in Prot\'eg\'e). Like the language teleontology, it is generated by a script from the Language Resource Table, so the two can never disagree. It contains 4 classes, 5 object properties, 15 data properties, 47 logical axioms (4 \texttt{rdfs:subClassOf}, 20 domains, 20 ranges, 2 \texttt{rdfs:subPropertyOf}, 1 disjointness axiom) and 223 triples in total. Figure~\ref{fig:teleology} shows its entity types and object properties.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+    et/.style={draw, fill=ltloEtype, rounded corners, minimum width=2.1cm, minimum height=0.7cm},
+    rel/.style={->, thick},
+    lab/.style={fill=ltloRel, inner sep=1.5pt, align=center}]
+  \node[draw, rounded corners, minimum width=2.1cm, minimum height=0.6cm] (thing) at (6.3,2.8) {\textbf{owl:Thing}};
+  \node[et] (pw) at (0,0) {\textbf{Pathway}};
+  \node[et] (gene) at (4.2,0) {\textbf{Gene}};
+  \node[et] (ct) at (8.4,0) {\textbf{CellType}};
+  \node[et] (dis) at (12.6,0) {\textbf{Disease}};
+  \foreach \n in {pw, gene, ct, dis} \draw[dashed, ->, gray] (\n.north) -- (thing.south);
+  \draw[rel] (gene) -- node[lab, below=4pt] {participatesIn} (pw);
+  \draw[rel] (gene) -- node[lab, below=4pt] {isMarkerFor\\ \scriptsize sub-properties:\\ \scriptsize isReportedMarkerFor,\\ \scriptsize isPredictedMarkerFor} (ct);
+  \draw[rel] (ct) -- node[lab, below=4pt] {observedIn} (dis);
+\end{tikzpicture}
+\caption{The knowledge teleology: entity types (blue; dashed arrows = \texttt{rdfs:subClassOf owl:Thing}; pairwise disjoint) and object properties (red, from domain to range)}
+\label{fig:teleology}
+\end{figure}
+
+\subsubsection{Knowledge Teleontology Alignment}
+
+The guide obtains the teleology in three steps: the purpose (the informal ER model) is formalized in OWL; its entity types are aligned to the general entity types of a knowledge teleontology; then only the leaf entity types that have data are kept, the more general ones are dropped, and their properties are moved down to the leaves.
+
+We formalized the ER model of Phase~1 (Section~3) and aligned it to the domain language of Phase~2, which is our knowledge teleontology: its terms are aligned to the UKC and, where the UKC had no fitting concept, to the reference ontologies. The alignment is kept in the annotations of each term (Table~\ref{tab:kt-etypes}). Since the hierarchy is flat (K1), the four entity types are already leaves and all of them have data: no entity type is dropped and no property has to be moved down. \textbf{The teleology therefore coincides with the formalized knowledge teleontology}, and one file holds both. Table~\ref{tab:er-to-teleology} shows how the ER model becomes the teleology.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{|X|X|}
+\hline
+\textbf{Purpose ER model (Phase 1)} & \textbf{Teleology (Phase 3)} \\ \hline
+Entity types Gene, Pathway, CellType, Disease & 4 classes under \texttt{owl:Thing}, pairwise disjoint \\ \hline
+Relations \emph{participates in}, \emph{is marker for} (with its two sub-relations), \emph{observed in} & 5 object properties with domain, range and parent property \\ \hline
+Identifying and descriptive attributes & 15 data properties with domain and datatype, plus \texttt{rdfs:label} \\ \hline
+\end{tabularx}
+\caption{From the Purpose ER model to the teleology}
+\label{tab:er-to-teleology}
+\end{table}
+
+For the Disease class we also considered the MONDO root (\texttt{MONDO:0000001}, \emph{disease}), since every Disease instance is a MONDO term (Phase~1, D15). Declaring \texttt{tpkg:Disease} a subclass of it would bring an external class into our hierarchy; we kept it as an annotation only (K3), next to the UKC alignment.
+
+\subsection{Data Layer}
+
+\subsubsection{Dataset alignment}
+
+The guide asks to align the datasets cleaned and formatted in Phase~2 with the modelling choices of the teleology. Since the processed files already use the final language terms as column names, each column maps directly to one property (Table~\ref{tab:dataset-alignment}). Cells with several values use \texttt{|} as separator, and each value becomes one triple. The mapping is written once, as one function per entity type and per relation (\texttt{kg\_mapping.py}), and will be used to build the KG in Phase~4.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|X|X|}
+\hline
+\textbf{File} & \textbf{Columns} & \textbf{Teleology} \\ \hline
+\texttt{genes.csv} & \texttt{hgncId}, \texttt{approvedSymbol}, \texttt{approvedName}, \texttt{sourceSymbol} (several values), \texttt{hgncResolutionMethod} & Gene: URI from \texttt{hgncId}; one data property per column; \texttt{rdfs:label} = approved symbol; link to HGNC \\ \hline
+\texttt{pathways.csv} & \texttt{hallmarkId}, \texttt{label}, \texttt{sourceUrl} & Pathway: URI from \texttt{hallmarkId}; \texttt{rdfs:label}; \texttt{sourceUrl} as \texttt{xsd:anyURI} \\ \hline
+\texttt{cell\_types.csv} & \texttt{cellName}, \texttt{tissueClass}, \texttt{diseaseCategory} (key), \texttt{tissueType}, \texttt{cellNameClass}, \texttt{cellOntologyId} (several values) & CellType: URI from the three key columns; \texttt{rdfs:label} = ``cellName (tissueClass, diseaseCategory)''; one Cell Ontology link per CL ID \\ \hline
+\texttt{diseases.csv} & \texttt{mondoId}, \texttt{label}, \texttt{sourceDiseaseName} (several values) & Disease: URI from \texttt{mondoId}; \texttt{rdfs:label} = MONDO label; link to MONDO \\ \hline
+\texttt{pathway\_gene.csv} & \texttt{hgncId}, \texttt{hallmarkId} & Gene \texttt{participatesIn} Pathway \\ \hline
+\texttt{cell\_type\_gene.csv} & \texttt{hgncId}, cell type key, \texttt{markerKind} & Gene \texttt{isMarkerFor} CellType, plus \texttt{isReportedMarkerFor} or \texttt{isPredictedMarkerFor} \\ \hline
+\texttt{cell\_type\_disease.csv} & cell type key, \texttt{mondoId} & CellType \texttt{observedIn} Disease \\ \hline
+\end{tabularx}
+\caption{Alignment of the processed datasets with the teleology}
+\label{tab:dataset-alignment}
+\end{table}
+
+The other columns (for example the record counts and the \texttt{inKg} flags) and the other processed files (the HGNC resolution table, the MONDO matching table, the list of merged disease strings) are audit tables: they document how the data were obtained but are not mapped to the KG.
+
+\subsubsection{URI policy}
+\label{sec:uri-policy}
+
+Terms and instances live in two namespaces: the terms in \texttt{http://knowdive.disi.unitn.it/etype\#} (Phase~2, L2), the instances under \texttt{http://knowdive.disi.unitn.it/tpkg/} (K4). In this way the schema can be loaded without the data. Every instance URI is built from a stable source identifier, never from a label: gene symbols, for example, can be renamed by HGNC, while HGNC IDs do not change. Before a URI is built, the identifier is checked against its expected format, and a malformed or empty identifier stops the build instead of producing an empty URI segment (Table~\ref{tab:uri-policy}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|l|X|}
+\hline
+\textbf{EType} & \textbf{Identity key} & \textbf{URI (after \texttt{http://knowdive.disi.unitn.it/tpkg/})} \\ \hline
+Gene & HGNC ID & \texttt{gene/HGNC\_11998} \\ \hline
+Pathway & Hallmark identifier & \texttt{pathway/HALLMARK\_HYPOXIA} \\ \hline
+CellType & cell name, tissue class, disease category & \texttt{celltype/B\%20cell\_\_Male\%20gonad\_\_Normal} \\ \hline
+Disease & MONDO ID & \texttt{disease/MONDO\_0005350} \\ \hline
+\end{tabularx}
+\caption{Instance URIs (examples)}
+\label{tab:uri-policy}
+\end{table}
+
+The CellType is the only entity type without a source identifier: it is qualified by its context (Phase~1, D5), so its URI is built from its three key fields. Each field is percent-encoded and the three are joined by \texttt{\_\_}; the underscore itself is also encoded inside a field, so the separator can never appear in a field and two different keys can never give the same URI. The key can also be read back from the URI.
+
+\noindent\textbf{External links.} Every Gene has an \texttt{rdfs:seeAlso} link to its page on the HGNC site (\texttt{https://www.genenames.org/data/gene-symbol-report/hgnc\_id/HGNC:11998}), every CellType one link per Cell Ontology ID (\texttt{http://purl.obolibrary.org/obo/CL\_...}), and every Disease one link to its MONDO term (\texttt{http://purl.obolibrary.org/obo/MONDO\_...}). A link is built only from an identifier that passed its format check. These links are references, not statements of identity: in particular, a CL term is a general cell type, while our CellType is a cell type in a given tissue and health context. The Pathway needs no link, because its MSigDB page is already stored as \texttt{sourceUrl}.
+
+\noindent\textbf{Dataset resource.} The KG as a whole is described by one resource, \texttt{http://knowdive.disi.unitn.it/tpkg/dataset}, typed \texttt{void:Dataset}, which will carry the Dublin Core and VoID metadata (Section~8).
+
+\subsubsection{Test graph and checks}
+
+To check that the processed data fit the teleology, we built a small test graph with the same mapping functions, from a fixed sample of real rows (the first two Hallmark pathways, two cell types observed in a disease and with marker genes in those pathways, one of them with a reported marker and one with predicted markers only, their shared genes and their diseases). It has 5 genes, 2 pathways, 2 cell types, 2 diseases, 5 \texttt{participatesIn}, 5 \texttt{isMarkerFor} (1 reported, 4 predicted) and 2 \texttt{observedIn} links, 102 triples in total. It is not the KG, which is built in Phase~4.
+
+A validation script ran 33 checks, all passed (Table~\ref{tab:k-checks}); a unit test suite of 11 tests covers the URI rules and the mapping.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|X|c|}
+\hline
+\textbf{Group} & \textbf{What is checked} & \textbf{Passed} \\ \hline
+Teleology & Same terms as the language teleontology and the Language Resource Table; every term has label, definition, concept ID, source and \texttt{rdfs:isDefinedBy}; classes directly under \texttt{owl:Thing} and pairwise disjoint; one domain and one range per property; the two sub-properties; no restrictions, cardinalities or characteristics; no instances & 13/13 \\ \hline
+Test graph & One entity type per instance; URIs follow the policy; every triple respects domain, range and datatype; every instance has a label; every \texttt{isMarkerFor} link has exactly one sub-property and vice versa; link formats; URIs agree with the identifier properties & 7/7 \\ \hline
+URI policy on all processed keys & 26,893 genes, 50 pathways, 12,632 cell types, 517 diseases: a valid URI for every key, no collisions, the same URIs on a second run, CellType keys readable back & 13/13 \\ \hline
+\end{tabularx}
+\caption{Checks of the Knowledge Definition}
+\label{tab:k-checks}
+\end{table}
+
+The 12,632 cell types include the 172 rows of \texttt{cell\_types.csv} that will not enter the KG, so that their keys are checked too.
+
+\subsection{Qualitative Evaluation}
+
+\noindent\textbf{Entity types.} Initially considered: 4. Finally considered: 4. Composed from ontology fragments: 4, all produced by us from the language teleontology (no ready-made fragments exist for this domain). Aligned to the knowledge teleontology: 4 (Table~\ref{tab:kt-etypes}).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{|l|c|c|l|X|}
+\hline
+\textbf{EType} & \textbf{Initially?} & \textbf{Finally?} & \textbf{Parent} & \textbf{Alignment (annotations)} \\ \hline
+\texttt{tpkg:Gene} & Yes & Yes & \texttt{owl:Thing} & UKC-29340 \emph{gene} \\ \hline
+\texttt{tpkg:Pathway} & Yes & Yes & \texttt{owl:Thing} & NCIT:C54214 \emph{Pathway} \\ \hline
+\texttt{tpkg:CellType} & Yes & Yes & \texttt{owl:Thing} & EFO:0000324 \emph{cell type} \\ \hline
+\texttt{tpkg:Disease} & Yes & Yes & \texttt{owl:Thing} & UKC-67092 \emph{disease}; \texttt{rdfs:seeAlso} MONDO:0000001 \\ \hline
+\end{tabularx}
+\caption{Entity types of the teleology}
+\label{tab:kt-etypes}
+\end{table}
+
+\noindent\textbf{Object properties.} Initially considered: 5. Finally considered: 5. Aligned to the knowledge teleontology: 5, two of them to an existing Relation Ontology concept and three to new project concepts (Table~\ref{tab:kt-oprops}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|l|l|l|X|}
+\hline
+\textbf{Property} & \textbf{Domain} & \textbf{Range} & \textbf{Parent} & \textbf{Alignment} \\ \hline
+\texttt{tpkg:participatesIn} & Gene & Pathway & -- & RO:0000056 \\ \hline
+\texttt{tpkg:isMarkerFor} & Gene & CellType & -- & RO:0002607 \\ \hline
+\texttt{tpkg:isReportedMarkerFor} & Gene & CellType & \texttt{tpkg:isMarkerFor} & New: TPKG26-01 \\ \hline
+\texttt{tpkg:isPredictedMarkerFor} & Gene & CellType & \texttt{tpkg:isMarkerFor} & New: TPKG26-02 \\ \hline
+\texttt{tpkg:observedIn} & CellType & Disease & -- & New: TPKG26-03 \\ \hline
+\end{tabularx}
+\caption{Object properties of the teleology}
+\label{tab:kt-oprops}
+\end{table}
+
+\noindent\textbf{Data properties.} Initially considered: 15 (plus \texttt{rdfs:label}, reused). Finally considered: 15. Aligned to the knowledge teleontology: 15, eleven of them to an existing concept and four to new project concepts (Table~\ref{tab:kt-dprops}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|l|l|X|}
+\hline
+\textbf{EType} & \textbf{Property} & \textbf{Datatype} & \textbf{Alignment} \\ \hline
+Gene & \texttt{tpkg:hgncId} & \texttt{xsd:string} & EDAM:data\_2298 \\ \hline
+Gene & \texttt{tpkg:approvedSymbol} & \texttt{xsd:string} & NCIT:C43568 \\ \hline
+Gene & \texttt{tpkg:approvedName} & \texttt{xsd:string} & EDAM:data\_2299 \\ \hline
+Gene & \texttt{tpkg:sourceSymbol} & \texttt{xsd:string} & EDAM:data\_1026 \\ \hline
+Gene & \texttt{tpkg:hgncResolutionMethod} & \texttt{xsd:string} & New: TPKG26-04 \\ \hline
+Pathway & \texttt{tpkg:hallmarkId} & \texttt{xsd:string} & EDAM:data\_1082 \\ \hline
+Pathway & \texttt{tpkg:sourceUrl} & \texttt{xsd:anyURI} & EDAM:data\_1052 \\ \hline
+CellType & \texttt{tpkg:cellName} & \texttt{xsd:string} & EDAM:data\_2892 \\ \hline
+CellType & \texttt{tpkg:tissueClass} & \texttt{xsd:string} & New: TPKG26-05 \\ \hline
+CellType & \texttt{tpkg:diseaseCategory} & \texttt{xsd:string} & New: TPKG26-06 \\ \hline
+CellType & \texttt{tpkg:tissueType} & \texttt{xsd:string} & UKC-28479 \\ \hline
+CellType & \texttt{tpkg:cellNameClass} & \texttt{xsd:string} & New: TPKG26-07 \\ \hline
+CellType & \texttt{tpkg:cellOntologyId} & \texttt{xsd:string} & EDAM:data\_3238 \\ \hline
+Disease & \texttt{tpkg:mondoId} & \texttt{xsd:string} & EDAM:data\_3667 \\ \hline
+Disease & \texttt{tpkg:sourceDiseaseName} & \texttt{xsd:string} & EDAM:data\_3668 \\ \hline
+\end{tabularx}
+\caption{Data properties of the teleology}
+\label{tab:kt-dprops}
+\end{table}
+
+\noindent\textbf{Enrichment of the knowledge teleontology.} No new concept was added in this phase: the seven project concepts (TPKG26-01 to TPKG26-07) were already defined in Phase~2 (Table~\ref{tab:enrichment}). The knowledge layer was adapted by adding the elements of Table~\ref{tab:kt-enrichment}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|X|}
+\hline
+\textbf{Element} & \textbf{Reason} \\ \hline
+4 $\times$ \texttt{rdfs:subClassOf owl:Thing} & Place the entity types in the IS-A hierarchy (K1) \\ \hline
+\texttt{owl:AllDisjointClasses} of the 4 classes & Sibling classes are mutually exclusive \\ \hline
+\texttt{dcterms:identifier}, \texttt{dcterms:source}, \texttt{rdfs:isDefinedBy} on every term & Concept ID and source annotation asked by the guide \\ \hline
+\texttt{tpkg:Disease rdfs:seeAlso obo:MONDO\_0000001} & Reference to the MONDO root without importing it (K3) \\ \hline
+\end{tabularx}
+\caption{Elements added to the knowledge layer}
+\label{tab:kt-enrichment}
+\end{table}
+
+Strong and weak points of the main choices: the flat hierarchy keeps the model small and the queries simple, but it gives a reasoner little to infer; keeping MONDO, Cell Ontology and HGNC as references avoids claiming identities that were matched on strings, at the cost of weaker integration with those ontologies; readable CellType URIs make the graph easy to inspect, but they are long and change if CellMarker renames a cell type, tissue class or category.
+
+\noindent\textbf{Changes to the Purpose and Language Definition.} No term was added, removed or renamed, and the ER model did not change. Five questions that Phase~1 had left open were closed and marked as such in the Phase~1 folder: O2 and O4 (URI rules for CellType and Disease, K4), O5 (Disease and the MONDO root, K3), O8 (predicate of the MONDO link, K2) and O9 (names of the two sub-relations of \emph{is marker for}, already fixed by the Language Resource Table of Phase~2).
+
+\noindent\textbf{Dataset-level formatting and transformations.} No processed file was changed in this phase: the data layer only defined how each column becomes a triple (Table~\ref{tab:dataset-alignment}) and how instance URIs are built (Table~\ref{tab:uri-policy}), and checked these rules on every key of the processed files.
+
+\noindent\textbf{Remarks on LLM usage.} LLMs were used in this phase (Appendix~A). The Claude Code agent was used interactively, under our direction, for brainstorming, to organize the Markdown files of the phase folder, to turn our specifications into the phase artifacts (writing and testing the teleology builder, URI rules, mapping, test graph and validation scripts), and to draft this documentation. The decisions K1--K6 were taken by us; no online lookup was needed in this phase.
+
+\noindent\textbf{The phase-specific LLM questionnaire is answered in Appendix A.}

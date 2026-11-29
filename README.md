@@ -58,12 +58,14 @@ spatial-pathway-kg/
 ├── Phase 1 - Purpose Definition/        # Purpose, personas & scenarios, CQs, input inspection, concepts, ER model
 ├── Phase 2 - Language Definition/       # Decisions, language terms, concept alignment, data layer,
 │                                        # Language Resource Table (CSV) & language teleontology (Turtle)
-├── Phase 3 - Knowledge Definition/      # Teleology (next phase)
+├── Phase 3 - Knowledge Definition/      # Decisions, knowledge teleology (Turtle), URI policy,
+│                                        # dataset alignment, test graph & validation summary
 ├── Phase 4 - Entity Definition/
 │   ├── data/raw/                        # Raw sources (not committed, see SOURCES.md)
 │   ├── data/processed/                  # Filtered and cleaned CSVs produced in Phase 2
 │   └── src/                             # Python scripts (HGNC resolution, dataset preparation,
-│                                        # MONDO matching, language teleontology) and tests
+│                                        # MONDO matching, language and knowledge teleology,
+│                                        # URI rules, mapping, test graph, validation) and tests
 ├── Evaluation/                          # Quantitative graph metrics & SPARQL CQ validation
 ├── Metadata/                            # Resource catalog metadata (DC Terms, VoID)
 ├── .agent/                              # Automated agent skills & helper workflows
@@ -75,14 +77,14 @@ spatial-pathway-kg/
 
 ## 📈 Project Status
 
-*Updated on 2026-11-25.*
+*Updated on 2026-11-29.*
 
 | Phase | Status |
 |---|---|
 | 1. Purpose Definition | ✅ Completed |
 | 2. Language Definition | ✅ Completed (knowledge layer and data layer) |
-| 3. Knowledge Definition | ⏳ Next |
-| 4. Entity Definition | ⬜ Not started (the data-layer scripts of Phase 2 already live in its `src/` folder) |
+| 3. Knowledge Definition | ✅ Completed (knowledge teleology, URI policy, dataset alignment and test graph; 33/33 checks passed) |
+| 4. Entity Definition | ⏳ Next (the scripts of Phases 2 and 3 already live in its `src/` folder) |
 | 5. Evaluation & Metadata | ⬜ Not started |
 
 **Processed data after Phase 2** (`Phase 4 - Entity Definition/data/processed/`):
@@ -110,4 +112,16 @@ python "Phase 4 - Entity Definition/src/mondo_matching.py"
 python "Phase 4 - Entity Definition/src/build_language_teleontology.py"
 ```
 
-The RDF graphs, the SPARQL validation of the CQs and the graph metrics will be added in the next phases.
+### Reproducing the Phase 3 outputs
+
+From the repository root, after the commands above:
+
+```text
+python "Phase 4 - Entity Definition/src/build_knowledge_teleology.py"
+python "Phase 4 - Entity Definition/src/build_test_graph.py"
+python "Phase 4 - Entity Definition/src/validate_knowledge_definition.py"
+```
+
+They write `tpkg_knowledge_teleology.ttl`, `test_graph.ttl` and `validation_summary.json` in `Phase 3 - Knowledge Definition/`.
+
+The KG, the SPARQL validation of the CQs and the graph metrics will be added in the next phases.

@@ -1,0 +1,223 @@
+{
+  "phase": "Phase 3 - Knowledge Definition",
+  "knowledge_teleology": {
+    "file": "tpkg_knowledge_teleology.ttl",
+    "classes": 4,
+    "object properties": 5,
+    "data properties": 15,
+    "triples": 223,
+    "logical axioms (subClassOf, domain, range, subPropertyOf, disjointness)": 47
+  },
+  "test_graph": {
+    "file": "test_graph.ttl",
+    "CellType": 2,
+    "Disease": 2,
+    "Gene": 5,
+    "Pathway": 2,
+    "participatesIn": 5,
+    "isMarkerFor": 5,
+    "isReportedMarkerFor": 1,
+    "isPredictedMarkerFor": 4,
+    "observedIn": 2,
+    "triples": 102
+  },
+  "uri_policy_on_processed_keys": {
+    "Gene": {
+      "keys": 26893,
+      "distinct keys": 26893,
+      "uris": 26893,
+      "distinct uris": 26893,
+      "errors": 0
+    },
+    "Pathway": {
+      "keys": 50,
+      "distinct keys": 50,
+      "uris": 50,
+      "distinct uris": 50,
+      "errors": 0
+    },
+    "CellType": {
+      "keys": 12632,
+      "distinct keys": 12632,
+      "uris": 12632,
+      "distinct uris": 12632,
+      "errors": 0
+    },
+    "Disease": {
+      "keys": 517,
+      "distinct keys": 517,
+      "uris": 517,
+      "distinct uris": 517,
+      "errors": 0
+    }
+  },
+  "checks_passed": 33,
+  "checks_total": 33,
+  "checks": [
+    {
+      "check": "ontology header",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "same classes as the Phase 2 language teleontology",
+      "passed": true,
+      "detail": "4 in Phase 3, 4 in Phase 2"
+    },
+    {
+      "check": "same object properties as the Phase 2 language teleontology",
+      "passed": true,
+      "detail": "5 in Phase 3, 5 in Phase 2"
+    },
+    {
+      "check": "same data properties as the Phase 2 language teleontology",
+      "passed": true,
+      "detail": "15 in Phase 3, 15 in Phase 2"
+    },
+    {
+      "check": "every LRT term is in the teleology",
+      "passed": true,
+      "detail": "24 LRT terms; missing: []"
+    },
+    {
+      "check": "every term has label, definition, concept ID, source and isDefinedBy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the ETypes are direct subclasses of owl:Thing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the four ETypes are pairwise disjoint",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Disease has rdfs:seeAlso MONDO:0000001 (K3)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every property has one domain and one range (class or XML Schema datatype)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "isMarkerFor has exactly the two sub-properties",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no restrictions, cardinalities or property characteristics (K6)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no instances in the teleology",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every instance has exactly one EType",
+      "passed": true,
+      "detail": "11 instances"
+    },
+    {
+      "check": "instance URIs follow the URI policy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "test graph triples respect domains, ranges and datatypes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every instance has an rdfs:label",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every isMarkerFor link has exactly one sub-property, every sub-property link has its parent",
+      "passed": true,
+      "detail": "5 links: 1 reported, 4 predicted"
+    },
+    {
+      "check": "external links (rdfs:seeAlso) follow the expected formats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Gene and Disease URIs agree with their identifier property",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Gene: a valid URI for every key",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Gene: no collisions (distinct keys -> distinct URIs)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Gene: deterministic (same URIs on a second run)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Pathway: a valid URI for every key",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Pathway: no collisions (distinct keys -> distinct URIs)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Pathway: deterministic (same URIs on a second run)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CellType: a valid URI for every key",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CellType: no collisions (distinct keys -> distinct URIs)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CellType: deterministic (same URIs on a second run)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CellType: the key can be read back from the URI",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Disease: a valid URI for every key",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Disease: no collisions (distinct keys -> distinct URIs)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Disease: deterministic (same URIs on a second run)",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
