@@ -35,7 +35,7 @@ Every term (class or property) carries the annotations asked by the guide:
 | `rdfs:isDefinedBy` | the ontology itself, `http://knowdive.disi.unitn.it/etype` |
 | `rdfs:seeAlso` | the external concept, when it has an IRI |
 
-**Superclass check.** A superclass is useful when several ETypes share
+Superclass check. A superclass is useful when several ETypes share
 properties. Here every data property belongs to one EType only and no object property has two
 possible domains, so no superclass was created. Hierarchy depth: one level.
 
@@ -89,8 +89,8 @@ only the leaf ETypes for which there are data, dropping the more general ones, a
 their properties down.
 
 In this project the hierarchy is flat (K1): the four ETypes are already leaves and all have
-data, so no EType is dropped and no property has to be moved down. **The teleology therefore
-coincides with the formalized knowledge teleontology**, and one file holds both.
+data, so no EType is dropped and no property has to be moved down. The teleology therefore
+coincides with the formalized knowledge teleontology, and one file holds both.
 
 | Phase 1 ER model | Phase 3 teleology |
 |---|---|

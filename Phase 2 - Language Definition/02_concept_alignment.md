@@ -23,9 +23,9 @@ EFO v3.96.0, Relation Ontology 2026-09-04, EDAM 1.25 (2026-06-26).
 |---|---|---|---|
 | `tpkg:participatesIn` | RO:0000056 *participates in* | RO | — |
 | `tpkg:isMarkerFor` | RO:0002607 *is marker for* | RO | RO:0002610 *correlated with* |
-| `tpkg:isReportedMarkerFor` | **TPKG26-01** (new) | project | `tpkg:isMarkerFor` |
-| `tpkg:isPredictedMarkerFor` | **TPKG26-02** (new) | project | `tpkg:isMarkerFor` |
-| `tpkg:observedIn` | **TPKG26-03** (new) | project | UKC-105475 *occur* |
+| `tpkg:isReportedMarkerFor` | TPKG26-01 (new) | project | `tpkg:isMarkerFor` |
+| `tpkg:isPredictedMarkerFor` | TPKG26-02 (new) | project | `tpkg:isMarkerFor` |
+| `tpkg:observedIn` | TPKG26-03 (new) | project | UKC-105475 *occur* |
 
 ## 2.3 Data properties
 
@@ -35,15 +35,15 @@ EFO v3.96.0, Relation Ontology 2026-09-04, EDAM 1.25 (2026-06-26).
 | Gene | `tpkg:approvedSymbol` | NCIT:C43568 *Gene Symbol* | NCIt |
 | Gene | `tpkg:approvedName` | EDAM:data_2299 *Gene name* | EDAM |
 | Gene | `tpkg:sourceSymbol` | EDAM:data_1026 *Gene symbol* | EDAM |
-| Gene | `tpkg:hgncResolutionMethod` | **TPKG26-04** (new), parent UKC-38540 *result* | project |
+| Gene | `tpkg:hgncResolutionMethod` | TPKG26-04 (new), parent UKC-38540 *result* | project |
 | Pathway, Disease | `rdfs:label` | `rdfs:label` | W3C RDF Schema |
 | Pathway | `tpkg:hallmarkId` | EDAM:data_1082 *Pathway or network identifier* | EDAM |
 | Pathway | `tpkg:sourceUrl` | EDAM:data_1052 *URL* | EDAM |
 | CellType | `tpkg:cellName` | EDAM:data_2892 *Cell type name* | EDAM |
-| CellType | `tpkg:tissueClass` | **TPKG26-05** (new), parent UKC-28479 *tissue* | project |
-| CellType | `tpkg:diseaseCategory` | **TPKG26-06** (new), parent UKC-31356 *category* | project |
+| CellType | `tpkg:tissueClass` | TPKG26-05 (new), parent UKC-28479 *tissue* | project |
+| CellType | `tpkg:diseaseCategory` | TPKG26-06 (new), parent UKC-31356 *category* | project |
 | CellType | `tpkg:tissueType` | UKC-28479 *tissue* | UKC |
-| CellType | `tpkg:cellNameClass` | **TPKG26-07** (new), parent UKC-42808 *class* | project |
+| CellType | `tpkg:cellNameClass` | TPKG26-07 (new), parent UKC-42808 *class* | project |
 | CellType | `tpkg:cellOntologyId` | EDAM:data_3238 *Cell type ontology ID* | EDAM |
 | Disease | `tpkg:mondoId` | EDAM:data_3667 *Disease identifier* | EDAM |
 | Disease | `tpkg:sourceDiseaseName` | EDAM:data_3668 *Disease name* | EDAM |
@@ -62,16 +62,16 @@ EFO v3.96.0, Relation Ontology 2026-09-04, EDAM 1.25 (2026-06-26).
 
 ## 2.5 Notes on the choices
 
-- **The UKC first, when its sense fits.** Gene, Disease and tissue type are aligned to the UKC.
+- The UKC first, when its sense fits. Gene, Disease and tissue type are aligned to the UKC.
   For `participatesIn` the UKC has the verb *participate* (UKC-104720, "share in something"),
   but its sense is too generic for a gene–process relation, so RO:0000056 was preferred.
-- **Biological terms missing from the UKC.** The UKC has *pathway* only as a trodden path or a
+- Biological terms missing from the UKC. The UKC has *pathway* only as a trodden path or a
   nerve pathway, *cell* but not *cell type*, and only generic *identifier*, *symbol* and
   *name*. These terms were aligned to NCIt, EFO, RO and EDAM.
-- **Approved vs. source symbol.** `approvedSymbol` uses NCIt *Gene Symbol*, whose gloss says
+- Approved vs. source symbol. `approvedSymbol` uses NCIt *Gene Symbol*, whose gloss says
   "approved by a nomenclature committee"; `sourceSymbol` uses the generic EDAM *Gene symbol*,
   because a source symbol can be a previous or alias symbol.
-- **New concepts** cover what is specific to CellMarker or to our processing: the
+- New concepts cover what is specific to CellMarker or to our processing: the
   reported/predicted split (Phase 1, D17), *observed in* (D7), the HGNC resolution method, and
   CellMarker's own groupings (tissue class, disease category, cell name class).
 

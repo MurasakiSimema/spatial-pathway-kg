@@ -55,18 +55,18 @@ publication year) were already removed in Phase 1 (D16). They are kept in the ta
 
 ## 1.4 Changes and why
 
-- **One label for all.** Pathway and Disease both had a "label". Instead of a new term we use
+- One label for all. Pathway and Disease both had a "label". Instead of a new term we use
   the standard `rdfs:label`, which is already the usual way to give a resource a readable name.
-- **Singular names for multi-valued properties** (`sourceSymbol`, `sourceDiseaseName`). In RDF
+- Singular names for multi-valued properties (`sourceSymbol`, `sourceDiseaseName`). In RDF
   every triple has one value, so a gene with three source symbols has three
   `tpkg:sourceSymbol` triples; each one reads "has source symbol X". This is the usual
   convention (e.g. `rdf:type`, `skos:altLabel`). Whether a property can have more than one
   value is not in its name: it is multi-valued unless it is declared functional.
-- **`hgncResolutionMethod`** instead of "resolution status". It was first renamed
+- `hgncResolutionMethod` instead of "resolution status". It was first renamed
   `hgncResolutionStatus`; after decision D21 (only resolved genes enter the KG, `03_data_layer.md`)
   its only values are the method of resolution (approved symbol, or a unique previous/alias
   symbol), so it was renamed again and its gloss changed.
-- **`sourceDiseaseName`** instead of "source strings": the values are the disease names as
+- `sourceDiseaseName` instead of "source strings": the values are the disease names as
   CellMarker writes them; "strings" only described the data type.
 
 ## 1.5 Counts so far

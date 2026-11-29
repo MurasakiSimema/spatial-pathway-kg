@@ -19,8 +19,8 @@ Pathway, CellType, Disease) and our three relations (*participates in*, *is mark
 | CQ4 | Which genes are shared between pathways identified as *activated* and pathways identified as *suppressed* in an upstream spatial transcriptomics analysis? |
 
 Two things to keep in mind:
-- the answer to **CQ3** is a gene overlap, not evidence of pathway activity in the cell type;
-- in **CQ4** the lists of activated and suppressed pathways are **inputs** given by the user. A
+- the answer to CQ3 is a gene overlap, not evidence of pathway activity in the cell type;
+- in CQ4 the lists of activated and suppressed pathways are inputs given by the user. A
   gene is an answer to CQ4 if it belongs to at least one activated pathway *and* at least one
   suppressed pathway.
 
@@ -43,7 +43,7 @@ ontology: `tissue_class` has 138 distinct values and is never empty. We decided 
 UBERON IDs, because they are missing in 101,872 records and do not match tissue types
 one-to-one.
 
-**Careful with CQ3.4.** The disease filter selects **cell types**, not markers. The link
+Careful with CQ3.4. The disease filter selects cell types, not markers. The link
 *observed in* goes from a CellType to a Disease, so the KG knows that a cell type was reported
 in a disease, but not in which disease each single marker was reported. For example, the
 CellType *Macrophage – Lung – Cancer* is reported in 9 diseases, among them *Osteosarcoma*

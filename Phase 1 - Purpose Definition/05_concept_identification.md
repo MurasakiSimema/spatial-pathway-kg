@@ -1,11 +1,10 @@
 # 5. Concept Identification
 
 *Phase 1 (Purpose Definition), Stage 1A: concept identification.*
-*Status: draft for review.*
 
 Following the middle-out approach of the guide, we looked for concepts in two directions:
-- the **identifying attributes** come from the datasets (`04_input_inspection.md`);
-- the **descriptive attributes** come from the competency questions   (`03_competency_questions.md`).
+- the identifying attributes come from the datasets (`04_input_inspection.md`);
+- the descriptive attributes come from the competency questions (`03_competency_questions.md`).
 
 The same information, in a form that can be read by a program, is in the Purpose Formalization
 sheet [`pf_sheet.csv`](pf_sheet.csv).
@@ -16,7 +15,7 @@ sheet [`pf_sheet.csv`](pf_sheet.csv).
 |---|---|---|---|---|
 | Gene | Common | A human gene, identified through HGNC. It connects pathways and cell types. We only include genes that appear in MSigDB Hallmark or CellMarker. | HGNC (identity), MSigDB, CellMarker (where it appears) | ≤ 4,384 from Hallmark + those from CellMarker (exact count after Phase 2) |
 | Pathway | Core | One of the 50 MSigDB Hallmark gene sets, i.e. a coherent biological state or process. | MSigDB Hallmark | 50 |
-| CellType | Core | A human cell type **in a tissue class and disease category**, as reported by CellMarker (e.g. *Macrophage — Lung — Cancer*). | CellMarker 3.0 | 12,632 |
+| CellType | Core | A human cell type in a tissue class and disease category, as reported by CellMarker (e.g. *Macrophage — Lung — Cancer*). | CellMarker 3.0 | 12,632 |
 | Disease | Common | A MONDO disease in which CellMarker reports a cell type (e.g. *hepatocellular carcinoma*, `MONDO:0007256`). Only the CellMarker diseases with a reliable MONDO match become Diseases (D15). | CellMarker 3.0 (instances), MONDO (identity, labels) | ≈ 521 (prototype; exact count in Phase 2) |
 
 ### Why CellType includes the context (decisions D2 and D5)
@@ -28,10 +27,10 @@ sheet [`pf_sheet.csv`](pf_sheet.csv).
   `disease_category`)**. In this way the tissue filter of CQ2.2 and CQ3.1 works on simple
   attributes. The three parts of the key are also kept as separate literals, so it is still
   possible to search by the base name (e.g. all the *Macrophage* CellTypes).
-- The specific `disease` is **not** part of the key. It is free text with 1,067 values, and
+- The specific `disease` is not part of the key. It is free text with 1,067 values, and
   putting it in the key would mean normalizing it first. At first we kept it as a descriptive
   attribute with more than one value (2,126 of the 12,632 CellTypes have more than one disease
-  value, at most 93). With the scope change of 2026-11-13 it became the **Disease** entity
+  value, at most 93). With the scope change of 2026-11-13 it became the Disease entity
   type, linked through *observed in* (decisions D6–D15, `04_input_inspection.md`).
 
 ## 5.2 Identifying attributes (from the datasets)
@@ -85,8 +84,8 @@ kept the evidence (`marker_source`, `method_details`, PubMed ID, year) as attrib
 relation. On 2026-11-17 we removed them: no CQ needs them, they have many values on
 the same link, and in RDF they would need reification.
 
-What we keep is only whether a link is **reported** or **predicted**, and we write it in the
-predicate itself. Each gene–cell-type link is written with **exactly one** of two sub-relations
+What we keep is only whether a link is reported or predicted, and we write it in the
+predicate itself. Each gene–cell-type link is written with exactly one of two sub-relations
 of *is marker for*:
 
 | Sub-relation | When | Links (before HGNC resolution) |

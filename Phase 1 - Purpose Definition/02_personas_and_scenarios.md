@@ -1,12 +1,11 @@
 # 2. Personas and Scenarios
 
 *Phase 1 (Purpose Definition), Stage 1A: purpose formalization.*
-*Status: draft for review.*
 
-> **Note.** These personas and scenarios are made up, following the persona technique of the
-> iTelos course. Each persona stands for a group of users. They are not real people, and the
-> scenarios are not real studies or real results. The gene, pathway, and tissue names are just
-> plausible examples (we checked that they exist in our data, see Stage 1B).
+Note: these personas and scenarios are made up, following the persona technique of the
+iTelos course. Each persona stands for a group of users. They are not real people, and the
+scenarios are not real studies or real results. The gene, pathway, and tissue names are just
+plausible examples (we checked that they exist in our data, see Stage 1B).
 
 ## 2.1 Personas
 
@@ -19,7 +18,7 @@ We imagined four people who could use our KG:
 | P3 | Giulia Neri | MSc student in bioinformatics | 24 | Learn what the Hallmark pathways contain and look up single genes | S2, S5 |
 | P4 | Dr. Chiara Bassi | Molecular pathologist | 47 | Verify that a gene seen in an image-based panel is a known marker, and find its pathways | S6 |
 
-### P1 — Dr. Laura Ferri, spatial transcriptomics bioinformatician
+### P1: Dr. Laura Ferri, spatial transcriptomics bioinformatician
 
 - **Who she is:** she runs the computational analysis of spatial transcriptomics experiments
   in a core facility. Her pipeline splits the tissue into clusters, finds the frontiers between
@@ -32,7 +31,7 @@ We imagined four people who could use our KG:
   genes shared by the activated and suppressed groups. A shared gene is worth a closer look,
   because it contributes to signals going in opposite directions.
 
-### P2 — Dr. Marco Ferretti, tumour immunologist
+### P2: Dr. Marco Ferretti, tumour immunologist
 
 - **Who he is:** he works at the bench on the tumour microenvironment. He gets results from a
   bioinformatician (like P1) and has to decide which cell types to stain for in the next
@@ -44,7 +43,7 @@ We imagined four people who could use our KG:
   cell types whose marker genes overlap with it. This helps him pick candidates, keeping in mind
   that an overlap is a hint and not evidence of activity.
 
-### P3 — Giulia Neri, MSc student in bioinformatics
+### P3: Giulia Neri, MSc student in bioinformatics
 
 - **Who she is:** she is new to gene-set analysis. She is writing her thesis on a public spatial
   dataset and keeps running into Hallmark names without knowing what is inside them.
@@ -53,7 +52,7 @@ We imagined four people who could use our KG:
 - **What she wants from the KG:** browse what each Hallmark pathway contains and, starting from
   a gene that came up in her analysis, find all the Hallmark pathways that include it.
 
-### P4 — Dr. Chiara Bassi, molecular pathologist
+### P4: Dr. Chiara Bassi, molecular pathologist
 
 - **Who she is:** she reviews targeted, image-based spatial panels on tissue sections. These
   panels measure only a few hundred genes, so she reasons one gene at a time.
@@ -67,20 +66,20 @@ We imagined four people who could use our KG:
 
 Each scenario is told by the persona, in their own words.
 
-### S1 — Reading a tissue frontier (P1)
+### S1: Reading a tissue frontier (P1)
 
 "My pipeline flagged the frontier between a tumour cluster and the surrounding stroma. On the
 tumour side, *Epithelial–mesenchymal transition* and *Hypoxia* score high. Before I write
 anything about it, I want to see which genes make up these two pathways, so I can check which
 of them are actually in my panel."
 
-### S2 — Learning the Hallmark collection (P3)
+### S2: Learning the Hallmark collection (P3)
 
 "My supervisor keeps saying *'look at the Hallmarks'*. I want the full list of the 50 pathways
 and, for each one, its genes and their official names, so I understand what a pathway score
 is actually measuring."
 
-### S3 — From a pathway to candidate cell types (P2)
+### S3: From a pathway to candidate cell types (P2)
 
 "The bioinformatician tells me *Interferon gamma response* goes up along the invasive border.
 I need to know which cell types have markers among the genes of this pathway, ideally only
@@ -88,18 +87,18 @@ markers reported in the right tissue, or only cell types that have been reported
 kind of tumour. Then I can choose which cell populations to stain for. I know an overlap does
 not mean those cells are the source of the signal."
 
-### S4 — Activated versus suppressed pathways (P1)
+### S4: Activated versus suppressed pathways (P1)
 
 "Across the frontier I have three activated pathways and two suppressed ones. I want the genes
 that appear in at least one pathway of each group. Those genes contribute to signals moving in
 opposite directions, so they are the first ones I check in the raw expression data."
 
-### S5 — A single gene, many pathways (P3)
+### S5: A single gene, many pathways (P3)
 
 "*MYC* came up in my differential expression results. Which Hallmark pathways contain it? I
 want to see whether its effect could be read through more than one pathway."
 
-### S6 — Checking a panel gene (P4)
+### S6: Checking a panel gene (P4)
 
 "In the image-based panel, the gene labelled *CD74* lights up in one region. I want to confirm
 its approved HGNC symbol and ID, see which cell types it is a marker for in the tissue I am

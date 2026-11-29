@@ -12,7 +12,7 @@ as column names (Phase 2, Stage 2B), so each column maps directly to one propert
 
 Multi-valued cells use `|` as separator; each value becomes one triple.
 
-**Entity types**
+### Entity types
 
 | File | Column | Property | Notes |
 |---|---|---|---|
@@ -36,12 +36,12 @@ Multi-valued cells use `|` as separator; each value becomes one triple.
 | | `sourceDiseaseName` | `tpkg:sourceDiseaseName` | multi-valued (merged strings) |
 | | `cellTypes` | — | audit only |
 
-**Relations**
+### Relations
 
 | File | Columns | Triples |
 |---|---|---|
 | `pathway_gene.csv` | `hgncId`, `hallmarkId` | Gene `tpkg:participatesIn` Pathway |
-| `cell_type_gene.csv` | `hgncId`, cell type key, `markerKind` | Gene `tpkg:isMarkerFor` CellType **and** Gene `tpkg:isReportedMarkerFor` (`reported`) or `tpkg:isPredictedMarkerFor` (`predicted`) CellType |
+| `cell_type_gene.csv` | `hgncId`, cell type key, `markerKind` | Gene `tpkg:isMarkerFor` CellType and Gene `tpkg:isReportedMarkerFor` (`reported`) or `tpkg:isPredictedMarkerFor` (`predicted`) CellType |
 | `cell_type_disease.csv` | cell type key, `mondoId` | CellType `tpkg:observedIn` Disease |
 
 The other processed files (`gene_symbol_resolution.csv`, `disease_mondo_matching.csv`,
@@ -52,7 +52,7 @@ tables: they are not mapped to the KG.
 ## 3.2 Test graph
 
 A small graph built with the same mapping from a fixed sample of the processed files (real
-rows, nothing invented). It is **not** the KG (Phase 4): it only shows that the data fit the
+rows, nothing invented). It is not the KG (Phase 4): it only shows that the data fit the
 teleology and the URI policy.
 
 Sample (chosen by `build_test_graph.py`, deterministic): the first two Hallmark pathways
@@ -71,7 +71,7 @@ these entities.
 
 ## 3.3 Checks
 
-`validate_knowledge_definition.py` ran **33 checks, 33 passed** (details in
+`validate_knowledge_definition.py` ran 33 checks, 33 passed (details in
 `validation_summary.json`):
 
 - **Teleology (13):** same terms as the Phase 2 language teleontology and as the LRT; every term

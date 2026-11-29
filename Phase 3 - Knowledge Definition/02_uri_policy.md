@@ -25,20 +25,20 @@ told apart and the teleology can be loaded without data.
 | Disease | MONDO ID | `disease/MONDO_<7 digits>` | `disease/MONDO_0005350` |
 
 Rules:
-- **Stable source IDs, never labels.** A Gene URI comes from its HGNC ID, never from its symbol
+- Stable source IDs, never labels. A Gene URI comes from its HGNC ID, never from its symbol
   (symbols change); a Pathway URI from the Hallmark ID; a Disease URI from its MONDO ID.
   `:` is written as `_` (as in the OBO PURLs), so the URIs need no encoding.
-- **Format checked before use.** `HGNC:<digits>`, `HALLMARK_[A-Z0-9_]+`, `MONDO:<7 digits>`,
+- Format checked before use. `HGNC:<digits>`, `HALLMARK_[A-Z0-9_]+`, `MONDO:<7 digits>`,
   `CL_<7 digits>`. A malformed or empty ID raises an error: no URI is ever built from an empty
   segment.
-- **CellType key.** The CellType has no source ID (it is context-qualified, D5), so its URI is
+- CellType key. The CellType has no source ID (it is context-qualified, D5), so its URI is
   built from its three key fields. Each part is percent-encoded (UTF-8) except ASCII letters,
   digits, `-`, `.` and `~`; `_` is also encoded (`%5F`), so the separator `__` can never appear
   inside a part. The key can be read back from the URI.
-- **Only resolved genes.** Only genes resolved to HGNC enter the KG (Phase 2, D21), so no
+- Only resolved genes. Only genes resolved to HGNC enter the KG (Phase 2, D21), so no
   separate path for unresolved genes is needed.
 
-**Collision check on the real data** (`validate_knowledge_definition.py`, all keys of the
+Collision check on the real data (`validate_knowledge_definition.py`, all keys of the
 processed files, two runs):
 
 | EType | Keys | Distinct URIs | Errors | Same URIs on the second run |
