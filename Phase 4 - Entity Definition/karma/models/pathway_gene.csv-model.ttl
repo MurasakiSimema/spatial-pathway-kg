@@ -1,0 +1,442 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix km-dev: <http://isi.edu/integration/karma/dev#> .
+
+_:node1k8s0jm30x1 a km-dev:R2RMLMapping ;
+	km-dev:sourceName "pathway_gene.csv" ;
+	km-dev:modelPublicationTime "1796236499040"^^xsd:long ;
+	km-dev:modelVersion "1.7" ;
+	km-dev:hasInputColumns "[[{\"columnName\":\"hallmarkId\"}],[{\"columnName\":\"hgncId\"}]]" ;
+	km-dev:hasOutputColumns "[[{\"columnName\":\"pathwayUri\"}],[{\"columnName\":\"geneUri\"}]]" ;
+	km-dev:hasModelLabel "pathway_gene.csv" ;
+	km-dev:hasBaseURI "http://knowdive.disi.unitn.it/tpkg/" ;
+	km-dev:hasWorksheetHistory """[
+    {
+        \"commandName\": \"SubmitPythonTransformationCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"hgncId\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"newColumnName\",
+                \"type\": \"other\",
+                \"value\": \"geneUri\"
+            },
+            {
+                \"name\": \"transformationCode\",
+                \"type\": \"other\",
+                \"value\": \"return \\\"http://knowdive.disi.unitn.it/tpkg/gene/\\\" + getValue(\\\"hgncId\\\").replace(\\\"HGNC:\\\", \\\"HGNC_\\\")\"
+            },
+            {
+                \"name\": \"errorDefaultValue\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"isJSONOutput\",
+                \"type\": \"other\",
+                \"value\": \"false\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"hgncId\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"geneUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"Transformation\"]
+    },
+    {
+        \"commandName\": \"SubmitPythonTransformationCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"hallmarkId\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"newColumnName\",
+                \"type\": \"other\",
+                \"value\": \"pathwayUri\"
+            },
+            {
+                \"name\": \"transformationCode\",
+                \"type\": \"other\",
+                \"value\": \"return \\\"http://knowdive.disi.unitn.it/tpkg/pathway/\\\" + getValue(\\\"hallmarkId\\\")\"
+            },
+            {
+                \"name\": \"errorDefaultValue\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"isJSONOutput\",
+                \"type\": \"other\",
+                \"value\": \"false\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"hallmarkId\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"pathwayUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"Transformation\"]
+    },
+    {
+        \"commandName\": \"SetWorksheetPropertiesCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"properties\",
+                \"type\": \"other\",
+                \"value\": {
+                    \"graphLabel\": \"\",
+                    \"hasBaseURI\": true,
+                    \"baseURI\": \"http://knowdive.disi.unitn.it/tpkg/\",
+                    \"hasPrefix\": false,
+                    \"hasServiceProperties\": false
+                }
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            }
+        ],
+        \"tags\": [\"Transformation\"]
+    },
+    {
+        \"commandName\": \"SetWorksheetPropertiesCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"properties\",
+                \"type\": \"other\",
+                \"value\": {
+                    \"graphLabel\": \"\",
+                    \"hasBaseURI\": false,
+                    \"prefix\": \"tpkg\",
+                    \"hasPrefix\": true,
+                    \"hasServiceProperties\": false
+                }
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            }
+        ],
+        \"tags\": [\"Transformation\"]
+    },
+    {
+        \"commandName\": \"SetMetaPropertyCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"pathwayUri\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"metaPropertyName\",
+                \"type\": \"other\",
+                \"value\": \"isUriOfClass\"
+            },
+            {
+                \"name\": \"metaPropertyUri\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#Pathway\"
+            },
+            {
+                \"name\": \"metaPropertyId\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#Pathway1\"
+            },
+            {
+                \"name\": \"SemanticTypesArray\",
+                \"type\": \"other\",
+                \"value\": [{
+                    \"DomainUri\": \"http://knowdive.disi.unitn.it/etype#Pathway\",
+                    \"DomainId\": \"http://knowdive.disi.unitn.it/etype#Pathway1\",
+                    \"isPrimary\": true,
+                    \"isProvenance\": false,
+                    \"FullType\": \"http://isi.edu/integration/karma/dev#classLink\",
+                    \"DomainLabel\": \"http://knowdive.disi.unitn.it/etype#Pathway/Pathway1 (add)\"
+                }]
+            },
+            {
+                \"name\": \"trainAndShowUpdates\",
+                \"type\": \"other\",
+                \"value\": true
+            },
+            {
+                \"name\": \"rdfLiteralType\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"language\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"pathwayUri\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"pathwayUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"SemanticType\"]
+    },
+    {
+        \"commandName\": \"SetMetaPropertyCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"geneUri\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"metaPropertyName\",
+                \"type\": \"other\",
+                \"value\": \"isUriOfClass\"
+            },
+            {
+                \"name\": \"metaPropertyUri\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#Gene\"
+            },
+            {
+                \"name\": \"metaPropertyId\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#Gene1\"
+            },
+            {
+                \"name\": \"SemanticTypesArray\",
+                \"type\": \"other\",
+                \"value\": [{
+                    \"DomainUri\": \"http://knowdive.disi.unitn.it/etype#Gene\",
+                    \"DomainId\": \"http://knowdive.disi.unitn.it/etype#Gene1\",
+                    \"isPrimary\": true,
+                    \"isProvenance\": false,
+                    \"FullType\": \"http://isi.edu/integration/karma/dev#classLink\",
+                    \"DomainLabel\": \"http://knowdive.disi.unitn.it/etype#Gene/Gene1 (add)\"
+                }]
+            },
+            {
+                \"name\": \"trainAndShowUpdates\",
+                \"type\": \"other\",
+                \"value\": true
+            },
+            {
+                \"name\": \"rdfLiteralType\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"language\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"geneUri\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"geneUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"SemanticType\"]
+    },
+    {
+        \"commandName\": \"AddLinkCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"edge\",
+                \"type\": \"other\",
+                \"value\": {
+                    \"edgeTargetId\": \"http://knowdive.disi.unitn.it/etype#Pathway1\",
+                    \"edgeId\": \"http://knowdive.disi.unitn.it/etype#participatesIn\",
+                    \"edgeTargetUri\": \"http://knowdive.disi.unitn.it/etype#Pathway\",
+                    \"edgeSourceId\": \"http://knowdive.disi.unitn.it/etype#Gene1\",
+                    \"edgeSourceUri\": \"http://knowdive.disi.unitn.it/etype#Gene\"
+                }
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            }
+        ],
+        \"tags\": [\"Modeling\"]
+    }
+]""" .
+
+km-dev:TriplesMap_2dbc88fd-0833-4300-bdcf-1ec13ac0192f a rr:TriplesMap .
+
+_:node1k8s0jm30x1 km-dev:hasTriplesMap km-dev:TriplesMap_2dbc88fd-0833-4300-bdcf-1ec13ac0192f .
+
+km-dev:TriplesMap_2dbc88fd-0833-4300-bdcf-1ec13ac0192f km-dev:isPartOfMapping _:node1k8s0jm30x1 .
+
+_:node1k8s0jm30x2 rr:tableName "pathway_gene.csv" ;
+	a rr:LogicalTable ;
+	km-dev:isPartOfMapping _:node1k8s0jm30x1 .
+
+_:node1k8s0jm30x1 km-dev:hasLogicalTable _:node1k8s0jm30x2 .
+
+km-dev:TriplesMap_2dbc88fd-0833-4300-bdcf-1ec13ac0192f rr:logicalTable _:node1k8s0jm30x2 ;
+	rr:subjectMap _:node1k8s0jm30x3 .
+
+_:node1k8s0jm30x1 km-dev:hasSubjectMap _:node1k8s0jm30x3 .
+
+_:node1k8s0jm30x3 km-dev:isPartOfMapping _:node1k8s0jm30x1 ;
+	a rr:SubjectMap ;
+	km-dev:alignmentNodeId "http://knowdive.disi.unitn.it/etype#Pathway1" ;
+	rr:class <http://knowdive.disi.unitn.it/etype#Pathway> ;
+	rr:template "http://knowdive.disi.unitn.it/tpkg/pathway/{hallmarkId}" .
+
+km-dev:TriplesMap_d00bbf9f-f6ee-47ed-b36b-e289a7bd88d8 a rr:TriplesMap .
+
+_:node1k8s0jm30x1 km-dev:hasTriplesMap km-dev:TriplesMap_d00bbf9f-f6ee-47ed-b36b-e289a7bd88d8 .
+
+km-dev:TriplesMap_d00bbf9f-f6ee-47ed-b36b-e289a7bd88d8 km-dev:isPartOfMapping _:node1k8s0jm30x1 .
+
+_:node1k8s0jm30x4 rr:tableName "pathway_gene.csv" ;
+	a rr:LogicalTable ;
+	km-dev:isPartOfMapping _:node1k8s0jm30x1 .
+
+_:node1k8s0jm30x1 km-dev:hasLogicalTable _:node1k8s0jm30x4 .
+
+km-dev:TriplesMap_d00bbf9f-f6ee-47ed-b36b-e289a7bd88d8 rr:logicalTable _:node1k8s0jm30x4 ;
+	rr:subjectMap _:node1k8s0jm30x5 .
+
+_:node1k8s0jm30x1 km-dev:hasSubjectMap _:node1k8s0jm30x5 .
+
+_:node1k8s0jm30x5 km-dev:isPartOfMapping _:node1k8s0jm30x1 ;
+	a rr:SubjectMap ;
+	km-dev:alignmentNodeId "http://knowdive.disi.unitn.it/etype#Gene1" ;
+	rr:class <http://knowdive.disi.unitn.it/etype#Gene> ;
+	rr:template "{geneUri}" ;
+	a km-dev:steinerTreeRootNode .
+
+km-dev:PredicateObjectMap_a2bd2093-62b0-4dc3-953f-76e2d07a5b0e rr:predicate <http://knowdive.disi.unitn.it/etype#participatesIn> .
+
+km-dev:RefObjectMap_9df87f7b-2484-4448-916a-da99ae0ba01d a rr:RefObjectMap , rr:ObjectMap ;
+	rr:parentTriplesMap km-dev:TriplesMap_2dbc88fd-0833-4300-bdcf-1ec13ac0192f ;
+	km-dev:isPartOfMapping _:node1k8s0jm30x1 .
+
+_:node1k8s0jm30x1 km-dev:hasObjectMap km-dev:RefObjectMap_9df87f7b-2484-4448-916a-da99ae0ba01d .
+
+km-dev:PredicateObjectMap_a2bd2093-62b0-4dc3-953f-76e2d07a5b0e rr:objectMap km-dev:RefObjectMap_9df87f7b-2484-4448-916a-da99ae0ba01d .
+
+km-dev:TriplesMap_d00bbf9f-f6ee-47ed-b36b-e289a7bd88d8 rr:predicateObjectMap km-dev:PredicateObjectMap_a2bd2093-62b0-4dc3-953f-76e2d07a5b0e .
+
+km-dev:PredicateObjectMap_a2bd2093-62b0-4dc3-953f-76e2d07a5b0e a rr:PredicateObjectMap ;
+	km-dev:isPartOfMapping _:node1k8s0jm30x1 .
+
+_:node1k8s0jm30x1 km-dev:hasPredicateObjectMap km-dev:PredicateObjectMap_a2bd2093-62b0-4dc3-953f-76e2d07a5b0e .

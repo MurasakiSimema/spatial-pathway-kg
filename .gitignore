@@ -21,3 +21,7 @@ __pycache__/
 # KG files (Phase 4): too large for git, published as GitHub release assets (decision E4)
 Phase 4 - Entity Definition/kg/*.ttl
 Phase 4 - Entity Definition/kg/*.ttl.gz
+
+# Karma outputs (Phase 4): only the models are kept; the RDF and the reports are generated from them
+Phase 4 - Entity Definition/karma/rdf/
+Phase 4 - Entity Definition/karma/reports/

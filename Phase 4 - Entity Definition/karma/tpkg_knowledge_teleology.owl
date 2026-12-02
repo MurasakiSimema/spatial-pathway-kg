@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#observedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">observed in</rdfs:label>
+    <dcterms:identifier>TPKG26-03</dcterms:identifier>
+    <dcterms:source>written by the project (from Phase 1, D7)</dcterms:source>
+    <rdfs:comment xml:lang="en">A cell type is observed in a disease when CellMarker has at least one record of the cell type in that disease; it does not say which of its markers were found there. (TPKG26-03)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#CellType"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://knowdive.disi.unitn.it/etype#Disease"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#sourceSymbol">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">source symbol</rdfs:label>
+    <dcterms:identifier>EDAM:data_1026</dcterms:identifier>
+    <dcterms:source>EDAM 1.25 (2026-06-26), read through EBI OLS, EDAM:data_1026</dcterms:source>
+    <rdfs:comment xml:lang="en">The short name of a gene; a single word that does not contain white space characters. It is typically derived from the gene name. (EDAM:data_1026)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Gene"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:seeAlso rdf:resource="http://edamontology.org/data_1026"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#approvedName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">approved name</rdfs:label>
+    <dcterms:identifier>EDAM:data_2299</dcterms:identifier>
+    <dcterms:source>EDAM 1.25 (2026-06-26), read through EBI OLS, EDAM:data_2299</dcterms:source>
+    <rdfs:comment xml:lang="en">The name of a gene, (typically) assigned by a person and/or according to a naming scheme. It may contain white space characters and is typically more intuitive and readable than a gene symbol. It (typically) may be used to identify similar genes in different species and to derive a gene symbol. (EDAM:data_2299)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Gene"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:seeAlso rdf:resource="http://edamontology.org/data_2299"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n925468f9705e435dbfeb54d5472d7049b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n925468f9705e435dbfeb54d5472d7049b2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#mondoId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">MONDO ID</rdfs:label>
+    <dcterms:identifier>EDAM:data_3667</dcterms:identifier>
+    <dcterms:source>EDAM 1.25 (2026-06-26), read through EBI OLS, EDAM:data_3667</dcterms:source>
+    <rdfs:comment xml:lang="en">Identifier of an entry from a database of disease. (EDAM:data_3667)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Disease"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:seeAlso rdf:resource="http://edamontology.org/data_3667"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#isPredictedMarkerFor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is predicted marker for</rdfs:label>
+    <dcterms:identifier>TPKG26-02</dcterms:identifier>
+    <dcterms:source>written by the project (from Phase 1, D17)</dcterms:source>
+    <rdfs:comment xml:lang="en">A gene is a predicted marker for a cell type when all the CellMarker records of it come from computational marker-detection tools. (TPKG26-02)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Gene"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://knowdive.disi.unitn.it/etype#CellType"/>
+    <rdfs:subPropertyOf rdf:resource="http://knowdive.disi.unitn.it/etype#isMarkerFor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="en">Transcriptomics Pathways KG - knowledge teleology</rdfs:label>
+    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-25</dcterms:created>
+    <rdfs:comment xml:lang="en">Knowledge teleology of the Transcriptomics Pathways KG (iTelos Phase 3, Knowledge Definition). It formalizes the language teleontology of Phase 2: entity types, object properties with domain and range, data properties with domain and datatype. It contains no instances.</rdfs:comment>
+    <owl:versionInfo>Phase 3 - knowledge teleology</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#hgncId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">HGNC ID</rdfs:label>
+    <dcterms:identifier>EDAM:data_2298</dcterms:identifier>
+    <dcterms:source>EDAM 1.25 (2026-06-26), read through EBI OLS, EDAM:data_2298</dcterms:source>
+    <rdfs:comment xml:lang="en">Identifier for a gene approved by the HUGO Gene Nomenclature Committee. (EDAM:data_2298)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Gene"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:seeAlso rdf:resource="http://edamontology.org/data_2298"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#hallmarkId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">Hallmark identifier</rdfs:label>
+    <dcterms:identifier>EDAM:data_1082</dcterms:identifier>
+    <dcterms:source>EDAM 1.25 (2026-06-26), read through EBI OLS, EDAM:data_1082</dcterms:source>
+    <rdfs:comment xml:lang="en">Identifier of an entry from a database of biological pathways or networks. (EDAM:data_1082)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Pathway"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:seeAlso rdf:resource="http://edamontology.org/data_1082"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#sourceDiseaseName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">source disease name</rdfs:label>
+    <dcterms:identifier>EDAM:data_3668</dcterms:identifier>
+    <dcterms:source>EDAM 1.25 (2026-06-26), read through EBI OLS, EDAM:data_3668</dcterms:source>
+    <rdfs:comment xml:lang="en">The name of some disease. (EDAM:data_3668)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Disease"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:seeAlso rdf:resource="http://edamontology.org/data_3668"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#isReportedMarkerFor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is reported marker for</rdfs:label>
+    <dcterms:identifier>TPKG26-01</dcterms:identifier>
+    <dcterms:source>written by the project (from Phase 1, D17)</dcterms:source>
+    <rdfs:comment xml:lang="en">A gene is a reported marker for a cell type when CellMarker has at least one record of it collected from a study, a review, or a company, rather than predicted by a computational tool. (TPKG26-01)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Gene"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://knowdive.disi.unitn.it/etype#CellType"/>
+    <rdfs:subPropertyOf rdf:resource="http://knowdive.disi.unitn.it/etype#isMarkerFor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#cellNameClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">cell name class</rdfs:label>
+    <dcterms:identifier>TPKG26-07</dcterms:identifier>
+    <dcterms:source>written by the project (from the Phase 1 inspection of CellMarker)</dcterms:source>
+    <rdfs:comment xml:lang="en">The broader cell class under which CellMarker groups a cell name (248 values, e.g. Progenitor cell). (TPKG26-07)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#CellType"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#CellType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">cell type</rdfs:label>
+    <dcterms:identifier>EFO:0000324</dcterms:identifier>
+    <dcterms:source>Experimental Factor Ontology v3.96.0, EFO:0000324, read through EBI OLS</dcterms:source>
+    <rdfs:comment xml:lang="en">A cell type is a distinct morphological or functional form of cell. Examples are epithelial, glial etc. (EFO:0000324)</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:seeAlso rdf:resource="http://www.ebi.ac.uk/efo/EFO_0000324"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n925468f9705e435dbfeb54d5472d7049b5">
+    <rdf:first rdf:resource="http://knowdive.disi.unitn.it/etype#Pathway"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#participatesIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">participates in</rdfs:label>
+    <dcterms:identifier>RO:0000056</dcterms:identifier>
+    <dcterms:source>Relation Ontology (release 2026-09-04), RO:0000056, read through EBI OLS</dcterms:source>
+    <rdfs:comment xml:lang="en">a relation between a continuant and a process, in which the continuant is somehow involved in the process (RO:0000056)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Gene"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://knowdive.disi.unitn.it/etype#Pathway"/>
+    <rdfs:seeAlso rdf:resource="http://purl.obolibrary.org/obo/RO_0000056"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#hgncResolutionMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">HGNC resolution method</rdfs:label>
+    <dcterms:identifier>TPKG26-04</dcterms:identifier>
+    <dcterms:source>written by the project (HGNC resolution statuses defined for the data layer of this phase)</dcterms:source>
+    <rdfs:comment xml:lang="en">The way a gene symbol of a source dataset was matched to its HGNC entry: on the approved symbol, or on a unique previous or alias symbol. (TPKG26-04)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Gene"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#Gene">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">gene</rdfs:label>
+    <dcterms:identifier>UKC-29340</dcterms:identifier>
+    <dcterms:source>UKC, concept 29340 (ukc.datascientia.eu)</dcterms:source>
+    <rdfs:comment xml:lang="en">(genetics) a segment of DNA that is involved in producing a polypeptide chain; it can include regions preceding and following the coding DNA as well as introns between the exons; it is considered a unit of heredity (UKC-29340)</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#sourceUrl">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">source URL</rdfs:label>
+    <dcterms:identifier>EDAM:data_1052</dcterms:identifier>
+    <dcterms:source>EDAM 1.25 (2026-06-26), read through EBI OLS, EDAM:data_1052</dcterms:source>
+    <rdfs:comment xml:lang="en">A Uniform Resource Locator (URL). (EDAM:data_1052)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Pathway"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    <rdfs:seeAlso rdf:resource="http://edamontology.org/data_1052"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#tissueClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">tissue class</rdfs:label>
+    <dcterms:identifier>TPKG26-05</dcterms:identifier>
+    <dcterms:source>written by the project (from the Phase 1 inspection of CellMarker)</dcterms:source>
+    <rdfs:comment xml:lang="en">The broad tissue or organ category under which CellMarker groups a record (138 values, e.g. Lung, Bone); a tissue class contains one or more tissue types. (TPKG26-05)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#CellType"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#cellName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">cell name</rdfs:label>
+    <dcterms:identifier>EDAM:data_2892</dcterms:identifier>
+    <dcterms:source>EDAM 1.25 (2026-06-26), read through EBI OLS, EDAM:data_2892</dcterms:source>
+    <rdfs:comment xml:lang="en">The name of a type or group of cells. (EDAM:data_2892)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#CellType"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:seeAlso rdf:resource="http://edamontology.org/data_2892"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#cellOntologyId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">Cell Ontology ID</rdfs:label>
+    <dcterms:identifier>EDAM:data_3238</dcterms:identifier>
+    <dcterms:source>EDAM 1.25 (2026-06-26), read through EBI OLS, EDAM:data_3238</dcterms:source>
+    <rdfs:comment xml:lang="en">Cell type ontology concept ID. (EDAM:data_3238)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#CellType"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:seeAlso rdf:resource="http://edamontology.org/data_3238"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#approvedSymbol">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">approved symbol</rdfs:label>
+    <dcterms:identifier>NCIT:C43568</dcterms:identifier>
+    <dcterms:source>NCI Thesaurus 26.02d (release 2026-03-19), read through EBI OLS, NCIT:C43568</dcterms:source>
+    <rdfs:comment xml:lang="en">A unique gene name approved by an organism specific nomenclature committee. (NCIT:C43568)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Gene"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:seeAlso rdf:resource="http://purl.obolibrary.org/obo/NCIT_C43568"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#Disease">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">disease</rdfs:label>
+    <dcterms:identifier>UKC-67092</dcterms:identifier>
+    <dcterms:source>UKC, concept 67092 (ukc.datascientia.eu)</dcterms:source>
+    <rdfs:comment xml:lang="en">an impairment of health or a condition of abnormal functioning (UKC-67092)</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:seeAlso rdf:resource="http://purl.obolibrary.org/obo/MONDO_0000001"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#isMarkerFor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is marker for</rdfs:label>
+    <dcterms:identifier>RO:0002607</dcterms:identifier>
+    <dcterms:source>Relation Ontology (release 2026-09-04), RO:0002607, read through EBI OLS</dcterms:source>
+    <rdfs:comment xml:lang="en">c is marker for d iff the presence or occurrence of d is correlated with the presence of occurrence of c, and the observation of c is used to infer the presence or occurrence of d. Note that this does not imply that c and d are in a direct causal relationship, as it may be the case that there is a third entity e that stands in a direct causal relationship with c and d. (RO:0002607)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#Gene"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://knowdive.disi.unitn.it/etype#CellType"/>
+    <rdfs:seeAlso rdf:resource="http://purl.obolibrary.org/obo/RO_0002607"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#diseaseCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">disease category</rdfs:label>
+    <dcterms:identifier>TPKG26-06</dcterms:identifier>
+    <dcterms:source>written by the project (from the Phase 1 inspection of CellMarker)</dcterms:source>
+    <rdfs:comment xml:lang="en">The broad health context in which CellMarker reports a cell type: Normal, Cancer, or Disease (other diseases). (TPKG26-06)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#CellType"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#tissueType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">tissue type</rdfs:label>
+    <dcterms:identifier>UKC-28479</dcterms:identifier>
+    <dcterms:source>UKC, concept 28479 (ukc.datascientia.eu)</dcterms:source>
+    <rdfs:comment xml:lang="en">part of an organism consisting of an aggregate of cells having a similar structure and function (UKC-28479)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://knowdive.disi.unitn.it/etype#CellType"/>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n925468f9705e435dbfeb54d5472d7049b2">
+    <rdf:first rdf:resource="http://knowdive.disi.unitn.it/etype#CellType"/>
+    <rdf:rest rdf:nodeID="n925468f9705e435dbfeb54d5472d7049b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://knowdive.disi.unitn.it/etype#Pathway">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">pathway</rdfs:label>
+    <dcterms:identifier>NCIT:C54214</dcterms:identifier>
+    <dcterms:source>NCI Thesaurus 26.02d (release 2026-03-19), NCIT:C54214, read through EBI OLS</dcterms:source>
+    <rdfs:comment xml:lang="en">A set or series of interactions, often forming a network, which biologists have found useful to group together for organizational, historic, biophysical, or other reasons. (NCIT:C54214)</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://knowdive.disi.unitn.it/etype"/>
+    <rdfs:seeAlso rdf:resource="http://purl.obolibrary.org/obo/NCIT_C54214"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n925468f9705e435dbfeb54d5472d7049b3">
+    <rdf:first rdf:resource="http://knowdive.disi.unitn.it/etype#Disease"/>
+    <rdf:rest rdf:nodeID="n925468f9705e435dbfeb54d5472d7049b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n925468f9705e435dbfeb54d5472d7049b4">
+    <rdf:first rdf:resource="http://knowdive.disi.unitn.it/etype#Gene"/>
+    <rdf:rest rdf:nodeID="n925468f9705e435dbfeb54d5472d7049b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/identifier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/created">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+</rdf:RDF>

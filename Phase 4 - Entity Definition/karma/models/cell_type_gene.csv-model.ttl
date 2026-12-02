@@ -1,0 +1,840 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix km-dev: <http://isi.edu/integration/karma/dev#> .
+
+_:node1k8s1k79kx1 a km-dev:R2RMLMapping ;
+	km-dev:sourceName "cell_type_gene.csv" ;
+	km-dev:modelPublicationTime "1796237565236"^^xsd:long ;
+	km-dev:modelVersion "1.7" ;
+	km-dev:hasInputColumns "[[{\"columnName\":\"hgncId\"}],[{\"columnName\":\"cellName\"}],[{\"columnName\":\"tissueClass\"}],[{\"columnName\":\"diseaseCategory\"}],[{\"columnName\":\"markerKind\"}]]" ;
+	km-dev:hasOutputColumns "[[{\"columnName\":\"geneUri\"}],[{\"columnName\":\"celltypeUri\"}],[{\"columnName\":\"reportedUri\"}],[{\"columnName\":\"predictedUri\"}]]" ;
+	km-dev:hasModelLabel "cell_type_gene.csv" ;
+	km-dev:hasBaseURI "http://knowdive.disi.unitn.it/tpkg/" ;
+	km-dev:hasWorksheetHistory """[
+    {
+        \"commandName\": \"SubmitPythonTransformationCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"hgncId\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"newColumnName\",
+                \"type\": \"other\",
+                \"value\": \"geneUri\"
+            },
+            {
+                \"name\": \"transformationCode\",
+                \"type\": \"other\",
+                \"value\": \"return \\\"http://knowdive.disi.unitn.it/tpkg/gene/\\\" + getValue(\\\"hgncId\\\").replace(\\\"HGNC:\\\", \\\"HGNC_\\\")\"
+            },
+            {
+                \"name\": \"errorDefaultValue\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"isJSONOutput\",
+                \"type\": \"other\",
+                \"value\": \"false\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"hgncId\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"geneUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"Transformation\"]
+    },
+    {
+        \"commandName\": \"SubmitPythonTransformationCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"cellName\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"newColumnName\",
+                \"type\": \"other\",
+                \"value\": \"celltypeUri\"
+            },
+            {
+                \"name\": \"transformationCode\",
+                \"type\": \"other\",
+                \"value\": \"import urllib\\ndef enc(s):\\n    if isinstance(s, unicode):\\n        s = s.encode(\\\"utf-8\\\")\\n    return urllib.quote(s, safe=\\\"~\\\").replace(\\\"_\\\", \\\"%5F\\\")\\nreturn (\\\"http://knowdive.disi.unitn.it/tpkg/celltype/\\\" + enc(getValue(\\\"cellName\\\")) + \\\"__\\\"\\n        + enc(getValue(\\\"tissueClass\\\")) + \\\"__\\\" + enc(getValue(\\\"diseaseCategory\\\")))\"
+            },
+            {
+                \"name\": \"errorDefaultValue\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"isJSONOutput\",
+                \"type\": \"other\",
+                \"value\": \"false\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"cellName\\\"}]},{\\\"value\\\":[{\\\"columnName\\\":\\\"tissueClass\\\"}]},{\\\"value\\\":[{\\\"columnName\\\":\\\"diseaseCategory\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"celltypeUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"Transformation\"]
+    },
+    {
+        \"commandName\": \"SubmitPythonTransformationCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"markerKind\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"newColumnName\",
+                \"type\": \"other\",
+                \"value\": \"reportedUri\"
+            },
+            {
+                \"name\": \"transformationCode\",
+                \"type\": \"other\",
+                \"value\": \"return getValue(\\\"celltypeUri\\\") if getValue(\\\"markerKind\\\") == \\\"reported\\\" else \\\"\\\"\"
+            },
+            {
+                \"name\": \"errorDefaultValue\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"isJSONOutput\",
+                \"type\": \"other\",
+                \"value\": \"false\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"celltypeUri\\\"}]},{\\\"value\\\":[{\\\"columnName\\\":\\\"markerKind\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"reportedUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"Transformation\"]
+    },
+    {
+        \"commandName\": \"SubmitPythonTransformationCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"markerKind\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"newColumnName\",
+                \"type\": \"other\",
+                \"value\": \"predictedUri\"
+            },
+            {
+                \"name\": \"transformationCode\",
+                \"type\": \"other\",
+                \"value\": \"return getValue(\\\"celltypeUri\\\") if getValue(\\\"markerKind\\\") == \\\"predicted\\\" else \\\"\\\"\"
+            },
+            {
+                \"name\": \"errorDefaultValue\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"isJSONOutput\",
+                \"type\": \"other\",
+                \"value\": \"false\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"celltypeUri\\\"}]},{\\\"value\\\":[{\\\"columnName\\\":\\\"markerKind\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"predictedUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"Transformation\"]
+    },
+    {
+        \"commandName\": \"SetWorksheetPropertiesCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"properties\",
+                \"type\": \"other\",
+                \"value\": {
+                    \"graphLabel\": \"\",
+                    \"hasBaseURI\": true,
+                    \"baseURI\": \"http://knowdive.disi.unitn.it/tpkg/\",
+                    \"hasPrefix\": false,
+                    \"hasServiceProperties\": false
+                }
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            }
+        ],
+        \"tags\": [\"Transformation\"]
+    },
+    {
+        \"commandName\": \"SetWorksheetPropertiesCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"properties\",
+                \"type\": \"other\",
+                \"value\": {
+                    \"graphLabel\": \"\",
+                    \"hasBaseURI\": false,
+                    \"prefix\": \"tpkg\",
+                    \"hasPrefix\": true,
+                    \"hasServiceProperties\": false
+                }
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            }
+        ],
+        \"tags\": [\"Transformation\"]
+    },
+    {
+        \"commandName\": \"SetMetaPropertyCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"geneUri\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"metaPropertyName\",
+                \"type\": \"other\",
+                \"value\": \"isUriOfClass\"
+            },
+            {
+                \"name\": \"metaPropertyUri\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#Gene\"
+            },
+            {
+                \"name\": \"metaPropertyId\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#Gene1\"
+            },
+            {
+                \"name\": \"SemanticTypesArray\",
+                \"type\": \"other\",
+                \"value\": [{
+                    \"DomainUri\": \"http://knowdive.disi.unitn.it/etype#Gene\",
+                    \"DomainId\": \"http://knowdive.disi.unitn.it/etype#Gene1\",
+                    \"isPrimary\": true,
+                    \"isProvenance\": false,
+                    \"FullType\": \"http://isi.edu/integration/karma/dev#classLink\",
+                    \"DomainLabel\": \"http://knowdive.disi.unitn.it/etype#Gene/Gene1 (add)\"
+                }]
+            },
+            {
+                \"name\": \"trainAndShowUpdates\",
+                \"type\": \"other\",
+                \"value\": true
+            },
+            {
+                \"name\": \"rdfLiteralType\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"language\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"geneUri\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"geneUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"SemanticType\"]
+    },
+    {
+        \"commandName\": \"SetMetaPropertyCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"celltypeUri\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"metaPropertyName\",
+                \"type\": \"other\",
+                \"value\": \"isUriOfClass\"
+            },
+            {
+                \"name\": \"metaPropertyUri\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#CellType\"
+            },
+            {
+                \"name\": \"metaPropertyId\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#CellType1\"
+            },
+            {
+                \"name\": \"SemanticTypesArray\",
+                \"type\": \"other\",
+                \"value\": [{
+                    \"DomainUri\": \"http://knowdive.disi.unitn.it/etype#CellType\",
+                    \"DomainId\": \"http://knowdive.disi.unitn.it/etype#CellType1\",
+                    \"isPrimary\": true,
+                    \"isProvenance\": false,
+                    \"FullType\": \"http://isi.edu/integration/karma/dev#classLink\",
+                    \"DomainLabel\": \"http://knowdive.disi.unitn.it/etype#CellType/CellType1 (add)\"
+                }]
+            },
+            {
+                \"name\": \"trainAndShowUpdates\",
+                \"type\": \"other\",
+                \"value\": true
+            },
+            {
+                \"name\": \"rdfLiteralType\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"language\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"celltypeUri\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"celltypeUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"SemanticType\"]
+    },
+    {
+        \"commandName\": \"SetMetaPropertyCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"predictedUri\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"metaPropertyName\",
+                \"type\": \"other\",
+                \"value\": \"isUriOfClass\"
+            },
+            {
+                \"name\": \"metaPropertyUri\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#CellType\"
+            },
+            {
+                \"name\": \"metaPropertyId\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#CellType2\"
+            },
+            {
+                \"name\": \"SemanticTypesArray\",
+                \"type\": \"other\",
+                \"value\": [{
+                    \"DomainUri\": \"http://knowdive.disi.unitn.it/etype#CellType\",
+                    \"DomainId\": \"http://knowdive.disi.unitn.it/etype#CellType2\",
+                    \"isPrimary\": true,
+                    \"isProvenance\": false,
+                    \"FullType\": \"http://isi.edu/integration/karma/dev#classLink\",
+                    \"DomainLabel\": \"http://knowdive.disi.unitn.it/etype#CellType/CellType2 (add)\"
+                }]
+            },
+            {
+                \"name\": \"trainAndShowUpdates\",
+                \"type\": \"other\",
+                \"value\": true
+            },
+            {
+                \"name\": \"rdfLiteralType\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"language\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"predictedUri\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"predictedUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"SemanticType\"]
+    },
+    {
+        \"commandName\": \"SetMetaPropertyCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"hNodeId\",
+                \"type\": \"hNodeId\",
+                \"value\": [{\"columnName\": \"reportedUri\"}]
+            },
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"selectionName\",
+                \"type\": \"other\",
+                \"value\": \"DEFAULT_TEST\"
+            },
+            {
+                \"name\": \"metaPropertyName\",
+                \"type\": \"other\",
+                \"value\": \"isUriOfClass\"
+            },
+            {
+                \"name\": \"metaPropertyUri\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#CellType\"
+            },
+            {
+                \"name\": \"metaPropertyId\",
+                \"type\": \"other\",
+                \"value\": \"http://knowdive.disi.unitn.it/etype#CellType3\"
+            },
+            {
+                \"name\": \"SemanticTypesArray\",
+                \"type\": \"other\",
+                \"value\": [{
+                    \"DomainUri\": \"http://knowdive.disi.unitn.it/etype#CellType\",
+                    \"DomainId\": \"http://knowdive.disi.unitn.it/etype#CellType3\",
+                    \"isPrimary\": true,
+                    \"isProvenance\": false,
+                    \"FullType\": \"http://isi.edu/integration/karma/dev#classLink\",
+                    \"DomainLabel\": \"http://knowdive.disi.unitn.it/etype#CellType/CellType3 (add)\"
+                }]
+            },
+            {
+                \"name\": \"trainAndShowUpdates\",
+                \"type\": \"other\",
+                \"value\": true
+            },
+            {
+                \"name\": \"rdfLiteralType\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"language\",
+                \"type\": \"other\",
+                \"value\": \"\"
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"reportedUri\\\"}]}]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[{\\\"value\\\":[{\\\"columnName\\\":\\\"reportedUri\\\"}]}]\"
+            }
+        ],
+        \"tags\": [\"SemanticType\"]
+    },
+    {
+        \"commandName\": \"AddLinkCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"edge\",
+                \"type\": \"other\",
+                \"value\": {
+                    \"edgeTargetId\": \"http://knowdive.disi.unitn.it/etype#CellType1\",
+                    \"edgeId\": \"http://knowdive.disi.unitn.it/etype#isMarkerFor\",
+                    \"edgeTargetUri\": \"http://knowdive.disi.unitn.it/etype#CellType\",
+                    \"edgeSourceId\": \"http://knowdive.disi.unitn.it/etype#Gene1\",
+                    \"edgeSourceUri\": \"http://knowdive.disi.unitn.it/etype#Gene\"
+                }
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            }
+        ],
+        \"tags\": [\"Modeling\"]
+    },
+    {
+        \"commandName\": \"AddLinkCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"edge\",
+                \"type\": \"other\",
+                \"value\": {
+                    \"edgeTargetId\": \"http://knowdive.disi.unitn.it/etype#CellType2\",
+                    \"edgeId\": \"http://knowdive.disi.unitn.it/etype#isPredictedMarkerFor\",
+                    \"edgeTargetUri\": \"http://knowdive.disi.unitn.it/etype#CellType\",
+                    \"edgeSourceId\": \"http://knowdive.disi.unitn.it/etype#Gene1\",
+                    \"edgeSourceUri\": \"http://knowdive.disi.unitn.it/etype#Gene\"
+                }
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            }
+        ],
+        \"tags\": [\"Modeling\"]
+    },
+    {
+        \"commandName\": \"AddLinkCommand\",
+        \"model\": \"new\",
+        \"inputParameters\": [
+            {
+                \"name\": \"worksheetId\",
+                \"type\": \"worksheetId\",
+                \"value\": \"W\"
+            },
+            {
+                \"name\": \"edge\",
+                \"type\": \"other\",
+                \"value\": {
+                    \"edgeTargetId\": \"http://knowdive.disi.unitn.it/etype#CellType3\",
+                    \"edgeId\": \"http://knowdive.disi.unitn.it/etype#isReportedMarkerFor\",
+                    \"edgeTargetUri\": \"http://knowdive.disi.unitn.it/etype#CellType\",
+                    \"edgeSourceId\": \"http://knowdive.disi.unitn.it/etype#Gene1\",
+                    \"edgeSourceUri\": \"http://knowdive.disi.unitn.it/etype#Gene\"
+                }
+            },
+            {
+                \"name\": \"inputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            },
+            {
+                \"name\": \"outputColumns\",
+                \"type\": \"hNodeIdList\",
+                \"value\": \"[]\"
+            }
+        ],
+        \"tags\": [\"Modeling\"]
+    }
+]""" .
+
+km-dev:TriplesMap_60211d9c-da53-412a-bbf9-c123ecc62917 a rr:TriplesMap .
+
+_:node1k8s1k79kx1 km-dev:hasTriplesMap km-dev:TriplesMap_60211d9c-da53-412a-bbf9-c123ecc62917 .
+
+km-dev:TriplesMap_60211d9c-da53-412a-bbf9-c123ecc62917 km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx2 rr:tableName "cell_type_gene.csv" ;
+	a rr:LogicalTable ;
+	km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx1 km-dev:hasLogicalTable _:node1k8s1k79kx2 .
+
+km-dev:TriplesMap_60211d9c-da53-412a-bbf9-c123ecc62917 rr:logicalTable _:node1k8s1k79kx2 ;
+	rr:subjectMap _:node1k8s1k79kx3 .
+
+_:node1k8s1k79kx1 km-dev:hasSubjectMap _:node1k8s1k79kx3 .
+
+_:node1k8s1k79kx3 km-dev:isPartOfMapping _:node1k8s1k79kx1 ;
+	a rr:SubjectMap ;
+	km-dev:alignmentNodeId "http://knowdive.disi.unitn.it/etype#Gene1" ;
+	rr:class <http://knowdive.disi.unitn.it/etype#Gene> ;
+	rr:template "{geneUri}" ;
+	a km-dev:steinerTreeRootNode .
+
+km-dev:PredicateObjectMap_657d7ea7-218e-43d1-a9ba-629580f84cc3 rr:predicate <http://knowdive.disi.unitn.it/etype#isMarkerFor> .
+
+km-dev:RefObjectMap_ecbbfe7e-2037-485c-916e-1ee7e0592915 a rr:RefObjectMap , rr:ObjectMap ;
+	rr:parentTriplesMap km-dev:TriplesMap_628bde19-90ce-4727-92e5-8b3e451ecef0 ;
+	km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx1 km-dev:hasObjectMap km-dev:RefObjectMap_ecbbfe7e-2037-485c-916e-1ee7e0592915 .
+
+km-dev:PredicateObjectMap_657d7ea7-218e-43d1-a9ba-629580f84cc3 rr:objectMap km-dev:RefObjectMap_ecbbfe7e-2037-485c-916e-1ee7e0592915 .
+
+km-dev:TriplesMap_60211d9c-da53-412a-bbf9-c123ecc62917 rr:predicateObjectMap km-dev:PredicateObjectMap_657d7ea7-218e-43d1-a9ba-629580f84cc3 .
+
+km-dev:PredicateObjectMap_657d7ea7-218e-43d1-a9ba-629580f84cc3 a rr:PredicateObjectMap ;
+	km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx1 km-dev:hasPredicateObjectMap km-dev:PredicateObjectMap_657d7ea7-218e-43d1-a9ba-629580f84cc3 .
+
+km-dev:PredicateObjectMap_3ba4ad6e-bc46-4dee-95f5-0c0c7a2b46c3 rr:predicate <http://knowdive.disi.unitn.it/etype#isPredictedMarkerFor> .
+
+km-dev:RefObjectMap_88c06719-bf86-4292-8e50-a22864333607 a rr:RefObjectMap , rr:ObjectMap ;
+	rr:parentTriplesMap km-dev:TriplesMap_412bbd41-fbcc-428f-b9a5-a095fe5dc28e ;
+	km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx1 km-dev:hasObjectMap km-dev:RefObjectMap_88c06719-bf86-4292-8e50-a22864333607 .
+
+km-dev:PredicateObjectMap_3ba4ad6e-bc46-4dee-95f5-0c0c7a2b46c3 rr:objectMap km-dev:RefObjectMap_88c06719-bf86-4292-8e50-a22864333607 .
+
+km-dev:TriplesMap_60211d9c-da53-412a-bbf9-c123ecc62917 rr:predicateObjectMap km-dev:PredicateObjectMap_3ba4ad6e-bc46-4dee-95f5-0c0c7a2b46c3 .
+
+km-dev:PredicateObjectMap_3ba4ad6e-bc46-4dee-95f5-0c0c7a2b46c3 a rr:PredicateObjectMap ;
+	km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx1 km-dev:hasPredicateObjectMap km-dev:PredicateObjectMap_3ba4ad6e-bc46-4dee-95f5-0c0c7a2b46c3 .
+
+km-dev:PredicateObjectMap_a12c6531-5198-4211-882f-18c99bd70da0 rr:predicate <http://knowdive.disi.unitn.it/etype#isReportedMarkerFor> .
+
+km-dev:RefObjectMap_820ffce3-0d48-4a9f-8463-bfcaeb8e75b1 a rr:RefObjectMap , rr:ObjectMap ;
+	rr:parentTriplesMap km-dev:TriplesMap_c84bc73c-2739-486e-b925-8cc36c4e591c ;
+	km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx1 km-dev:hasObjectMap km-dev:RefObjectMap_820ffce3-0d48-4a9f-8463-bfcaeb8e75b1 .
+
+km-dev:PredicateObjectMap_a12c6531-5198-4211-882f-18c99bd70da0 rr:objectMap km-dev:RefObjectMap_820ffce3-0d48-4a9f-8463-bfcaeb8e75b1 .
+
+km-dev:TriplesMap_60211d9c-da53-412a-bbf9-c123ecc62917 rr:predicateObjectMap km-dev:PredicateObjectMap_a12c6531-5198-4211-882f-18c99bd70da0 .
+
+km-dev:PredicateObjectMap_a12c6531-5198-4211-882f-18c99bd70da0 a rr:PredicateObjectMap ;
+	km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx1 km-dev:hasPredicateObjectMap km-dev:PredicateObjectMap_a12c6531-5198-4211-882f-18c99bd70da0 .
+
+km-dev:TriplesMap_628bde19-90ce-4727-92e5-8b3e451ecef0 a rr:TriplesMap .
+
+_:node1k8s1k79kx1 km-dev:hasTriplesMap km-dev:TriplesMap_628bde19-90ce-4727-92e5-8b3e451ecef0 .
+
+km-dev:TriplesMap_628bde19-90ce-4727-92e5-8b3e451ecef0 km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx4 rr:tableName "cell_type_gene.csv" ;
+	a rr:LogicalTable ;
+	km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx1 km-dev:hasLogicalTable _:node1k8s1k79kx4 .
+
+km-dev:TriplesMap_628bde19-90ce-4727-92e5-8b3e451ecef0 rr:logicalTable _:node1k8s1k79kx4 ;
+	rr:subjectMap _:node1k8s1k79kx5 .
+
+_:node1k8s1k79kx1 km-dev:hasSubjectMap _:node1k8s1k79kx5 .
+
+_:node1k8s1k79kx5 km-dev:isPartOfMapping _:node1k8s1k79kx1 ;
+	a rr:SubjectMap ;
+	km-dev:alignmentNodeId "http://knowdive.disi.unitn.it/etype#CellType1" ;
+	rr:class <http://knowdive.disi.unitn.it/etype#CellType> ;
+	rr:template "{celltypeUri}" .
+
+km-dev:TriplesMap_412bbd41-fbcc-428f-b9a5-a095fe5dc28e a rr:TriplesMap .
+
+_:node1k8s1k79kx1 km-dev:hasTriplesMap km-dev:TriplesMap_412bbd41-fbcc-428f-b9a5-a095fe5dc28e .
+
+km-dev:TriplesMap_412bbd41-fbcc-428f-b9a5-a095fe5dc28e km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx6 rr:tableName "cell_type_gene.csv" ;
+	a rr:LogicalTable ;
+	km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx1 km-dev:hasLogicalTable _:node1k8s1k79kx6 .
+
+km-dev:TriplesMap_412bbd41-fbcc-428f-b9a5-a095fe5dc28e rr:logicalTable _:node1k8s1k79kx6 ;
+	rr:subjectMap _:node1k8s1k79kx7 .
+
+_:node1k8s1k79kx1 km-dev:hasSubjectMap _:node1k8s1k79kx7 .
+
+_:node1k8s1k79kx7 km-dev:isPartOfMapping _:node1k8s1k79kx1 ;
+	a rr:SubjectMap ;
+	km-dev:alignmentNodeId "http://knowdive.disi.unitn.it/etype#CellType2" ;
+	rr:class <http://knowdive.disi.unitn.it/etype#CellType> ;
+	rr:template "{predictedUri}" .
+
+km-dev:TriplesMap_c84bc73c-2739-486e-b925-8cc36c4e591c a rr:TriplesMap .
+
+_:node1k8s1k79kx1 km-dev:hasTriplesMap km-dev:TriplesMap_c84bc73c-2739-486e-b925-8cc36c4e591c .
+
+km-dev:TriplesMap_c84bc73c-2739-486e-b925-8cc36c4e591c km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx8 rr:tableName "cell_type_gene.csv" ;
+	a rr:LogicalTable ;
+	km-dev:isPartOfMapping _:node1k8s1k79kx1 .
+
+_:node1k8s1k79kx1 km-dev:hasLogicalTable _:node1k8s1k79kx8 .
+
+km-dev:TriplesMap_c84bc73c-2739-486e-b925-8cc36c4e591c rr:logicalTable _:node1k8s1k79kx8 ;
+	rr:subjectMap _:node1k8s1k79kx9 .
+
+_:node1k8s1k79kx1 km-dev:hasSubjectMap _:node1k8s1k79kx9 .
+
+_:node1k8s1k79kx9 km-dev:isPartOfMapping _:node1k8s1k79kx1 ;
+	a rr:SubjectMap ;
+	km-dev:alignmentNodeId "http://knowdive.disi.unitn.it/etype#CellType3" ;
+	rr:class <http://knowdive.disi.unitn.it/etype#CellType> ;
+	rr:template "{reportedUri}" .

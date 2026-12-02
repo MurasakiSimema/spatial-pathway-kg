@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Extra declaration used only in Karma (Phase 4). The KG uses rdfs:seeAlso to link an
+  instance to the record of the same entity in a reference resource (HGNC, MONDO, Cell
+  Ontology). The teleology does not declare rdfs:seeAlso as a property, and Karma only offers
+  declared properties when a link is added, so it is declared here as an object property.
+  This file is not part of the teleology and is not loaded in the KG.
+-->
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <owl:Ontology rdf:about="http://knowdive.disi.unitn.it/etype/karma-extra"/>
+  <owl:ObjectProperty rdf:about="http://www.w3.org/2000/01/rdf-schema#seeAlso">
+    <rdfs:label xml:lang="en">see also</rdfs:label>
+  </owl:ObjectProperty>
+</rdf:RDF>
