@@ -1,0 +1,92 @@
+{
+  "built": "2026-12-02",
+  "teleology": "tpkg_knowledge_teleology.ttl",
+  "teleologyTriples": 223,
+  "files": [
+    {
+      "csv": "genes.csv",
+      "rows": 26893,
+      "file": "kg_genes.ttl",
+      "triples": 219984,
+      "dataTriples": 219761,
+      "bytes": 10657821,
+      "sha256": "a5d43b1c66a4fbf5a1c537606ad136e6b5049df982eb4e1ddfe3c60a1cb5287f",
+      "gzFile": "kg_genes.ttl.gz",
+      "gzBytes": 908017,
+      "gzSha256": "a39e8527f3e2f0522c179d07eac755573fa72a6935ce709f0a110dd26e4a3d79"
+    },
+    {
+      "csv": "pathways.csv",
+      "rows": 50,
+      "file": "kg_pathways.ttl",
+      "triples": 423,
+      "dataTriples": 200,
+      "bytes": 28367,
+      "sha256": "a476d1505b9d436259e7c321fe9a4cfec6962d6d6307d6834627beaa30bc6905",
+      "gzFile": "kg_pathways.ttl.gz",
+      "gzBytes": 4525,
+      "gzSha256": "43fbe66acaab2a81df2d5ca0c3e2db3b96d95a40769d5da3253204175dfa1615"
+    },
+    {
+      "csv": "cell_types.csv",
+      "rows": 12460,
+      "file": "kg_cell_types.ttl",
+      "triples": 117475,
+      "dataTriples": 117252,
+      "bytes": 5362879,
+      "sha256": "4f358329d7d93dce96917780b9e466d9033fe8e43b2c7d4969c07c11b54835fc",
+      "gzFile": "kg_cell_types.ttl.gz",
+      "gzBytes": 310113,
+      "gzSha256": "f7d0f25c4392c0fcdabf465e82cb603cf5d994e83813d80bb730d62a9682a427"
+    },
+    {
+      "csv": "diseases.csv",
+      "rows": 517,
+      "file": "kg_diseases.ttl",
+      "triples": 2853,
+      "dataTriples": 2630,
+      "bytes": 142292,
+      "sha256": "46b391561f38af0d339675c9f59a001aaa541f02d82878ea65fd8208d02cf546",
+      "gzFile": "kg_diseases.ttl.gz",
+      "gzBytes": 18010,
+      "gzSha256": "0fc1ec530808f429175620f95acb9b829182ce030b08a0afcb903ca9d4f78990"
+    },
+    {
+      "csv": "pathway_gene.csv",
+      "rows": 7321,
+      "file": "kg_pathway_gene.ttl",
+      "triples": 7544,
+      "dataTriples": 7321,
+      "bytes": 897218,
+      "sha256": "0bc9a6a15c22987d52f6b1aeb322921392cb1363cbde0ff711cb398ff3d8fbfc",
+      "gzFile": "kg_pathway_gene.ttl.gz",
+      "gzBytes": 34387,
+      "gzSha256": "594c848b9e120ae120091eac75d3b8b8a19d574c7d3a5d49a7d1a7f0e0919777"
+    },
+    {
+      "csv": "cell_type_gene.csv",
+      "rows": 873776,
+      "file": "kg_cell_type_gene.ttl",
+      "triples": 1747775,
+      "dataTriples": 1747552,
+      "bytes": 165538339,
+      "sha256": "799e5b25c1aeac59cd4dc143d0210b166fe85b414a741db7172875bda8a31121",
+      "gzFile": "kg_cell_type_gene.ttl.gz",
+      "gzBytes": 7314633,
+      "gzSha256": "4670a0e3bf249daf4906fb97c6a04e903677fcdd6d76d4418e7910dca9c884ef"
+    },
+    {
+      "csv": "cell_type_disease.csv",
+      "rows": 10254,
+      "file": "kg_cell_type_disease.ttl",
+      "triples": 10477,
+      "dataTriples": 10254,
+      "bytes": 1251986,
+      "sha256": "35761573a3afc4f49b06a55d4c99774eb2796a193e999e15e6b5c539cf44f047",
+      "gzFile": "kg_cell_type_disease.ttl.gz",
+      "gzBytes": 67103,
+      "gzSha256": "1fc5512019f44e8b5fbf22739aa1184baf424d99a41d4075b766c4c2e005c431"
+    }
+  ],
+  "dataTriplesTotal": 2104970
+}

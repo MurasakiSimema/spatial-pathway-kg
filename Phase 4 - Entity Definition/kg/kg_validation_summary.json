@@ -1,0 +1,331 @@
+{
+  "teleology": "tpkg_knowledge_teleology.ttl",
+  "instances": {
+    "Gene": 26893,
+    "Pathway": 50,
+    "CellType": 12460,
+    "Disease": 517
+  },
+  "links": {
+    "participatesIn": 7321,
+    "isMarkerFor": 873776,
+    "isReportedMarkerFor": 101897,
+    "isPredictedMarkerFor": 771879,
+    "observedIn": 10254
+  },
+  "dataTriples": 2104970,
+  "checks": 62,
+  "passed": 62,
+  "results": [
+    {
+      "check": "matching: no source gene symbol is attached to two Genes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "matching: no source disease string is attached to two Diseases",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "matching: approved symbols, Pathway labels and Disease labels are unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "matching: no duplicated link rows (pathway-gene, gene-cell type, cell type-disease)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "files and their .gz copies match the SHA-256 of kg_build_summary.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_genes.ttl: besides the instances, the file is exactly the teleology",
+      "passed": true,
+      "detail": "223 non-instance triples, teleology 223"
+    },
+    {
+      "check": "kg_genes.ttl: only teleology terms, rdf:type, rdfs:label, rdfs:seeAlso",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_genes.ttl: no blank node in the instance data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_genes.ttl: object values have the right kind and datatype",
+      "passed": true,
+      "detail": "0 errors"
+    },
+    {
+      "check": "kg_genes.ttl: 26893 rows -> 26893 instances of tpkg:Gene",
+      "passed": true,
+      "detail": "26893 instances"
+    },
+    {
+      "check": "kg_genes.ttl: one EType per instance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_genes.ttl: instance URIs are the ones built from the identifiers (Phase 3 policy)",
+      "passed": true,
+      "detail": "0 differ"
+    },
+    {
+      "check": "kg_genes.ttl: every instance has exactly one rdfs:label",
+      "passed": true,
+      "detail": "0 without"
+    },
+    {
+      "check": "kg_genes.ttl: identifier tpkg:hgncId present once and unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_pathways.ttl: besides the instances, the file is exactly the teleology",
+      "passed": true,
+      "detail": "223 non-instance triples, teleology 223"
+    },
+    {
+      "check": "kg_pathways.ttl: only teleology terms, rdf:type, rdfs:label, rdfs:seeAlso",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_pathways.ttl: no blank node in the instance data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_pathways.ttl: object values have the right kind and datatype",
+      "passed": true,
+      "detail": "0 errors"
+    },
+    {
+      "check": "kg_pathways.ttl: 50 rows -> 50 instances of tpkg:Pathway",
+      "passed": true,
+      "detail": "50 instances"
+    },
+    {
+      "check": "kg_pathways.ttl: one EType per instance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_pathways.ttl: instance URIs are the ones built from the identifiers (Phase 3 policy)",
+      "passed": true,
+      "detail": "0 differ"
+    },
+    {
+      "check": "kg_pathways.ttl: every instance has exactly one rdfs:label",
+      "passed": true,
+      "detail": "0 without"
+    },
+    {
+      "check": "kg_pathways.ttl: identifier tpkg:hallmarkId present once and unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_cell_types.ttl: besides the instances, the file is exactly the teleology",
+      "passed": true,
+      "detail": "223 non-instance triples, teleology 223"
+    },
+    {
+      "check": "kg_cell_types.ttl: only teleology terms, rdf:type, rdfs:label, rdfs:seeAlso",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_cell_types.ttl: no blank node in the instance data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_cell_types.ttl: object values have the right kind and datatype",
+      "passed": true,
+      "detail": "0 errors"
+    },
+    {
+      "check": "kg_cell_types.ttl: 12460 rows -> 12460 instances of tpkg:CellType",
+      "passed": true,
+      "detail": "12460 instances"
+    },
+    {
+      "check": "kg_cell_types.ttl: one EType per instance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_cell_types.ttl: instance URIs are the ones built from the identifiers (Phase 3 policy)",
+      "passed": true,
+      "detail": "0 differ"
+    },
+    {
+      "check": "kg_cell_types.ttl: every instance has exactly one rdfs:label",
+      "passed": true,
+      "detail": "0 without"
+    },
+    {
+      "check": "kg_cell_types.ttl: identifying set (cellName, tissueClass, diseaseCategory) present once, unique and equal to the URI key",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_diseases.ttl: besides the instances, the file is exactly the teleology",
+      "passed": true,
+      "detail": "223 non-instance triples, teleology 223"
+    },
+    {
+      "check": "kg_diseases.ttl: only teleology terms, rdf:type, rdfs:label, rdfs:seeAlso",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_diseases.ttl: no blank node in the instance data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_diseases.ttl: object values have the right kind and datatype",
+      "passed": true,
+      "detail": "0 errors"
+    },
+    {
+      "check": "kg_diseases.ttl: 517 rows -> 517 instances of tpkg:Disease",
+      "passed": true,
+      "detail": "517 instances"
+    },
+    {
+      "check": "kg_diseases.ttl: one EType per instance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_diseases.ttl: instance URIs are the ones built from the identifiers (Phase 3 policy)",
+      "passed": true,
+      "detail": "0 differ"
+    },
+    {
+      "check": "kg_diseases.ttl: every instance has exactly one rdfs:label",
+      "passed": true,
+      "detail": "0 without"
+    },
+    {
+      "check": "kg_diseases.ttl: identifier tpkg:mondoId present once and unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_pathway_gene.ttl: besides the instances, the file is exactly the teleology",
+      "passed": true,
+      "detail": "223 non-instance triples, teleology 223"
+    },
+    {
+      "check": "kg_pathway_gene.ttl: only teleology terms, rdf:type, rdfs:label, rdfs:seeAlso",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_pathway_gene.ttl: no blank node in the instance data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_pathway_gene.ttl: object values have the right kind and datatype",
+      "passed": true,
+      "detail": "0 errors"
+    },
+    {
+      "check": "kg_pathway_gene.ttl: link counts equal the rows of pathway_gene.csv",
+      "passed": true,
+      "detail": "tpkg:participatesIn=7321"
+    },
+    {
+      "check": "kg_pathway_gene.ttl: every link joins instances of its domain and range EType defined in the entity files",
+      "passed": true,
+      "detail": "0 bad links"
+    },
+    {
+      "check": "kg_cell_type_gene.ttl: besides the instances, the file is exactly the teleology",
+      "passed": true,
+      "detail": "223 non-instance triples, teleology 223"
+    },
+    {
+      "check": "kg_cell_type_gene.ttl: only teleology terms, rdf:type, rdfs:label, rdfs:seeAlso",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_cell_type_gene.ttl: no blank node in the instance data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_cell_type_gene.ttl: object values have the right kind and datatype",
+      "passed": true,
+      "detail": "0 errors"
+    },
+    {
+      "check": "kg_cell_type_gene.ttl: link counts equal the rows of cell_type_gene.csv",
+      "passed": true,
+      "detail": "tpkg:isMarkerFor=873776, tpkg:isReportedMarkerFor=101897, tpkg:isPredictedMarkerFor=771879"
+    },
+    {
+      "check": "kg_cell_type_gene.ttl: every isMarkerFor link has exactly one sub-property, and every sub-property link its parent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_cell_type_gene.ttl: every link joins instances of its domain and range EType defined in the entity files",
+      "passed": true,
+      "detail": "0 bad links"
+    },
+    {
+      "check": "kg_cell_type_disease.ttl: besides the instances, the file is exactly the teleology",
+      "passed": true,
+      "detail": "223 non-instance triples, teleology 223"
+    },
+    {
+      "check": "kg_cell_type_disease.ttl: only teleology terms, rdf:type, rdfs:label, rdfs:seeAlso",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_cell_type_disease.ttl: no blank node in the instance data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "kg_cell_type_disease.ttl: object values have the right kind and datatype",
+      "passed": true,
+      "detail": "0 errors"
+    },
+    {
+      "check": "kg_cell_type_disease.ttl: link counts equal the rows of cell_type_disease.csv",
+      "passed": true,
+      "detail": "tpkg:observedIn=10254"
+    },
+    {
+      "check": "kg_cell_type_disease.ttl: every link joins instances of its domain and range EType defined in the entity files",
+      "passed": true,
+      "detail": "0 bad links"
+    },
+    {
+      "check": "no instance without links",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the Phase 3 test graph (without its dataset resource) is contained in the KG",
+      "passed": true,
+      "detail": "0 test triples missing"
+    }
+  ]
+}

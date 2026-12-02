@@ -17,3 +17,7 @@ EDIT*.md
 # Python
 __pycache__/
 *.pyc
+
+# KG files (Phase 4): too large for git, published as GitHub release assets (decision E4)
+Phase 4 - Entity Definition/kg/*.ttl
+Phase 4 - Entity Definition/kg/*.ttl.gz

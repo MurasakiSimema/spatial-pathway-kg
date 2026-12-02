@@ -60,12 +60,14 @@ spatial-pathway-kg/
 │                                        # Language Resource Table (CSV) & language teleontology (Turtle)
 ├── Phase 3 - Knowledge Definition/      # Decisions, knowledge teleology (Turtle), URI policy,
 │                                        # dataset alignment, test graph & validation summary
-├── Phase 4 - Entity Definition/
+├── Phase 4 - Entity Definition/         # Decisions, entity matching, entity identification, entity mapping
 │   ├── data/raw/                        # Raw sources (not committed, see SOURCES.md)
 │   ├── data/processed/                  # Filtered and cleaned CSVs produced in Phase 2
+│   ├── kg/                              # The KG: one Turtle file per processed CSV (published as
+│   │                                    # release assets, not committed) + build & validation summaries
 │   └── src/                             # Python scripts (HGNC resolution, dataset preparation,
 │                                        # MONDO matching, language and knowledge teleology,
-│                                        # URI rules, mapping, test graph, validation) and tests
+│                                        # URI rules, mapping, test graph, KG build, validation) and tests
 ├── Evaluation/                          # Quantitative graph metrics & SPARQL CQ validation
 ├── Metadata/                            # Resource catalog metadata (DC Terms, VoID)
 ├── .agent/                              # Automated agent skills & helper workflows
@@ -77,14 +79,14 @@ spatial-pathway-kg/
 
 ## 📈 Project Status
 
-*Updated on 2026-11-29.*
+*Updated on 2026-12-02.*
 
 | Phase | Status |
 |---|---|
 | 1. Purpose Definition | ✅ Completed |
 | 2. Language Definition | ✅ Completed (knowledge layer and data layer) |
 | 3. Knowledge Definition | ✅ Completed (knowledge teleology, URI policy, dataset alignment and test graph; 33/33 checks passed) |
-| 4. Entity Definition | ⏳ Next (the scripts of Phases 2 and 3 already live in its `src/` folder) |
+| 4. Entity Definition | 🔄 In progress (KG built with Python: 7 Turtle files, 2,104,970 instance triples, 62/62 checks passed; Karma mapping and GraphDB still to do) |
 | 5. Evaluation & Metadata | ⬜ Not started |
 
 **Processed data after Phase 2** (`Phase 4 - Entity Definition/data/processed/`):
@@ -124,4 +126,31 @@ python "Phase 4 - Entity Definition/src/validate_knowledge_definition.py"
 
 They write `tpkg_knowledge_teleology.ttl`, `test_graph.ttl` and `validation_summary.json` in `Phase 3 - Knowledge Definition/`.
 
-The KG, the SPARQL validation of the CQs and the graph metrics will be added in the next phases.
+### Building the Knowledge Graph (Phase 4)
+
+```text
+python "Phase 4 - Entity Definition/src/build_kg.py"
+python "Phase 4 - Entity Definition/src/validate_entity_definition.py"
+```
+
+The first command writes the seven KG files (`kg_*.ttl` and their `.ttl.gz` copies) in `Phase 4 - Entity Definition/kg/`, each with the knowledge teleology included; it takes about 2 minutes and 1.4 GB of memory. The files are not in git (the marker file alone is 165 MB): the compressed files are published as assets of the GitHub release [`kg-v1.0`](https://github.com/MurasakiSimema/spatial-pathway-kg/releases/tag/kg-v1.0), and `kg_build_summary.json` keeps their counts and SHA-256.
+
+To use the released files instead of rebuilding them:
+
+```bash
+gh release download kg-v1.0 --dir "Phase 4 - Entity Definition/kg"
+gunzip "Phase 4 - Entity Definition/kg/"*.ttl.gz
+sha256sum "Phase 4 - Entity Definition/kg/"*.ttl   # compare with kg_build_summary.json
+```
+
+| KG file | Content | Instance triples |
+|---|---|---|
+| `kg_genes.ttl` | 26,893 Genes | 219,761 |
+| `kg_pathways.ttl` | 50 Pathways | 200 |
+| `kg_cell_types.ttl` | 12,460 CellTypes | 117,252 |
+| `kg_diseases.ttl` | 517 Diseases | 2,630 |
+| `kg_pathway_gene.ttl` | *participates in* links | 7,321 |
+| `kg_cell_type_gene.ttl` | *is marker for* links + their sub-properties | 1,747,552 |
+| `kg_cell_type_disease.ttl` | *observed in* links | 10,254 |
+
+The Karma mapping, the GraphDB loading, the SPARQL validation of the CQs and the graph metrics will be added next.
