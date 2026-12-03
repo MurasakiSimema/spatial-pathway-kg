@@ -79,7 +79,7 @@ Unit tests of the mapping and of the URI rules (`src/tests/test_kg_vocabulary.py
 
 From the repository root, after the Phase 2 and Phase 3 scripts (see the README):
 
-```text
+```bash
 python "Phase 4 - Entity Definition/src/build_kg.py"
 python "Phase 4 - Entity Definition/src/validate_entity_definition.py"
 ```

@@ -4,42 +4,26 @@
 them: `karma/tpkg_knowledge_teleology.owl`, `karma/karma_extra_terms.owl`; check:
 `src/compare_karma.py`.*
 
-The KG of `03_entity_mapping.md` is built by our Python scripts. Following E1, the same mapping
-was then done in Karma, as in the course practice: one worksheet per processed CSV file, one
-R2RML model and one RDF output per worksheet (E2). Every RDF published by Karma was compared
-with the KG file built from the same CSV file.
+The KG of `03_entity_mapping.md` is built by our Python scripts. Following E1, the same mapping was then done in Karma: one worksheet per processed CSV file, one
+R2RML model and one RDF output per worksheet (E2). Every RDF published by Karma was compared with the KG file built from the same CSV file.
 
-The KG loaded in GraphDB is the Python one (release `kg-v1.0`). The Karma work shows that the
-mapping can be rebuilt with the course tool and gives the same instance data.
+The KG loaded in GraphDB is the Python one (release `kg-v1.0`). The Karma work shows that the mapping can be rebuilt with the course tool and gives the same instance data.
 
 ## 4.1 Setup
 
-- Karma (Web-Karma) v2.5.2. It was first built from source and run in WSL; the final run used
-  the Windows package, which contains the same web interface (v2.5.2) on Tomcat. The interface
-  was opened in Firefox (see 4.4, iteration 7).
+- Karma (Web-Karma) v2.5.2. It was first built from source and run in WSL; the final run used the Windows package, which contains the last web interface (v2.5.8) on Tomcat. The interface was opened in Firefox (see 4.4, iteration 7).
 - Ontologies imported (Import → From File → OWL Ontology):
   - `karma/tpkg_knowledge_teleology.owl`: the Phase 3 knowledge teleology, saved as RDF/XML (the
     same 223 triples as `tpkg_knowledge_teleology.ttl`);
-  - `karma/karma_extra_terms.owl`: it only declares `rdfs:seeAlso` as an object property. The
-    teleology uses `rdfs:seeAlso` for the links to the reference resources (HGNC, MONDO, Cell
-    Ontology) but does not declare it, and Karma only offers declared properties when a link is
-    added. This file is used only in Karma.
-- CSV files imported from `data/processed/` (comma, `"`, header in row 1, UTF-8), all rows,
-  except `cell_type_gene.csv`: only the first 10,000 rows, to keep the worksheet light in the
-  web interface (the full file has 873,776 rows); the model does not depend on the number of
-  rows.
+  - `karma/karma_extra_terms.owl`: it only declares `rdfs:seeAlso` as an object property. The teleology uses `rdfs:seeAlso` for the links to the reference resources (HGNC, MONDO, Cell Ontology) but does not declare it, and Karma only offers declared properties when a link is added. This file is used only in Karma.
+- CSV files imported from `data/processed/` (comma, `"`, header in row 1, UTF-8), all rows, except `cell_type_gene.csv`: only the first 10,000 rows, to keep the worksheet light in the web interface (the full file has 873,776 rows); the model does not depend on the number of rows.
 - Every worksheet: Base URI `http://knowdive.disi.unitn.it/tpkg/`.
 
 ## 4.2 The mapping in Karma
 
-The processed files are not changed. The URIs follow the rules of `src/kg_vocabulary.py`
-(Phase 3, K4) and are built in Karma with PyTransforms (Python 2, Jython), which add a column to
-the worksheet. The other columns are mapped with semantic types; literals are plain (no literal
-type), except `sourceUrl` (`xsd:anyURI`), as in the KG. Columns not listed get no semantic type.
+The processed files are not changed. The URIs follow the rules of `src/kg_vocabulary.py`(Phase 3, K4) and are built in Karma with PyTransforms (Python 2, Jython), which add a column to the worksheet. The other columns are mapped with semantic types; literals are plain (no literal type), except `sourceUrl` (`xsd:anyURI`), as in the KG. Columns not listed get no semantic type.
 
-A value that becomes a link to an external URI (`rdfs:seeAlso`) needs a node of its own in the
-Karma model: the column gets the semantic type `uri` of class `owl:Thing` (node `Thing1`) and the
-entity node is linked to it with `rdfs:seeAlso`.
+A value that becomes a link to an external URI (`rdfs:seeAlso`) needs a node of its own in the Karma model: the column gets the semantic type `uri` of class `owl:Thing` (node `Thing1`) and the entity node is linked to it with `rdfs:seeAlso`.
 
 | Worksheet | PyTransforms (new column ← code) | Split Values (`\|`) | Semantic types and links |
 |---|---|---|---|
@@ -51,13 +35,9 @@ entity node is linked to it with `rdfs:seeAlso`.
 | `cell_type_disease.csv` | `celltypeUri`, `diseaseUri` (as above) | | `celltypeUri` uri of `CellType1`, `diseaseUri` uri of `Disease1`; `CellType1` `observedIn` `Disease1` |
 | `cell_type_gene.csv` | `geneUri`, `celltypeUri` (as above); `predictedUri`, `reportedUri` (see below) | | `geneUri` uri of `Gene1`; `celltypeUri` uri of `CellType1`; `predictedUri` uri of `CellType2`, `reportedUri` uri of `CellType3` (Duplicate Node); `Gene1` `isMarkerFor` `CellType1`, `isPredictedMarkerFor` `CellType2`, `isReportedMarkerFor` `CellType3` |
 
-`.../` stands for `http://knowdive.disi.unitn.it/tpkg/`. The `geneLabel` column is needed
-because a Karma column has one semantic type, and the approved symbol is used twice (label and
-`approvedSymbol`).
+`.../` stands for `http://knowdive.disi.unitn.it/tpkg/`. The `geneLabel` column is needed because a Karma column has one semantic type, and the approved symbol is used twice (label and`approvedSymbol`).
 
-The CellType URI is the most complex one. The PyTransform repeats `encode_key_part` of
-`kg_vocabulary.py` (UTF-8 percent-encoding, with `_` encoded too, so that `__` only separates the
-three parts of the identifying set):
+The CellType URI is the most complex one. The PyTransform repeats `encode_key_part` of`kg_vocabulary.py` (UTF-8 percent-encoding, with `_` encoded too, so that `__` only separates the three parts of the identifying set):
 
 ```python
 import urllib
@@ -71,9 +51,7 @@ return ("http://knowdive.disi.unitn.it/tpkg/celltype/" + enc(getValue("cellName"
         + enc(getValue("tissueClass")) + "__" + enc(getValue("diseaseCategory")))
 ```
 
-The `inKg` test is only in `cell_types.csv`: the rows with `inKg = no` (D22) get an empty URI, and
-Karma writes no triple with that subject. The relation files only contain cell types of the KG,
-so there the test is not needed.
+The `inKg` test is only in `cell_types.csv`: the rows with `inKg = no` (D22) get an empty URI, and Karma writes no triple with that subject. The relation files only contain cell types of the KG, so there the test is not needed.
 
 The marker sub-properties (D17, D18) are mapped with two more columns that keep the CellType URI
 only for one marker kind; an empty value gives no link:
@@ -129,12 +107,10 @@ So the instance data built by Karma are the same as the Python ones. The differe
 | 2 | `diseases.csv` | `rdfs:seeAlso` could not be chosen for a link: it is not declared in the teleology. | `karma_extra_terms.owl`, which declares it, is imported after the teleology. |
 | 3 | `diseases.csv` | `mondoLink` was set as a second `uri` of `Disease1`: no `rdfs:seeAlso` link was written (2,113 of 2,630 triples equal). | `mondoLink` became the `uri` of a separate `owl:Thing` node, linked with `rdfs:seeAlso`. |
 | 4 | `pathways.csv` | `sourceUrl` had no literal type: 150 of 200 triples equal. | Literal type `xsd:anyURI` for `sourceUrl`. |
-| 5 | all | The link buttons (Add Outgoing Link, Duplicate Node) were missing for some nodes. | They are hidden for the temporary nodes suggested by Karma; the node has to be confirmed first. |
-| 6 | all | After reloading the page the worksheets were lost. | The worksheets were rebuilt; a published model can be applied again with Apply R2RML Model. |
-| 7 | `genes.csv` | Clicking a class node did not open the dialog, so no link could be added (no request reached the Karma server). In this run the `rdfs:seeAlso` link was added to the history of the model saved by Karma, and the model was applied again with Apply R2RML Model. | The same Karma opened in Firefox works. All seven worksheets were then rebuilt from the start with the Windows package in Firefox, and all links were made in the interface; the models in `karma/models/` come from this final run. |
+| 5 | all | After reloading the page the worksheets were lost. | The worksheets were rebuilt; a published model can be applied again with Apply R2RML Model. |
+| 6 | `genes.csv` | Clicking a class node did not open the dialog, so no link could be added (no request reached the Karma server). In this run the `rdfs:seeAlso` link was added to the history of the model saved by Karma, and the model was applied again with Apply R2RML Model. | The same Karma opened in Firefox works. All seven worksheets were then rebuilt from the start with the Windows package in Firefox, and all links were made in the interface; the models in `karma/models/` come from this final run. |
 
-Iterations 1 to 6 were in the first run (Karma built from source in WSL); the Karma outputs of
-`pathways`, `diseases` and `genes` were already equal to the KG at the end of that run.
+Iterations 1 to 5 were in the first run (Karma built from source in WSL); the Karma outputs of `pathways`, `diseases` and `genes` were already equal to the KG at the end of that run.
 
 ## 4.5 How to rerun
 
@@ -150,14 +126,9 @@ python compare_karma.py <published RDF> kg_<name>.ttl
 python compare_karma.py <published RDF of cell_type_gene> kg_cell_type_gene.ttl --sample
 ```
 
-The KG files are the ones of the release `kg-v1.0` (or of `build_kg.py`). The RDF and the reports
-published by Karma are not kept in git: they can be generated again from the models.
+The KG files are the ones of the release `kg-v1.0` (or of `build_kg.py`). The RDF and the reports published by Karma are not kept in git: they can be generated again from the models.
 
 ## 4.6 Use of the LLM
 
 The agent Claude Code was used interactively in this step. It wrote the PyTransforms from the URI
-rules of `kg_vocabulary.py`, the setup and the step list we followed, and `compare_karma.py`, and
-it checked every RDF we published. When the interface did not behave as expected (iterations 5
-and 7) it read the Karma source code to find the reason. In the first run it added the
-`rdfs:seeAlso` link of `genes.csv` to the model history (iteration 7); the final models were made
-in the Karma interface by us.
+rules of `kg_vocabulary.py`, the setup and the step list we followed, and `compare_karma.py`, and it checked every RDF we published. When the interface did not behave as expected it read the Karma source code to find the reason. In the first run it added the`rdfs:seeAlso` link of `genes.csv` to the model history; the final models were made in the Karma interface by us.

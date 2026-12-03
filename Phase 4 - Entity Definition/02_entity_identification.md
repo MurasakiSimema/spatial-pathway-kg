@@ -29,7 +29,7 @@ the CellType has none and is identified by an identifying set.
 - The identifiers of the reference resources (HGNC, MONDO, Cell Ontology) are kept as
   properties and as `rdfs:seeAlso` links, so the same entity can be found in other datasets that
   use the same identifiers.
-- The instance URIs are names in our namespace (as in the course examples); they are not
+- The instance URIs are names in our namespace; they are not
   served by a web server.
 
 ## 2.2 Checks on the KG
