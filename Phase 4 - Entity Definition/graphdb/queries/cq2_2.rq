@@ -1,14 +1,17 @@
 # CQ2.2: For which cell types is a given gene reported as a marker, optionally within a given tissue class?
-# Input: the gene symbol (example: TP53) and, optionally, the tissue class (example: Lung).
-# Remove the FILTER line to get all tissue classes.
-# kind: reported = isReportedMarkerFor, predicted = isPredictedMarkerFor (both are sub-properties of isMarkerFor)
+# Input: one or more approved gene symbols; the tissue class written as in CellMarker
+# (e.g. "Lung"), or UNDEF for all tissue classes.
+# kind: reported (isReportedMarkerFor) or predicted (isPredictedMarkerFor).
 PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?cellType ?tissueClass ?diseaseCategory ?kind
+SELECT ?symbol ?cellType ?tissueClass ?diseaseCategory ?kind
 WHERE {
-  ?gene tpkg:approvedSymbol "TP53" ; ?markerProperty ?ct .
+  # ==== INPUT: change only the values in this block =====
+  VALUES ?symbol      { "TP53" }
+  VALUES ?tissueClass { "Lung" }    # UNDEF = all tissue classes
+  # ======================================================
   VALUES (?markerProperty ?kind) { (tpkg:isReportedMarkerFor "reported") (tpkg:isPredictedMarkerFor "predicted") }
+  ?gene tpkg:approvedSymbol ?symbol ; ?markerProperty ?ct .
   ?ct rdfs:label ?cellType ; tpkg:tissueClass ?tissueClass ; tpkg:diseaseCategory ?diseaseCategory .
-  FILTER(?tissueClass = "Lung")
 }
-ORDER BY ?kind ?cellType
+ORDER BY ?symbol ?kind ?cellType

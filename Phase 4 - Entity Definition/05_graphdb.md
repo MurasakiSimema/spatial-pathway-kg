@@ -96,8 +96,16 @@ diseases are not cut out by the markers.
 ## 5.4 Competency questions
 
 Every CQ of Phase 1 (`03_competency_questions.md`) has a SPARQL query in `graphdb/queries/`. The
-inputs a user would give (a pathway, a gene, a tissue class...) are written in the query as
-examples. All the queries use only explicit triples (the sub-properties of `isMarkerFor` are
+inputs a user would give (a pathway, a gene, a tissue class...) are all in one INPUT block at the
+top of the query, as `VALUES` lists, so a user changes only that block:
+- the inputs are the values a user knows (Hallmark ID, approved gene symbol, MONDO ID, CellMarker
+  tissue class), never IRIs;
+- a list can hold more than one value (e.g. several genes in CQ2), and the input is then a column
+  of the results;
+- an optional filter is turned off with `UNDEF` (e.g. the tissue class of CQ2.2: with `UNDEF`
+  TP53 is a marker of 27 cell types, with *Lung* of 2).
+
+The values written in the block are examples, the ones of the table below. All the queries use only explicit triples (the sub-properties of `isMarkerFor` are
 written in the data, Phase 1 D17), so they do not depend on the ruleset. Each query answered in
 0.2 s or less.
 
@@ -126,7 +134,8 @@ Remarks:
   results of an analysis.
 - CQ3.4 asks for a disease "optionally including its MONDO subclasses". The KG keeps the MONDO ID
   and the link to MONDO of every disease, but not the MONDO hierarchy, so the subclasses cannot
-  be found with a query on the KG alone: their MONDO IDs have to be added to the query by hand.
+  be found with a query on the KG alone: their MONDO IDs have to be added by hand to the INPUT list
+of the query (the `diseases` column then shows which of them each cell type is observed in).
 - CQ2.2, CQ3.3 and CQ4.2 also say whether each marker is reported or predicted.
 
 ![CQ3.3](graphdb/screenshots/08_cq3_3.png)

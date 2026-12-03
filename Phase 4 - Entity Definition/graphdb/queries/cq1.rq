@@ -1,4 +1,5 @@
 # CQ1: Which human genes are associated with each of the 50 MSigDB Hallmark pathways?
+# No input.
 PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?hallmarkId (COUNT(?gene) AS ?genes) (GROUP_CONCAT(?symbol; separator=", ") AS ?symbols)

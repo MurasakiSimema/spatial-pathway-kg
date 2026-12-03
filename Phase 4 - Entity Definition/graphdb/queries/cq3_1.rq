@@ -1,14 +1,17 @@
 # CQ3.1: Which cell types share marker genes with a selected pathway, considering only markers
 # reported in a given tissue class?
-# Input: the pathway (example: HALLMARK_COMPLEMENT) and the tissue class (example: Lung),
-# written exactly as in CellMarker.
+# Input: the Hallmark ID of the pathway; the tissue class written as in CellMarker.
 PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?cellType (COUNT(DISTINCT ?gene) AS ?sharedGenes)
 WHERE {
-  ?pathway tpkg:hallmarkId "HALLMARK_COMPLEMENT" .
+  # ==== INPUT: change only the values in this block =====
+  VALUES ?hallmarkId  { "HALLMARK_COMPLEMENT" }
+  VALUES ?tissueClass { "Lung" }
+  # ======================================================
+  ?pathway tpkg:hallmarkId ?hallmarkId .
   ?gene tpkg:participatesIn ?pathway ; tpkg:isMarkerFor ?ct .
-  ?ct rdfs:label ?cellType ; tpkg:tissueClass "Lung" .
+  ?ct rdfs:label ?cellType ; tpkg:tissueClass ?tissueClass .
 }
 GROUP BY ?cellType
 ORDER BY DESC(?sharedGenes) ?cellType

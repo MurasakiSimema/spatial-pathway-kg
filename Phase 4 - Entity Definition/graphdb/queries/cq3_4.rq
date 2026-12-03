@@ -1,18 +1,21 @@
 # CQ3.4: Which cell types, for which CellMarker reports at least one record in a given disease,
 # have marker genes in common with a selected pathway?
-# Input: the pathway (example: HALLMARK_COMPLEMENT) and the disease as MONDO ID
-# (example: MONDO:0009807, osteosarcoma).
+# Input: the Hallmark ID of the pathway; one or more MONDO IDs (MONDO:0009807 = osteosarcoma).
 # The disease filter selects cell types, not markers: a shared gene may come from a record of
 # another disease. The MONDO hierarchy is not in the KG: to include the subclasses of the
-# disease, add their MONDO IDs to the VALUES list.
+# disease, add their MONDO IDs to the list.
 PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?cellType (COUNT(DISTINCT ?gene) AS ?sharedGenes)
+SELECT ?cellType (GROUP_CONCAT(DISTINCT ?disease; separator=", ") AS ?diseases)
+       (COUNT(DISTINCT ?gene) AS ?sharedGenes)
 WHERE {
-  VALUES ?mondoId { "MONDO:0009807" }
-  ?disease tpkg:mondoId ?mondoId .
-  ?ct tpkg:observedIn ?disease ; rdfs:label ?cellType .
-  ?pathway tpkg:hallmarkId "HALLMARK_COMPLEMENT" .
+  # ==== INPUT: change only the values in this block =====
+  VALUES ?hallmarkId { "HALLMARK_COMPLEMENT" }
+  VALUES ?mondoId    { "MONDO:0009807" }
+  # ======================================================
+  ?d tpkg:mondoId ?mondoId ; rdfs:label ?disease .
+  ?ct tpkg:observedIn ?d ; rdfs:label ?cellType .
+  ?pathway tpkg:hallmarkId ?hallmarkId .
   ?gene tpkg:participatesIn ?pathway ; tpkg:isMarkerFor ?ct .
 }
 GROUP BY ?cellType

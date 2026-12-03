@@ -1,4 +1,5 @@
 # CQ2.1: Which genes belong to more than one Hallmark pathway, and to how many?
+# No input.
 PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?symbol (COUNT(?pathway) AS ?pathways) (GROUP_CONCAT(?hallmarkId; separator=", ") AS ?hallmarkIds)

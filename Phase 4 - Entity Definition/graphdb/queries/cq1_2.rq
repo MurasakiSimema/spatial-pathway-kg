@@ -1,11 +1,14 @@
 # CQ1.2: What are the HGNC ID and the approved name of each gene in a given pathway?
-# Input: the pathway (example: HALLMARK_COMPLEMENT)
+# Input: one or more Hallmark IDs.
 PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?symbol ?hgncId ?approvedName
+SELECT ?hallmarkId ?symbol ?hgncId ?approvedName
 WHERE {
-  ?pathway tpkg:hallmarkId "HALLMARK_COMPLEMENT" .
+  # ==== INPUT: change only the values in this block =====
+  VALUES ?hallmarkId { "HALLMARK_COMPLEMENT" }
+  # ======================================================
+  ?pathway tpkg:hallmarkId ?hallmarkId .
   ?gene tpkg:participatesIn ?pathway ;
         tpkg:approvedSymbol ?symbol ; tpkg:hgncId ?hgncId ; tpkg:approvedName ?approvedName .
 }
-ORDER BY ?symbol
+ORDER BY ?hallmarkId ?symbol

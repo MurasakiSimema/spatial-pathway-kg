@@ -1,13 +1,19 @@
 # CQ3.3: Which specific genes make up the overlap between a given pathway and a given cell type?
-# Input: the pathway (example: HALLMARK_COMPLEMENT) and the cell type
-# (example: Macrophage, Lung, Cancer).
+# Input: the Hallmark ID of the pathway; the cell type as its three CellMarker values
+# (cell name, tissue class, disease category: Normal, Cancer or Disease).
 PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?symbol ?kind
 WHERE {
-  ?pathway tpkg:hallmarkId "HALLMARK_COMPLEMENT" .
-  ?ct tpkg:cellName "Macrophage" ; tpkg:tissueClass "Lung" ; tpkg:diseaseCategory "Cancer" .
-  ?gene tpkg:participatesIn ?pathway ; tpkg:approvedSymbol ?symbol ; ?markerProperty ?ct .
+  # ==== INPUT: change only the values in this block =====
+  VALUES ?hallmarkId      { "HALLMARK_COMPLEMENT" }
+  VALUES ?cellName        { "Macrophage" }
+  VALUES ?tissueClass     { "Lung" }
+  VALUES ?diseaseCategory { "Cancer" }
+  # ======================================================
   VALUES (?markerProperty ?kind) { (tpkg:isReportedMarkerFor "reported") (tpkg:isPredictedMarkerFor "predicted") }
+  ?pathway tpkg:hallmarkId ?hallmarkId .
+  ?ct tpkg:cellName ?cellName ; tpkg:tissueClass ?tissueClass ; tpkg:diseaseCategory ?diseaseCategory .
+  ?gene tpkg:participatesIn ?pathway ; tpkg:approvedSymbol ?symbol ; ?markerProperty ?ct .
 }
 ORDER BY ?symbol

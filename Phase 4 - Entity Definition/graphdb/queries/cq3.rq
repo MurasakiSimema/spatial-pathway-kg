@@ -1,11 +1,14 @@
 # CQ3: Which cell types have marker genes in common with the genes of a selected biological pathway?
-# Input: the pathway (example: HALLMARK_COMPLEMENT).
+# Input: the Hallmark ID of the pathway.
 # The answer is a gene overlap, not evidence of pathway activity in the cell type.
 PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?cellType (COUNT(DISTINCT ?gene) AS ?sharedGenes)
 WHERE {
-  ?pathway tpkg:hallmarkId "HALLMARK_COMPLEMENT" .
+  # ==== INPUT: change only the values in this block =====
+  VALUES ?hallmarkId { "HALLMARK_COMPLEMENT" }
+  # ======================================================
+  ?pathway tpkg:hallmarkId ?hallmarkId .
   ?gene tpkg:participatesIn ?pathway ; tpkg:isMarkerFor ?ct .
   ?ct rdfs:label ?cellType .
 }
