@@ -1,0 +1,10 @@
+# CQ2: Which biological pathways contain a given human gene?
+# Input: the gene symbol (example: MYC, scenario S5)
+PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?hallmarkId ?sourceUrl
+WHERE {
+  ?gene tpkg:approvedSymbol "MYC" ; tpkg:participatesIn ?pathway .
+  ?pathway tpkg:hallmarkId ?hallmarkId ; tpkg:sourceUrl ?sourceUrl .
+}
+ORDER BY ?hallmarkId

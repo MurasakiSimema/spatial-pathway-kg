@@ -1,0 +1,18 @@
+# CQ4.2: Which of the genes shared by the two groups are also markers of at least one cell type,
+# and of which ones?
+# Input: the activated and the suppressed pathways, given by the user (example lists, three
+# activated and two suppressed as in scenario S4; they are not results of an analysis).
+# One row per gene and cell type; kind: reported or predicted marker.
+PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?symbol ?cellType ?kind
+WHERE {
+  VALUES ?activated  { "HALLMARK_INFLAMMATORY_RESPONSE" "HALLMARK_TNFA_SIGNALING_VIA_NFKB" "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION" }
+  VALUES ?suppressed { "HALLMARK_OXIDATIVE_PHOSPHORYLATION" "HALLMARK_FATTY_ACID_METABOLISM" }
+  ?gene tpkg:approvedSymbol ?symbol ;
+        tpkg:participatesIn [ tpkg:hallmarkId ?activated ] , [ tpkg:hallmarkId ?suppressed ] ;
+        ?markerProperty ?ct .
+  VALUES (?markerProperty ?kind) { (tpkg:isReportedMarkerFor "reported") (tpkg:isPredictedMarkerFor "predicted") }
+  ?ct rdfs:label ?cellType .
+}
+ORDER BY ?symbol ?kind ?cellType

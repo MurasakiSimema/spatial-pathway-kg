@@ -1,0 +1,12 @@
+# Check: explicit triples per class and per property (compare with kg_build_summary.json)
+PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?term (COUNT(*) AS ?triples)
+FROM <http://www.ontotext.com/explicit>
+WHERE {
+  { ?s a ?term . FILTER(STRSTARTS(STR(?term), STR(tpkg:))) }
+  UNION
+  { ?s ?term ?o . FILTER(STRSTARTS(STR(?term), STR(tpkg:))) }
+}
+GROUP BY ?term
+ORDER BY DESC(?triples)
