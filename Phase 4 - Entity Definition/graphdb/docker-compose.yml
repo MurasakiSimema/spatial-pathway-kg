@@ -1,0 +1,26 @@
+# GraphDB for the tpkg KG (Phase 4, E2).
+# GraphDB 10.8 Free: the 11.x images need a license file, the 10.x ones have it embedded.
+#
+# Start:  docker compose up -d      (from this folder)
+# Stop:   docker compose down       (the data stay in the graphdb-data volume)
+# Workbench: http://localhost:7200
+#
+# The KG files (../kg/kg_*.ttl) are mounted read-only as the server import folder,
+# so they can be loaded from Import -> Server files without uploading them.
+services:
+  graphdb:
+    image: ontotext/graphdb:10.8.14
+    container_name: graphdb
+    ports:
+      - "7200:7200"
+    environment:
+      GDB_HEAP_SIZE: 3g
+      GDB_JAVA_OPTS: -Dgraphdb.workbench.importDirectory=/opt/graphdb/import
+    volumes:
+      - graphdb-data:/opt/graphdb/home
+      - ../kg:/opt/graphdb/import:ro
+    #restart: unless-stopped
+
+volumes:
+  graphdb-data:
+    name: graphdb-data
