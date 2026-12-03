@@ -1,34 +1,227 @@
 \section{Entity Definition}
-This section is dedicated to the description of the Entity Definition phase. Like in the previous section, it aims to describe the different sub activities performed by all the team members, as well as the phase outcomes produced. The division between knowledge and data activities in this section is not defined, because, in this phase the two layers are merged to form a single data structure composed by the knowledge structures defined in the last section, and the aligned dataset. The obtained result is a structured Knowledge Graph including both the two layers.
+\label{sec:entity}
 
+This section reports the fourth iTelos phase. Its input is the knowledge structure of Section~\ref{sec:knowledge}: the teleology, the row-to-triples mapping and the URI rules, together with the processed datasets of Phase~2. Its output is the Knowledge Graph: the teleology filled with one entity for every row of the processed files, in which every entity has a single representation and a URI built from its identifier. Knowledge and data are no longer two separate layers: each KG file contains both. Before starting we took five decisions (E1--E5, Table~\ref{tab:e-decisions}). The work is in the folder \texttt{Phase 4 - Entity Definition/}.
 
-\noindent Entity Definition sub activities:
-\begin{itemize}
-    \item the first set of activities aim at merging the knowledge layer of a single dataset with the data values present within such a dataset.
-    
-    \begin{itemize}
-            \item Entity identification 
-            \item Data mapping
-    \end{itemize}
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|l|X|}
+\hline
+\textbf{ID} & \textbf{Question} & \textbf{Decision} \\ \hline
+E1 & Which tool builds the KG? & Two steps. First our Python scripts (rdflib) build the KG with the mapping and URI rules tested in Phase~3, so the full data can be processed and checked automatically. Then the same mapping is done in Karma, as in the course practice, and the KG is loaded in GraphDB. \\ \hline
+E2 & How is the KG split into files? & One Turtle file per processed CSV file (7 files), as Karma does (one model and one RDF per dataset), so the Python output can be compared file by file with the Karma output. \\ \hline
+E3 & Do the KG files contain the teleology? & Yes: every file contains the teleology of Phase~3 unchanged, followed by the instances, so each file can be opened alone. \\ \hline
+E4 & Where are the KG files kept? & Not in git (the marker file is larger than the GitHub limit): they are published, compressed, as assets of the GitHub release \texttt{kg-v1.0}. The repository keeps the scripts and a build summary with the counts and the SHA-256 of every file. \\ \hline
+E5 & Is the dataset resource (VoID, Dublin Core) part of the KG files? & No: it is written in Phase~5 with the other metadata. \\ \hline
+\end{tabularx}
+\caption{Decisions taken before starting the Entity Definition}
+\label{tab:e-decisions}
+\end{table}
 
-    \item the second set of activities merges the knowledge and data layers considering the composition of different datasets, thus mapping multiple datasets to one single knowledge structure (the teleontology), instead of merging the mapping one dataset to its relative knowledge structure, as the producer process does.
-    
-    \begin{itemize}
-            \item Entity identification 
-            \item Data mapping
-    \end{itemize}
-\end{itemize}
+\noindent The phase has three activities: \textbf{entity matching} (the same entity described in more than one dataset gets one representation), \textbf{entity identification} (every entity gets an identifier and a URI) and \textbf{entity mapping} (the data values are attached to the teleology, giving the KG). Since we followed the middle-out approach, the datasets were already cleaned and aligned to the teleontology in Phase~2, and most of the matching was done there; in this phase we document it and check that no conflict is left.
 
-\noindent The report of the work done during this phase of the methodology, has to includes also the description of the  different choices made, with their strong and weak points. In other words the report should provide to the reader, a clear description of the reasoning conducted by all the different team members.
+\subsection{Entity Matching}
 
-\noident \textbf{Qualitative Evaluation:}: A detailed description of the Entity layer evaluation over the data layer of the KG -
-\begin{itemize}
-    \item How many entities initially considered? How many entities finally considered? How many entities could be modelled as the KG?
-    \item If valid, how was the knowledge graph enriched/adapted over different iterations of Karma mapping? report details in a table.
-    \item Other details/ difficulties encountered during Entity Definition via Karma.
-    \item Did you have to return to change something in the Purpose Definition and/or Language Definition and/or Knowledge Definition phase? If yes, report here.
-    \item If valid, report dataset-level formatting and transformations done in this phase?
-    \item Any remarks on LLM usage
-\end{itemize}
+Table~\ref{tab:matching} lists where the same entity appears more than once and how it was matched. Genes are the only entity type shared by two datasets (MSigDB Hallmark and CellMarker~3.0): both are resolved to an HGNC ID, and two source genes are the same Gene only if they have the same HGNC ID. HGNC is used as the reference for gene identifiers, not as a source of biological data. Gene symbols that could not be resolved to exactly one HGNC ID (not found, invalid, or a previous/alias symbol with more than one candidate) did not enter the KG (Phase~2, D21): they stay, with their status, in the audit table \texttt{gene\_symbol\_resolution.csv}.
 
-\noident \textbf{Answer phase specific LLM questionnaire in the appendix A}
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|X|X|}
+\hline
+\textbf{EType} & \textbf{Where it appears more than once} & \textbf{How the representations are matched} \\ \hline
+Gene & MSigDB symbols and CellMarker \texttt{symbol}/\texttt{marker} values & Both resolved to one HGNC ID, on the approved symbol or on a previous/alias symbol with a single candidate (Phase~2, D19--D21) \\ \hline
+Disease & CellMarker disease strings, with several spellings of the same disease & Each string matched to one MONDO term; strings reaching the same term become one Disease, merges reviewed by hand (D9, D13--D15, D24--D26) \\ \hline
+CellType & Many CellMarker records for the same cell type in the same context & Records with the same cell name, tissue class and disease category become one CellType (D3, D5) \\ \hline
+Pathway & One line per gene set in MSigDB & Nothing to match \\ \hline
+\end{tabularx}
+\caption{Entity matching}
+\label{tab:matching}
+\end{table}
+
+As a result, 4,376 genes are in both MSigDB and CellMarker, 7 only in MSigDB and 22,510 only in CellMarker; 4,271 genes have more than one spelling in the sources; 37 Diseases are reached by more than one CellMarker string; and 1,552,657 distinct CellMarker records are merged into the 12,460 CellTypes of the KG.
+
+\noindent\textbf{Schema layer.} The same kind of information had different column names in the sources (e.g.\ \texttt{cell\_name}, \texttt{cellontology\_id}, \texttt{disease}). In Phase~2 every kept column was renamed to its teleontology term, so every column of the processed files maps to exactly one property and no new mapping was needed.
+
+\noindent\textbf{Data layer.} Conflicting values were solved with the authority of the reference resource, keeping the source values (Table~\ref{tab:conflicts}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|X|X|X|}
+\hline
+\textbf{Conflict} & \textbf{Solution} & \textbf{Kept from the sources} \\ \hline
+Same gene written in different ways (case, previous or alias symbols, mouse-style capitalization) & Approved symbol and name from HGNC & All spellings in \texttt{sourceSymbol}; resolution method in \texttt{hgncResolutionMethod} \\ \hline
+Same disease written in different ways (\emph{Gastric cancer}, \emph{Stomach cancer}, \dots) & Label from MONDO; 3 merges rejected after review (D25) & All strings in \texttt{sourceDiseaseName} \\ \hline
+Same cell type with several tissue types or Cell Ontology IDs & No value is chosen & Multi-valued \texttt{tissueType} and \texttt{cellOntologyId} \\ \hline
+Same gene--cell type link with both reported and predicted records & Written as reported (D17) & -- \\ \hline
+Exact duplicate records & Collapsed (D3) & Count in the Phase~2 report \\ \hline
+\end{tabularx}
+\caption{Conflicting values and their solution}
+\label{tab:conflicts}
+\end{table}
+
+\noindent Four checks on the processed files passed: no source gene symbol is attached to two Genes, no source disease string to two Diseases; approved symbols, Pathway labels and Disease labels are unique; no link is written twice. So every entity has a single representation and nothing is left to merge.
+
+\subsection{Entity Identification}
+
+Every entity is identified by an identifier taken from a reference resource or, when there is none, by an identifying set of properties (Table~\ref{tab:identification}). The URI is always built from the primary identifier, following the URI policy of Section~\ref{sec:uri-policy}. The secondary identifier is also unique in our data, so it can be used to find an entity in a query (the queries of Section~\ref{sec:graphdb} take gene symbols and Hallmark IDs as input), but it is not used in the URI, because symbols and labels can change between releases while the IDs do not.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|X|l|X|}
+\hline
+\textbf{EType} & \textbf{Primary identifier} & \textbf{Secondary} & \textbf{URI (after \texttt{.../tpkg/})} \\ \hline
+Gene & HGNC ID (\texttt{hgncId}, e.g.\ \texttt{HGNC:11998}) & approved symbol & \texttt{gene/HGNC\_11998} \\ \hline
+Pathway & Hallmark ID (\texttt{hallmarkId}) & label & \texttt{pathway/HALLMARK\_HYPOXIA} \\ \hline
+CellType & identifying set: \texttt{cellName}, \texttt{tissueClass}, \texttt{diseaseCategory} & -- & \texttt{celltype/Macrophage\_\_Lung\_\_Cancer} \\ \hline
+Disease & MONDO ID (\texttt{mondoId}, e.g.\ \texttt{MONDO:0009807}) & MONDO label & \texttt{disease/MONDO\_0009807} \\ \hline
+\end{tabularx}
+\caption{Identifiers and identifying sets}
+\label{tab:identification}
+\end{table}
+
+CellMarker gives no identifier for a cell type in a context. A Cell Ontology ID is not enough: it is missing for 164 CellTypes, and the same CL term appears in many contexts. The cell name alone is not enough either: \emph{Macrophage}, for example, appears in many tissues. The three properties together identify one CellType, and the URI is built from all three. The identifiers of the reference resources (HGNC, MONDO, Cell Ontology) are kept both as data properties and as \texttt{rdfs:seeAlso} links, so the same entity can be found in other datasets that use them. No blank node is used for the instances: every entity has a URI.
+
+\subsection{Entity Mapping}
+
+\subsubsection{KG built with Python}
+
+The mapping functions written and tested in Phase~3 (one per processed file) and the URI rules were run on all the rows, instead of on the sample of the test graph. Each processed file gives one KG file (E2, Table~\ref{tab:kg-files}). The entity files define the instances; the relation files only contain the links, whose subjects and objects are built from the same identifiers, so they are the same URIs as in the entity files.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|r|X|l|r|}
+\hline
+\textbf{Processed file} & \textbf{Rows} & \textbf{Mapping} & \textbf{KG file} & \textbf{Instance triples} \\ \hline
+\texttt{genes.csv} & 26,893 & one \texttt{tpkg:Gene} per row & \texttt{kg\_genes.ttl} & 219,761 \\ \hline
+\texttt{pathways.csv} & 50 & one \texttt{tpkg:Pathway} per row & \texttt{kg\_pathways.ttl} & 200 \\ \hline
+\texttt{cell\_types.csv} & 12,460 & one \texttt{tpkg:CellType} per row with \texttt{inKg = yes} (D22) & \texttt{kg\_cell\_types.ttl} & 117,252 \\ \hline
+\texttt{diseases.csv} & 517 & one \texttt{tpkg:Disease} per row & \texttt{kg\_diseases.ttl} & 2,630 \\ \hline
+\texttt{pathway\_gene.csv} & 7,321 & Gene \texttt{participatesIn} Pathway & \texttt{kg\_pathway\_gene.ttl} & 7,321 \\ \hline
+\texttt{cell\_type\_gene.csv} & 873,776 & Gene \texttt{isMarkerFor} CellType, plus \texttt{isReportedMarkerFor} or \texttt{isPredictedMarkerFor} (D17, D18) & \texttt{kg\_cell\_type\_gene.ttl} & 1,747,552 \\ \hline
+\texttt{cell\_type\_disease.csv} & 10,254 & CellType \texttt{observedIn} Disease & \texttt{kg\_cell\_type\_disease.ttl} & 10,254 \\ \hline
+\multicolumn{4}{|r|}{\textbf{Total}} & \textbf{2,104,970} \\ \hline
+\end{tabularx}
+\caption{Mapping of the processed files to the KG files}
+\label{tab:kg-files}
+\end{table}
+
+Each file also holds the 223 triples of the teleology (E3). The build takes about 2 minutes and is deterministic: two runs gave files with the same SHA-256. A validation script reads back every KG file and compares it with the processed files: 62 checks, all passed. They cover the entity matching (4 checks); the files against the build summary (1); for every file, that apart from the instances it is exactly the teleology, that only teleology terms are used, that there are no blank nodes in the instance data and that every value has the kind and datatype required by the teleology (7 $\times$ 4); for the entity files, one instance per row, one EType and one label per instance, URIs equal to the ones built from the identifiers, identifiers present once and unique (4 $\times$ 5); for the relation files, link counts equal to the rows and links joining instances of the right EType (3 $\times$ 2), and every \texttt{isMarkerFor} link with exactly one sub-property and vice versa (1); for the whole KG, no instance without links and the Phase~3 test graph contained in the KG (2).
+
+\subsubsection{Mapping in Karma}
+
+As in the course practice, the same mapping was then done in Karma (v2.5.2): one worksheet per processed file, one R2RML model per worksheet, and one published RDF per model. We imported the teleology (saved as RDF/XML) and a small extra file that only declares \texttt{rdfs:seeAlso} as an object property, since Karma only offers declared properties when a link is added. All the rows were imported, except for \texttt{cell\_type\_gene.csv}, of which only the first 10,000 rows were used to keep the worksheet light (the model does not depend on the number of rows).
+
+The processed files were not changed. The URIs, the labels and the external links were built inside Karma with PyTransforms (Python code that adds a column to the worksheet), which repeat the URI rules of our scripts, including the percent-encoding of the CellType key; multi-valued cells were split with Split Values. Every other column got a semantic type (class and property of the teleology). A value that becomes an external link needs a node of its own in the Karma model: the column is the URI of an \texttt{owl:Thing} node, linked to the entity with \texttt{rdfs:seeAlso}. For the markers, two more columns keep the CellType URI only for reported or only for predicted records, so each record gives \texttt{isMarkerFor} plus the right sub-property.
+
+A comparison script checked every RDF published by Karma against the KG file built from the same CSV file (Table~\ref{tab:karma-check}). The instance triples are the same. Karma only adds \texttt{rdf:type} triples for every node of its model: in the relation files it also types the linked entities (all these triples are already in the entity files), and it types the external URIs of the \texttt{rdfs:seeAlso} links as \texttt{owl:Thing}, which our KG does not do.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|X|r|r|r|r|}
+\hline
+\textbf{Worksheet} & \textbf{Karma} & \textbf{KG} & \textbf{Equal} & \textbf{Only in Karma} \\ \hline
+\texttt{pathways.csv} & 200 & 200 & 200 & 0 \\ \hline
+\texttt{diseases.csv} & 2,630 & 2,630 & 2,630 & 0 \\ \hline
+\texttt{genes.csv} & 219,761 & 219,761 & 219,761 & 0 \\ \hline
+\texttt{cell\_types.csv} & 117,252 & 117,252 & 117,252 & 0 \\ \hline
+\texttt{pathway\_gene.csv} & 11,754 & 7,321 & 7,321 & 4,433 \texttt{rdf:type} \\ \hline
+\texttt{cell\_type\_disease.csv} & 16,336 & 10,254 & 10,254 & 6,082 \texttt{rdf:type} \\ \hline
+\texttt{cell\_type\_gene.csv} (first 10,000 rows) & 22,764 & 1,747,552 & 20,000 & 2,764 \texttt{rdf:type} \\ \hline
+\end{tabularx}
+\caption{Instance triples of the Karma output compared with the KG files (for the sample of \texttt{cell\_type\_gene.csv}, all its triples are in the KG file)}
+\label{tab:karma-check}
+\end{table}
+
+The Karma models are kept in the repository, so the RDF can be generated again from them. The KG loaded in GraphDB is the Python one: it covers all the rows of every file, and Karma shows that the course tool gives the same instance data.
+
+\subsubsection{Loading in GraphDB}
+\label{sec:graphdb}
+
+The KG was loaded in GraphDB Free 10.8, run in Docker. We first tried the latest version (11.5), but from version 11 the Free edition also needs a license file, and without it every query fails; version 10.8 has the Free license included. The seven KG files were imported into a repository with the default settings (ruleset RDFS-Plus Optimized).
+
+GraphDB keeps the triples of the files (explicit) apart from the ones it infers. The explicit triples are 2,105,253: the 2,104,970 instance triples, the 213 teleology triples with an IRI subject, stored once, and 70 triples with a blank-node subject. These are the disjointness axiom of the four classes, which is written as a list of blank nodes; a blank node belongs to the file it is in, so the axiom is stored once per file, 7 times instead of once (60 extra triples). The import log confirms it: every file after the first added its instance triples plus 10. The copies state the same axiom, so the meaning of the KG does not change. The number of instances of every class and of every relation is the same as in the processed files. The ruleset adds 40,074 inferred triples.
+
+We explored the graph in the Workbench (Figure~\ref{fig:graphdb-vg}) and wrote one SPARQL query for each competency question of Phase~1. The inputs a user gives (a pathway, a gene, a tissue class, a disease) are all in one block at the top of each query, as readable values (Hallmark ID, gene symbol, tissue class, MONDO ID), never URIs; a list can hold more than one value, and an optional filter is turned off with \texttt{UNDEF}. All the CQ queries answer in 0.2~s or less (Figure~\ref{fig:graphdb-cq}); their evaluation is part of Section~7.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{s6_vg_gene.png}
+\caption{Gene TP53: its 4 pathways and the cell types it is a reported marker for}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{s6_vg_celltype.png}
+\caption{CellType \emph{Macrophage (Lung, Cancer)}: the 7 diseases it is observed in and some reported markers}
+\end{subfigure}
+\caption{The KG in the GraphDB Visual graph (explicit triples only; \texttt{isMarkerFor} hidden, since every marker is also written with its sub-property)}
+\label{fig:graphdb-vg}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{s6_cq3_3.png}
+\caption{Query of CQ3.3 in GraphDB: the 24 genes shared by \texttt{HALLMARK\_COMPLEMENT} and \emph{Macrophage (Lung, Cancer)}, with the input block at the top. The overlap is descriptive: it is not evidence of pathway activity in the cell type.}
+\label{fig:graphdb-cq}
+\end{figure}
+
+\subsection{Qualitative Evaluation}
+
+\noindent\textbf{Entities initially and finally considered.} Table~\ref{tab:entities-eval} compares, for every entity type and relation, the candidates found in the sources, the ones finally considered and the ones modelled in the KG. All the entities finally considered could be modelled.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|l|X|X|r|}
+\hline
+\textbf{Element} & \textbf{Initially considered} & \textbf{Finally considered} & \textbf{In the KG} \\ \hline
+Gene & 4,384 distinct MSigDB symbols and 57,763 distinct CellMarker symbols & Symbols resolved to one HGNC ID: 4,383 MSigDB and 31,496 CellMarker, i.e.\ 26,893 distinct HGNC IDs (D21) & 26,893 \\ \hline
+Pathway & 50 Hallmark gene sets & 50 & 50 \\ \hline
+CellType & 12,632 (cell name, tissue class, disease category) keys & 12,460 with at least one marker gene in the KG (D22) & 12,460 \\ \hline
+Disease & 1,064 disease strings of the KG CellTypes & 562 strings resolved to MONDO, i.e.\ 517 distinct MONDO terms & 517 \\ \hline
+\texttt{participatesIn} & 7,322 gene--pathway pairs & 7,321 (\texttt{TARP} not resolved) & 7,321 \\ \hline
+\texttt{isMarkerFor} & 1,690,965 distinct CellMarker records & 873,776 gene--cell type links of resolved genes (101,897 reported, 771,879 predicted) & 873,776 \\ \hline
+\texttt{observedIn} & 14,730 (CellType, disease string) pairs & 10,254 (CellType, MONDO term) links & 10,254 \\ \hline
+\end{tabularx}
+\caption{Entities and links initially considered, finally considered and modelled}
+\label{tab:entities-eval}
+\end{table}
+
+\noindent\textbf{Karma mapping iterations.} The Python build reused the mapping and URI rules already tested in Phase~3 and passed its 62 checks. The Karma mapping needed the iterations of Table~\ref{tab:karma-iterations}; iterations 1--5 were in a first run with Karma built from source, the last one led to a second, final run with the Windows package of Karma in Firefox, in which all seven worksheets were rebuilt from the start.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{|c|l|X|X|}
+\hline
+\textbf{\#} & \textbf{Worksheet} & \textbf{What happened} & \textbf{Change} \\ \hline
+1 & all & Publish RDF failed (``Invalid Url format for context''): the graph name had been filled with a prefix and a namespace & The graph name must be a URL \\ \hline
+2 & \texttt{diseases.csv} & \texttt{rdfs:seeAlso} could not be chosen for a link, since it is not declared in the teleology & Extra file declaring it, imported after the teleology \\ \hline
+3 & \texttt{diseases.csv} & The MONDO link was set as a second URI of the Disease node: no \texttt{rdfs:seeAlso} triple was written (2,113 of 2,630 triples equal) & The link became the URI of a separate \texttt{owl:Thing} node, linked with \texttt{rdfs:seeAlso} \\ \hline
+4 & \texttt{pathways.csv} & \texttt{sourceUrl} had no literal type (150 of 200 triples equal) & Literal type \texttt{xsd:anyURI} \\ \hline
+5 & all & The worksheets were lost after reloading the page & Worksheets rebuilt; a published model can be applied again (Apply R2RML Model) \\ \hline
+6 & \texttt{genes.csv} & Clicking a class node did not open the dialog, so no link could be added & The same Karma works in Firefox; all worksheets rebuilt there \\ \hline
+\end{tabularx}
+\caption{Iterations of the Karma mapping}
+\label{tab:karma-iterations}
+\end{table}
+
+\noindent\textbf{Other difficulties.} To keep the worksheet light in the web interface of Karma, the marker file was mapped on a sample and checked against the full KG file; the RDF of all its rows can be produced from the same model with Karma's offline tool, which was not needed. Karma also writes \texttt{rdf:type} triples for every node of its model, so its output cannot be compared with ours triple by triple without explaining them (Table~\ref{tab:karma-check}). In GraphDB, the latest version could not be used without a license, and the blank nodes of the disjointness axiom are stored once per file. A limit found when writing the queries: CQ3.4 asks for a disease ``optionally including its MONDO subclasses'', but the KG keeps the MONDO ID and the link to MONDO of each disease, not the MONDO hierarchy, so the subclasses have to be added to the query input by hand.
+
+Strong and weak points of the main choices: building the KG with Python first let us process and check every row automatically and gave a reference for the Karma output; doing the mapping again in Karma showed that the course tool gives the same data, at the cost of doing the work twice. One file per dataset keeps the files comparable with Karma, but repeating the teleology in every file causes the duplicated blank-node axiom. Leaving out the genes that cannot be resolved to HGNC keeps every Gene identified by a stable ID, but loses 8.3\% of the CellMarker records.
+
+\noindent\textbf{Changes to the previous phases.} None. The entity matching and the mapping only used what Phases~2 and~3 had prepared, and no term, EType, property, processed file or Phase~1--3 deliverable had to change. Inside the phase, one decision was refined after the loading in GraphDB: E3 now says that the blank-node axiom is stored once per file.
+
+\noindent\textbf{Dataset-level formatting and transformations.} No processed file was changed in this phase. In Python the files are read as they are; in Karma, the transformations (URIs, labels, external links, split of multi-valued cells, marker kind) are new columns of the worksheet, made with PyTransforms and Split Values, and are saved in the models.
+
+\noindent\textbf{Remarks on LLM usage.} LLMs were used in this phase (Appendix~A). The Claude Code agent was used interactively, under our direction: for brainstorming, to organize the Markdown files of the phase folder, to write and test the build, validation and Karma comparison scripts, to write the PyTransforms and the steps we followed in Karma, to look into the Karma source code when the interface did not behave as expected, to set up GraphDB in Docker and write the SPARQL queries of the CQs, to check the counts and the screenshots, and to draft this documentation. The Karma models were made by us in the Karma interface, and we imported the KG in GraphDB; the decisions E1--E5 were taken by us.
+
+\noindent\textbf{The phase-specific LLM questionnaire is answered in Appendix A.}

@@ -1,8 +1,8 @@
 # 3. Entity mapping: the Knowledge Graph
 
 *Done on 2026-12-02 (first step of E1, Python). Script: `src/build_kg.py`; checks:
-`src/validate_entity_definition.py`; outputs in `kg/`. The Karma mapping and the GraphDB loading
-come at the end of the phase.*
+`src/validate_entity_definition.py`; outputs in `kg/`. The same mapping done in Karma is in
+`04_karma_mapping.md`, the loading of this KG in GraphDB in `05_graphdb.md`.*
 
 Entity mapping merges the teleology (knowledge layer) with the values of the datasets (data
 layer). The mapping operations are the ones defined and tested in Phase 3: one function per

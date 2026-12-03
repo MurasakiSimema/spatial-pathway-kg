@@ -60,11 +60,14 @@ spatial-pathway-kg/
 │                                        # Language Resource Table (CSV) & language teleontology (Turtle)
 ├── Phase 3 - Knowledge Definition/      # Decisions, knowledge teleology (Turtle), URI policy,
 │                                        # dataset alignment, test graph & validation summary
-├── Phase 4 - Entity Definition/         # Decisions, entity matching, entity identification, entity mapping
+├── Phase 4 - Entity Definition/         # Decisions, entity matching, entity identification, entity mapping,
+│   │                                    # Karma mapping, GraphDB loading
 │   ├── data/raw/                        # Raw sources (not committed, see SOURCES.md)
 │   ├── data/processed/                  # Filtered and cleaned CSVs produced in Phase 2
 │   ├── kg/                              # The KG: one Turtle file per processed CSV (published as
 │   │                                    # release assets, not committed) + build & validation summaries
+│   ├── karma/                           # Karma R2RML models (one per CSV) and the ontologies they need
+│   ├── graphdb/                         # Docker compose for GraphDB, SPARQL queries of the CQs, screenshots
 │   └── src/                             # Python scripts (HGNC resolution, dataset preparation,
 │                                        # MONDO matching, language and knowledge teleology,
 │                                        # URI rules, mapping, test graph, KG build, validation) and tests
@@ -79,14 +82,14 @@ spatial-pathway-kg/
 
 ## 📈 Project Status
 
-*Updated on 2026-12-02.*
+*Updated on 2026-12-03.*
 
 | Phase | Status |
 |---|---|
 | 1. Purpose Definition | ✅ Completed |
 | 2. Language Definition | ✅ Completed (knowledge layer and data layer) |
 | 3. Knowledge Definition | ✅ Completed (knowledge teleology, URI policy, dataset alignment and test graph; 33/33 checks passed) |
-| 4. Entity Definition | 🔄 In progress (KG built with Python: 7 Turtle files, 2,104,970 instance triples, 62/62 checks passed; Karma mapping and GraphDB still to do) |
+| 4. Entity Definition | 🔄 In progress (KG built with Python: 7 Turtle files, 2,104,970 instance triples, 62/62 checks passed; same mapping rebuilt in Karma and compared; KG loaded in GraphDB with one SPARQL query per CQ; report section still to do) |
 | 5. Evaluation & Metadata | ⬜ Not started |
 
 **Processed data after Phase 2** (`Phase 4 - Entity Definition/data/processed/`):
@@ -153,4 +156,30 @@ sha256sum "Phase 4 - Entity Definition/kg/"*.ttl   # compare with kg_build_summa
 | `kg_cell_type_gene.ttl` | *is marker for* links + their sub-properties | 1,747,552 |
 | `kg_cell_type_disease.ttl` | *observed in* links | 10,254 |
 
-The Karma mapping, the GraphDB loading, the SPARQL validation of the CQs and the graph metrics will be added next.
+### Karma mapping (Phase 4)
+
+The same mapping is also done in Karma (v2.5.2), one R2RML model per processed CSV in `Phase 4 - Entity Definition/karma/models/`. To rebuild the RDF: in Karma import `karma/tpkg_knowledge_teleology.owl` and `karma/karma_extra_terms.owl`, import the CSV, apply its model (Apply R2RML Model) and publish the RDF. The output is compared with the KG file built from the same CSV:
+
+```text
+python "Phase 4 - Entity Definition/src/compare_karma.py" <karma output .ttl> kg_pathways.ttl
+```
+
+All seven Karma outputs match the KG (details in `04_karma_mapping.md`).
+
+### Loading the KG in GraphDB (Phase 4)
+
+GraphDB Free 10.8 runs in Docker (version 11 needs a license file even for the Free edition). With the KG files in `Phase 4 - Entity Definition/kg/`:
+
+```text
+cd "Phase 4 - Entity Definition/graphdb"
+docker compose up -d
+```
+
+Then open the Workbench at http://localhost:7200:
+1. Setup → Repositories → Create new repository → GraphDB Repository, ID `tpkg`, default settings.
+2. Select `tpkg`, Import → Server files, select the 7 `kg_*.ttl` files (not the `.ttl.gz`), Import.
+3. Check the counts with `graphdb/queries/q00_counts.rq` (2,104,970 instance triples).
+
+`graphdb/queries/` has one SPARQL query per competency question; the inputs (pathway, gene, tissue class, disease...) are in an INPUT block at the top of each query. Details and screenshots in `05_graphdb.md`.
+
+The graph metrics and the evaluation of the CQs will be added in Phase 5.
