@@ -82,14 +82,14 @@ spatial-pathway-kg/
 
 ## 📈 Project Status
 
-*Updated on 2026-12-03.*
+*Updated on 2026-12-14.*
 
 | Phase | Status |
 |---|---|
 | 1. Purpose Definition | ✅ Completed |
 | 2. Language Definition | ✅ Completed (knowledge layer and data layer) |
 | 3. Knowledge Definition | ✅ Completed (knowledge teleology, URI policy, dataset alignment and test graph; 33/33 checks passed) |
-| 4. Entity Definition | 🔄 In progress (KG built with Python: 7 Turtle files, 2,104,970 instance triples, 62/62 checks passed; same mapping rebuilt in Karma and compared; KG loaded in GraphDB with one SPARQL query per CQ; report section still to do) |
+| 4. Entity Definition | ✅ Completed (KG built with Python: 7 Turtle files, 2,104,970 instance triples, 62/62 checks passed; same mapping rebuilt in Karma and compared; KG loaded in GraphDB with one SPARQL query per CQ) |
 | 5. Evaluation & Metadata | ⬜ Not started |
 
 **Processed data after Phase 2** (`Phase 4 - Entity Definition/data/processed/`):

@@ -42,7 +42,9 @@ never looked up). Every file also contains the teleology (E3).
 
 Each file has the 223 triples of the teleology plus its instance triples. When the seven files
 are loaded together the KG has 2,104,970 instance triples plus one copy of the teleology,
-2,105,193 triples in total.
+2,105,193 triples in total. In GraphDB the explicit triples are 2,105,253: the disjointness
+axiom is written with blank nodes, so it is stored once per file (60 extra triples, same meaning;
+see `05_graphdb.md`).
 
 The counts and the SHA-256 of every file (plain and compressed) are in
 `kg/kg_build_summary.json`, which is in git; the `.ttl` and `.ttl.gz` files are not (E4). The
