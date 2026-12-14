@@ -126,7 +126,7 @@ python compare_karma.py <published RDF> kg_<name>.ttl
 python compare_karma.py <published RDF of cell_type_gene> kg_cell_type_gene.ttl --sample
 ```
 
-The KG files are the ones of the release `kg-v1.0` (or of `build_kg.py`). The RDF and the reports published by Karma are not kept in git: they can be generated again from the models.
+The KG files are the ones of the release `kg-v1.0` (or of `build_kg.py`). The RDF and the reports published by Karma are not kept in git: they can be generated again from the models. The models are also an asset of the release `kg-v1.0` (`karma_r2rml_models.zip`, added on 2026-12-14).
 
 ## 4.6 Use of the LLM
 

@@ -1,8 +1,6 @@
 # 0. Decisions taken before starting Phase 3
 
-*Taken on 2026-11-25, before any Phase 3 work. They follow the guide
-`docs/3_knowledge_definition.pdf` and close the open items O2, O4, O5 and O8 of
-`Phase 1 - Purpose Definition/06_er_model.md`.*
+*Taken on 2026-11-25, before any Phase 3 work. They close the open items O2, O4, O5 and O8 of `Phase 1 - Purpose Definition/06_er_model.md`.*
 
 | # | Question | Decision |
 |---|---|---|

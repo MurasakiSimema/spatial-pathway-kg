@@ -141,7 +141,7 @@ The first command writes the seven KG files (`kg_*.ttl` and their `.ttl.gz` copi
 To use the released files instead of rebuilding them:
 
 ```bash
-gh release download kg-v1.0 --dir "Phase 4 - Entity Definition/kg"
+gh release download kg-v1.0 --pattern "kg_*.ttl.gz" --dir "Phase 4 - Entity Definition/kg"
 gunzip "Phase 4 - Entity Definition/kg/"*.ttl.gz
 sha256sum "Phase 4 - Entity Definition/kg/"*.ttl   # compare with kg_build_summary.json
 ```
@@ -158,13 +158,13 @@ sha256sum "Phase 4 - Entity Definition/kg/"*.ttl   # compare with kg_build_summa
 
 ### Karma mapping (Phase 4)
 
-The same mapping is also done in Karma (v2.5.2), one R2RML model per processed CSV in `Phase 4 - Entity Definition/karma/models/`. To rebuild the RDF: in Karma import `karma/tpkg_knowledge_teleology.owl` and `karma/karma_extra_terms.owl`, import the CSV, apply its model (Apply R2RML Model) and publish the RDF. The output is compared with the KG file built from the same CSV:
+The same mapping is also done in Karma (v2.5.2), one R2RML model per processed CSV in `Phase 4 - Entity Definition/karma/models/` (also published, zipped, as the asset `karma_r2rml_models.zip` of the release `kg-v1.0`). To rebuild the RDF: in Karma import `karma/tpkg_knowledge_teleology.owl` and `karma/karma_extra_terms.owl`, import the CSV, apply its model (Apply R2RML Model) and publish the RDF. The output is compared with the KG file built from the same CSV:
 
 ```text
 python "Phase 4 - Entity Definition/src/compare_karma.py" <karma output .ttl> kg_pathways.ttl
 ```
 
-All seven Karma outputs match the KG (details in `04_karma_mapping.md`).
+All seven Karma outputs match the KG (`cell_type_gene` on its first 10,000 rows; details in `04_karma_mapping.md`).
 
 ### Loading the KG in GraphDB (Phase 4)
 

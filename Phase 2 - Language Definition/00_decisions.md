@@ -1,7 +1,6 @@
 # 0. Decisions taken before starting Phase 2
 
-*Taken on 2026-11-18, before any Phase 2 work. They follow the guide
-`docs/2_language_definition.pdf`.*
+*Taken on 2026-11-18, before any Phase 2 work.*
 
 | # | Question | Decision |
 |---|---|---|

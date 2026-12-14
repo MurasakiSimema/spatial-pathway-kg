@@ -1,0 +1,535 @@
+{
+  "instanceTriplesPerFile": {
+    "kg_genes.ttl": 219761,
+    "kg_pathways.ttl": 200,
+    "kg_pathway_gene.ttl": 7321,
+    "kg_cell_types.ttl": 117252,
+    "kg_cell_type_gene.ttl": 1747552,
+    "kg_diseases.ttl": 2630,
+    "kg_cell_type_disease.ttl": 10254
+  },
+  "instanceTriples": 2104970,
+  "instances": {
+    "Gene": 26893,
+    "Pathway": 50,
+    "CellType": 12460,
+    "Disease": 517
+  },
+  "schema": {
+    "dataProperties": {
+      "Gene": [
+        "rdfs:label",
+        "tpkg:approvedName",
+        "tpkg:approvedSymbol",
+        "tpkg:hgncId",
+        "tpkg:hgncResolutionMethod",
+        "tpkg:sourceSymbol"
+      ],
+      "Pathway": [
+        "rdfs:label",
+        "tpkg:hallmarkId",
+        "tpkg:sourceUrl"
+      ],
+      "CellType": [
+        "rdfs:label",
+        "tpkg:cellName",
+        "tpkg:cellNameClass",
+        "tpkg:cellOntologyId",
+        "tpkg:diseaseCategory",
+        "tpkg:tissueClass",
+        "tpkg:tissueType"
+      ],
+      "Disease": [
+        "rdfs:label",
+        "tpkg:mondoId",
+        "tpkg:sourceDiseaseName"
+      ]
+    },
+    "objectProperties": {
+      "Gene": [
+        [
+          "tpkg:isMarkerFor",
+          "CellType"
+        ],
+        [
+          "tpkg:isPredictedMarkerFor",
+          "CellType"
+        ],
+        [
+          "tpkg:isReportedMarkerFor",
+          "CellType"
+        ],
+        [
+          "tpkg:participatesIn",
+          "Pathway"
+        ]
+      ],
+      "Pathway": [],
+      "CellType": [
+        [
+          "tpkg:observedIn",
+          "Disease"
+        ]
+      ],
+      "Disease": []
+    }
+  },
+  "predicatesPerEType": {
+    "Gene": {
+      "tpkg:approvedName": {
+        "instances": 26893,
+        "triples": 26893,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "rdfs:label": {
+        "instances": 26893,
+        "triples": 26893,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:approvedSymbol": {
+        "instances": 26893,
+        "triples": 26893,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "rdfs:seeAlso": {
+        "instances": 26893,
+        "triples": 26893,
+        "objects": "external IRI",
+        "distinctObjects": null
+      },
+      "tpkg:sourceSymbol": {
+        "instances": 26893,
+        "triples": 31510,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:hgncId": {
+        "instances": 26893,
+        "triples": 26893,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:hgncResolutionMethod": {
+        "instances": 26893,
+        "triples": 26893,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:participatesIn": {
+        "instances": 4383,
+        "triples": 7321,
+        "objects": "Pathway",
+        "distinctObjects": 50
+      },
+      "tpkg:isMarkerFor": {
+        "instances": 26886,
+        "triples": 873776,
+        "objects": "CellType",
+        "distinctObjects": 12460
+      },
+      "tpkg:isPredictedMarkerFor": {
+        "instances": 26771,
+        "triples": 771879,
+        "objects": "CellType",
+        "distinctObjects": 2771
+      },
+      "tpkg:isReportedMarkerFor": {
+        "instances": 14495,
+        "triples": 101897,
+        "objects": "CellType",
+        "distinctObjects": 10802
+      }
+    },
+    "Pathway": {
+      "rdfs:label": {
+        "instances": 50,
+        "triples": 50,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:hallmarkId": {
+        "instances": 50,
+        "triples": 50,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:sourceUrl": {
+        "instances": 50,
+        "triples": 50,
+        "objects": "literal",
+        "distinctObjects": null
+      }
+    },
+    "CellType": {
+      "rdfs:label": {
+        "instances": 12460,
+        "triples": 12460,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "rdfs:seeAlso": {
+        "instances": 12296,
+        "triples": 13110,
+        "objects": "external IRI",
+        "distinctObjects": null
+      },
+      "tpkg:tissueType": {
+        "instances": 12460,
+        "triples": 16272,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:tissueClass": {
+        "instances": 12460,
+        "triples": 12460,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:cellNameClass": {
+        "instances": 12460,
+        "triples": 12460,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:cellName": {
+        "instances": 12460,
+        "triples": 12460,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:cellOntologyId": {
+        "instances": 12296,
+        "triples": 13110,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:diseaseCategory": {
+        "instances": 12460,
+        "triples": 12460,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:observedIn": {
+        "instances": 5565,
+        "triples": 10254,
+        "objects": "Disease",
+        "distinctObjects": 517
+      }
+    },
+    "Disease": {
+      "rdfs:label": {
+        "instances": 517,
+        "triples": 517,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "rdfs:seeAlso": {
+        "instances": 517,
+        "triples": 517,
+        "objects": "external IRI",
+        "distinctObjects": null
+      },
+      "tpkg:sourceDiseaseName": {
+        "instances": 517,
+        "triples": 562,
+        "objects": "literal",
+        "distinctObjects": null
+      },
+      "tpkg:mondoId": {
+        "instances": 517,
+        "triples": 517,
+        "objects": "literal",
+        "distinctObjects": null
+      }
+    }
+  },
+  "predicatesNotInMatrix": {
+    "Gene": [
+      "rdfs:seeAlso"
+    ],
+    "Pathway": [],
+    "CellType": [
+      "rdfs:seeAlso"
+    ],
+    "Disease": [
+      "rdfs:seeAlso"
+    ]
+  },
+  "final": {
+    "instances": {
+      "Gene": 26893,
+      "Pathway": 50,
+      "CellType": 12460,
+      "Disease": 517
+    },
+    "matrix": {
+      "Gene": {
+        "Gene": 165975,
+        "Pathway": 7321,
+        "CellType": 1747552,
+        "Disease": 0
+      },
+      "Pathway": {
+        "Gene": 0,
+        "Pathway": 150,
+        "CellType": 0,
+        "Disease": 0
+      },
+      "CellType": {
+        "Gene": 0,
+        "Pathway": 0,
+        "CellType": 91682,
+        "Disease": 10254
+      },
+      "Disease": {
+        "Gene": 0,
+        "Pathway": 0,
+        "CellType": 0,
+        "Disease": 1596
+      }
+    },
+    "filled": {
+      "Gene": {
+        "rdfs:label": 26893,
+        "tpkg:approvedName": 26893,
+        "tpkg:approvedSymbol": 26893,
+        "tpkg:hgncId": 26893,
+        "tpkg:hgncResolutionMethod": 26893,
+        "tpkg:sourceSymbol": 26893,
+        "tpkg:isMarkerFor": 26886,
+        "tpkg:isPredictedMarkerFor": 26771,
+        "tpkg:isReportedMarkerFor": 14495,
+        "tpkg:participatesIn": 4383
+      },
+      "Pathway": {
+        "rdfs:label": 50,
+        "tpkg:hallmarkId": 50,
+        "tpkg:sourceUrl": 50
+      },
+      "CellType": {
+        "rdfs:label": 12460,
+        "tpkg:cellName": 12460,
+        "tpkg:cellNameClass": 12460,
+        "tpkg:cellOntologyId": 12296,
+        "tpkg:diseaseCategory": 12460,
+        "tpkg:tissueClass": 12460,
+        "tpkg:tissueType": 12460,
+        "tpkg:observedIn": 5565
+      },
+      "Disease": {
+        "rdfs:label": 517,
+        "tpkg:mondoId": 517,
+        "tpkg:sourceDiseaseName": 517
+      }
+    },
+    "EC": {
+      "Gene": 438718.25,
+      "Pathway": null,
+      "CellType": 10254.0,
+      "Disease": null
+    },
+    "PC": {
+      "Gene": 27662.5,
+      "Pathway": 50.0,
+      "CellType": 13097.42857142857,
+      "Disease": 532.0
+    },
+    "ECnorm": {
+      "Gene": 0.6742925668389543,
+      "Pathway": null,
+      "CellType": 0.44662921348314605,
+      "Disease": null
+    },
+    "PCnorm": {
+      "Gene": 1.0,
+      "Pathway": 1.0,
+      "CellType": 0.9981196973171291,
+      "Disease": 1.0
+    },
+    "cells": {
+      "Gene": {
+        "cells": 161358,
+        "filled": 161358,
+        "null": 0
+      },
+      "Pathway": {
+        "cells": 150,
+        "filled": 150,
+        "null": 0
+      },
+      "CellType": {
+        "cells": 87220,
+        "filled": 87056,
+        "null": 164
+      },
+      "Disease": {
+        "cells": 1551,
+        "filled": 1551,
+        "null": 0
+      }
+    },
+    "EC_KG": 448972.25,
+    "PC_KG": 41341.92857142857,
+    "sparsity": {
+      "cells": 250279,
+      "null": 164,
+      "value": 0.0006552687201083591
+    }
+  },
+  "isolatedInstances": {
+    "Gene": 0,
+    "Pathway": 0,
+    "CellType": 0,
+    "Disease": 0
+  },
+  "instancesWithIncomingLink": {
+    "CellType": 12460,
+    "Pathway": 50,
+    "Disease": 517
+  },
+  "outDegree": {
+    "tpkg:isMarkerFor": {
+      "min": 1,
+      "median": 12,
+      "max": 1111,
+      "mean": 32.5
+    },
+    "tpkg:isPredictedMarkerFor": {
+      "min": 1,
+      "median": 11,
+      "max": 622,
+      "mean": 28.83
+    },
+    "tpkg:isReportedMarkerFor": {
+      "min": 1,
+      "median": 2,
+      "max": 614,
+      "mean": 7.03
+    },
+    "tpkg:observedIn": {
+      "min": 1,
+      "median": 1,
+      "max": 54,
+      "mean": 1.84
+    },
+    "tpkg:participatesIn": {
+      "min": 1,
+      "median": 1,
+      "max": 10,
+      "mean": 1.67
+    }
+  },
+  "stages": [
+    {
+      "stage": "1. HGNC + MSigDB Hallmark",
+      "instances": {
+        "Gene": 4383,
+        "Pathway": 50,
+        "CellType": 0,
+        "Disease": 0
+      },
+      "EC": {
+        "Gene": 1830.25,
+        "Pathway": null
+      },
+      "PC": {
+        "Gene": 4664.833333333333,
+        "Pathway": 50.0
+      },
+      "ECnorm": {
+        "Gene": 0.25,
+        "Pathway": null
+      },
+      "PCnorm": {
+        "Gene": 1.0,
+        "Pathway": 1.0
+      },
+      "EC_KG": 1830.25,
+      "PC_KG": 4714.833333333333,
+      "sparsity": {
+        "cells": 26448,
+        "null": 0,
+        "value": 0.0
+      }
+    },
+    {
+      "stage": "2. + CellMarker 3.0",
+      "instances": {
+        "Gene": 26893,
+        "Pathway": 50,
+        "CellType": 12460,
+        "Disease": 0
+      },
+      "EC": {
+        "Gene": 438718.25,
+        "Pathway": null,
+        "CellType": 0.0
+      },
+      "PC": {
+        "Gene": 27662.5,
+        "Pathway": 50.0,
+        "CellType": 13097.42857142857
+      },
+      "ECnorm": {
+        "Gene": 0.6742925668389543,
+        "Pathway": null,
+        "CellType": 0.0
+      },
+      "PCnorm": {
+        "Gene": 1.0,
+        "Pathway": 1.0,
+        "CellType": 0.9981196973171291
+      },
+      "EC_KG": 438718.25,
+      "PC_KG": 40809.92857142857,
+      "sparsity": {
+        "cells": 248728,
+        "null": 164,
+        "value": 0.0006593547972081953
+      }
+    },
+    {
+      "stage": "3. + MONDO",
+      "instances": {
+        "Gene": 26893,
+        "Pathway": 50,
+        "CellType": 12460,
+        "Disease": 517
+      },
+      "EC": {
+        "Gene": 438718.25,
+        "Pathway": null,
+        "CellType": 10254.0,
+        "Disease": null
+      },
+      "PC": {
+        "Gene": 27662.5,
+        "Pathway": 50.0,
+        "CellType": 13097.42857142857,
+        "Disease": 532.0
+      },
+      "ECnorm": {
+        "Gene": 0.6742925668389543,
+        "Pathway": null,
+        "CellType": 0.44662921348314605,
+        "Disease": null
+      },
+      "PCnorm": {
+        "Gene": 1.0,
+        "Pathway": 1.0,
+        "CellType": 0.9981196973171291,
+        "Disease": 1.0
+      },
+      "EC_KG": 448972.25,
+      "PC_KG": 41341.92857142857,
+      "sparsity": {
+        "cells": 250279,
+        "null": 164,
+        "value": 0.0006552687201083591
+      }
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 # 0. Decisions taken before starting Phase 4
 
-*Taken on 2026-12-02, before any Phase 4 work. They follow the guide
-`docs/4_entity_definition.pdf`.*
+*Taken on 2026-12-02, before any Phase 4 work.*
 
 | # | Question | Decision |
 |---|---|---|

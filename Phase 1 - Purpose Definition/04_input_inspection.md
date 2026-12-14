@@ -15,7 +15,7 @@ All the numbers below were computed from the files themselves on 2026-11-12, usi
 | MSigDB Hallmark | `h.all.v2026.2.Hs.symbols.gmt` | 48,694 B | GMT (tab-separated, no header) | 50 gene sets | ASCII | LF |
 | HGNC | `hgnc_complete_set.txt` | 16,994,064 B | TSV with header, 53 columns | 45,326 genes | UTF-8 (112 lines with non-ASCII characters) | LF |
 | CellMarker 3.0 | `human_cell_marker.txt` | 577,624,367 B | TSV with header, 23 columns | 1,779,944 marker records | UTF-8 (we validated the whole file) | LF |
-| MONDO (added 2026-11-13) | `mondo.owl` | 255,163,272 B | OWL, RDF/XML serialization | 36,168 `MONDO_` class declarations | ASCII | LF |
+| MONDO (added 2026-11-13) | `mondo.owl` | 255,163,272 B | OWL, RDF/XML serialization | 36,168 `MONDO_` class declarations | UTF-8 (966 lines with non-ASCII characters) | LF |
 
 Every line has the same number of fields (53 for HGNC, 23 for CellMarker), so both files can be
 read as plain TSV.
@@ -227,8 +227,11 @@ MONDO hierarchy (e.g. all lung cancers), and it links to other resources through
 - Release 2026-11-03: `owl:versionIRI` is
   `http://purl.obolibrary.org/obo/mondo/releases/2026-11-03/mondo.owl`.
 - Licence CC BY 4.0, as stated in the file header (`terms:license`).
-- OWL in RDF/XML, ASCII, LF, 255,163,272 B; 36,168 `MONDO_` class declarations. The file has
+- OWL in RDF/XML, UTF-8, LF, 255,163,272 B; 36,168 `MONDO_` class declarations. The file has
   4,752 `owl:deprecated true` annotations: obsolete terms are not used for matching.
+- *(Corrected on 2026-12-14, Phase 5: the encoding was first written as ASCII, because `file`
+  reads only the beginning of the file. 966 lines have non-ASCII characters, for example in
+  synonyms such as "Behçet disease", which the matching uses.)*
 
 ### What we match
 
