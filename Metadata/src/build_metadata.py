@@ -12,7 +12,9 @@ documents (cited next to each block). Writes, in `Metadata/`:
 
 The CSV files are UTF-8 with a BOM, comma separated, so that they open correctly in Excel too.
 The .xlsx files are written with the standard library only (an .xlsx file is a zip of XML
-parts), so no extra package is needed. Both formats hold the same values.
+parts), so no extra package is needed; their zip entries have a fixed date, so the same
+values always give the same file. Both formats hold the same values. For the release,
+zip_metadata.py packs them in metadata_xlsx.zip and metadata_csv.zip.
 
 Run from the repository root:  python Metadata/src/build_metadata.py
 """
@@ -49,7 +51,7 @@ PROJECT = [
                     "diseases in which the cell types are reported. Developed with the iTelos "
                     "methodology for the Knowledge Graph Engineering course of the University of "
                     "Trento."),
-    ("Resources", f"KG files and Karma R2RML models: GitHub release kg-v1.0 "
+    ("Resources", f"KG files, Karma R2RML models and metadata files: GitHub release kg-v1.0 "
                   f"({REPO}/releases/tag/kg-v1.0); project repository ({REPO})"),
     ("License", LICENSE + "; the source CellMarker 3.0 states no licence (see data_metadata)"),
     ("Category", "Health"),
@@ -237,14 +239,16 @@ def write_xlsx(path, sheets):
                          for i in range(1, n + 1))
                + f'<Relationship Id="rId{n + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
                '</Relationships>')
+    parts = [("[Content_Types].xml", ct), ("_rels/.rels", rels), ("xl/workbook.xml", wb),
+             ("xl/_rels/workbook.xml.rels", wb_rels), ("xl/styles.xml", STYLES)]
+    parts += [(f"xl/worksheets/sheet{i}.xml", sheet_xml(rows, widths))
+              for i, (_, rows, widths) in enumerate(sheets, start=1)]
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("[Content_Types].xml", ct)
-        z.writestr("_rels/.rels", rels)
-        z.writestr("xl/workbook.xml", wb)
-        z.writestr("xl/_rels/workbook.xml.rels", wb_rels)
-        z.writestr("xl/styles.xml", STYLES)
-        for i, (_, rows, widths) in enumerate(sheets, start=1):
-            z.writestr(f"xl/worksheets/sheet{i}.xml", sheet_xml(rows, widths))
+        for name, data in parts:
+            # fixed date: the same values always give the same file
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, data)
 
 
 def write_csv(name, rows):

@@ -27,3 +27,6 @@ Phase 4 - Entity Definition/karma/rdf/
 Phase 4 - Entity Definition/karma/reports/
 # zip of the models, published as a release asset (the models themselves are in git)
 Phase 4 - Entity Definition/karma/karma_r2rml_models.zip
+
+# zips of the metadata files (Phase 5), published as release assets (the files themselves are in git)
+Metadata/metadata_*.zip

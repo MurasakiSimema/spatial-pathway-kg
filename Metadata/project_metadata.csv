@@ -2,7 +2,7 @@
 Project ID,KG-Interpretation-of-Pathways-from-Spatial-Transcriptomics
 Project Title,Interpretation of Pathways from Spatial Transcriptomics
 Description,"A purpose-driven Knowledge Graph that supports the biological interpretation of spatial transcriptomics analyses by integrating human genes, the 50 MSigDB Hallmark pathways, human cell-type markers from CellMarker 3.0 and the MONDO diseases in which the cell types are reported. Developed with the iTelos methodology for the Knowledge Graph Engineering course of the University of Trento."
-Resources,KG files and Karma R2RML models: GitHub release kg-v1.0 (https://github.com/MurasakiSimema/spatial-pathway-kg/releases/tag/kg-v1.0); project repository (https://github.com/MurasakiSimema/spatial-pathway-kg)
+Resources,"KG files, Karma R2RML models and metadata files: GitHub release kg-v1.0 (https://github.com/MurasakiSimema/spatial-pathway-kg/releases/tag/kg-v1.0); project repository (https://github.com/MurasakiSimema/spatial-pathway-kg)"
 License,Creative Commons Attribution 4.0 International (CC BY 4.0); the source CellMarker 3.0 states no licence (see data_metadata)
 Category,Health
 Maintainer,Simone Bergonzi
