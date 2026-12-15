@@ -53,7 +53,7 @@ Traditional ontology and KG engineering often suffers from scope creep, semantic
 | `Phase 2 - Language Definition/` | Phase 2: Language Definition | Section 4 (`S4.tex`) | Language terms, Language Resource Table (LRT), UKC alignment, symbol normalization scripts. |
 | `Phase 3 - Knowledge Definition/` | Phase 3: Knowledge Definition | Section 5 (`S5.tex`) | Composed teleology ontology atoms, Knowledge Teleontology alignment, data shape constraints. |
 | `Phase 4 - Entity Definition/` | Phase 4: Entity Definition | Section 6 (`S6.tex`) | Karma R2RML models, RDFLib ingestion scripts, HGNC resolution table, Turtle serialization (`.ttl`). |
-| `Evaluation/` | Phase 5: Evaluation | Section 7 (`S7.tex`) | `graph_statistics.json`, `validation_summary.json`, entity connectivity, SPARQL query results (Q1–Q4). |
+| `Evaluation/` | Phase 5: Evaluation | Section 7 (`S7.tex`) | Decisions V1–V8, KG statistics, coverage, connectivity and sparsity, execution of the 12 CQs (`01`–`04` Markdown files, `results/*.json`). |
 | `Metadata/` | Phase 5: Metadata | Section 8 (`S8.tex`) | Resource catalog metadata tables (`.xlsx` and `.csv`). |
 | Post-Evaluation Analysis | Phase 6: Conclusion | Section 9 (`S9.tex`) | Schedule audit, purpose satisfaction analysis, open issues, future work. |
 | All Phases | Transversal | Appendix A (`secA-Appendix.tex`) | LLM questionnaire answered across all 6 phases using the CFS scale. |
@@ -108,11 +108,12 @@ Traditional ontology and KG engineering often suffers from scope creep, semantic
 
 ### Phase 5: Evaluation & Metadata
 - **Quantitative Evaluation**:
-  - Calculate basic statistics (triples, entities, relations, shared genes, resolution rate).
-  - Calculate source completeness / missing-value rates per column.
-  - Calculate entity connectivity (connected / total * 100%).
+  - Fix the sets the formulas of the guide count (decisions V1–V8).
+  - Calculate the KG statistics (triples, instances, links, external links, shared genes).
+  - Calculate purpose, language and knowledge coverage.
+  - Calculate the connectivity matrix, EC and PC (plus normalized values), sparsity, and the connectivity during construction.
 - **Competency Query Evaluation**:
-  - Execute SPARQL templates for CQ1–CQ4 against synthetic test fixtures and production KG.
+  - Run the SPARQL query of every CQ and sub-CQ on the KG in GraphDB and check the answers against the sources.
 - **Metadata Generation**:
   - Fill the project, language and knowledge metadata spreadsheets with the fields of the course examples (plus the KG and the source datasets).
   - Prepare them for the LiveKnowledge and LiveData catalogs (spreadsheets, not RDF).

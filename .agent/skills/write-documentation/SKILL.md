@@ -54,7 +54,6 @@ The documentation follows the **iTelos methodology** developed by the KnowDive /
 - **Appendix A Questionnaire Rubric**: [appendix_a_guide.md](./references/appendix_a_guide.md) — Scoring guide for the Common Frequency Scale (CFS) across all 6 phases.
 - **Helper Scripts**:
   - [compile_report.py](./scripts/compile_report.py) — Automates the multi-pass XeLaTeX + BibTeX build pipeline with environment path resolution.
-  - [extract_metrics_to_latex.py](./scripts/extract_metrics_to_latex.py) — Converts `Evaluation/graph_statistics.json` into LaTeX tables; missing values are emitted as TODO markers.
   - [validate_documentation.py](./scripts/validate_documentation.py) — Audits LaTeX files for unreplaced placeholders, missing tables, forbidden claims, and incomplete survey answers.
   - [check_compilation.py](./scripts/check_compilation.py) — Checks LaTeX syntax, citation keys, and environment balancing.
 
@@ -82,9 +81,9 @@ Before writing any text, inspect the actual artifacts produced in the project re
    - `Phase 2 - Language Definition`: user decisions (chosen LTLO, prefixes), Language Resource Table (`language_resource_table.csv`), language teleontology OWL file, data-quality summary per dataset.
    - `Phase 3 - Knowledge Definition`: Ontology fragments/atoms, Knowledge Teleontology alignment, data shape alignment.
    - `Phase 4 - Entity Definition`: Single-dataset and multi-dataset Karma/RDFLib mappings, deterministic URI policy, resolution audit (`gene_symbol_resolution.csv`).
-   - `Evaluation`: Basic graph statistics (`graph_statistics.json`), validation checks (`validation_summary.json`), entity connectivity, SPARQL query results (Q1–Q4).
+   - `Evaluation`: decisions V1–V8 (`00_decisions.md`), KG statistics (`01_kg_statistics.md`), coverage (`02_coverage.md`), connectivity, sparsity and construction stages (`03_data_layer.md`), execution of the 12 CQs (`04_query_execution.md`); the values come from `results/kg_statistics.json` and `results/source_fields.json`, written by `src/kg_statistics.py` and `src/source_fields.py`.
    - `Metadata`: resource catalog metadata tables (`.xlsx` and `.csv`: project, language, knowledge teleology, KG, source datasets).
-3. If Phase 5 has run, generate the evaluation tables with `python .agent/skills/write-documentation/scripts/extract_metrics_to_latex.py --json-path Evaluation/graph_statistics.json`.
+3. Take the evaluation values from the Markdown files and the JSON results of `Evaluation/`; do not recompute them in the report.
 
 ### Stage 2: Master Document Setup (`main.tex`)
 
@@ -98,7 +97,7 @@ Edit [Documentation/knowdive-files/main.tex](../../../Documentation/knowdive-fil
    - Motivation: Providing biological context (pathways, marker genes, cell types) for interpreting spatial transcriptomics data.
    - Methodology: The iTelos methodology (stratified approach: language, knowledge, data layers).
    - Scope: Four entity types (`Gene`, `Pathway`, `CellType`, `Disease`), three biological object properties (`participates_in`, `is_marker_for`, `observed_in`).
-   - Key Results: HGNC-grounded normalization, SPARQL competency query satisfaction, and graph connectivity.
+   - Key Results: HGNC-grounded normalization, coverage of the purpose, CQs answered by SPARQL queries, and connectivity and sparsity of the KG (values from `Evaluation/`).
 
 ### Stage 3: Draft Narrative Sections (`S1.tex` to `S6.tex`)
 
@@ -172,15 +171,14 @@ Guide: `docs/2_language_definition.pdf` (worked examples: Oncovirus KG'25, slide
 ### Stage 4: Evaluation & Metadata (`S7.tex` and `S8.tex`)
 
 #### Section 7: Evaluation (`S7.tex`)
-1. **Final KG Statistics**: Triple count, instances per eType (`Gene`, `Pathway`, `CellType`, `Disease`), assertions per relation (`participates_in`, `is_marker_for`, `observed_in`), MONDO resolution rate, shared genes, HGNC resolution rate.
-2. **Knowledge Layer Evaluation**: Ontological consistency, CQ coverage, schema validation. The Phase 5 questionnaire also lists coverage metrics (CQs vs dataset, dataset vs CQs, language-definition coverage, knowledge-definition coverage); the example report shows them as ratios such as |ETypes in CQs ∩ ETypes in datasets| / |ETypes in CQs|. Report them only if they were actually computed in `Evaluation/`, with their formula written out.
-3. **Data Layer Evaluation**:
-   - Missing-value rate / source completeness table for raw vs processed datasets.
-   - Entity connectivity: Formula $\frac{\text{Connected Entities}}{\text{Total Entities}} \times 100\%$, reported overall and per eType. This is the project's operational definition (the project instructions §10.3); it differs from the entity connectivity of the example report and must not be presented as the same metric.
-4. **Query Execution**:
-   - Formal evaluation of SPARQL implementations for CQ1–CQ4.
-   - Synthetic test graph results (positive, no-match, empty list handling) vs real-data smoke test results.
-   - Query test success rate ($\frac{\text{Passed}}{\text{Total}} \times 100\%$).
+The metrics follow the course guide (`docs/6_evaluation_metadata.pdf`); the sets they count are fixed by the decisions V1–V8 in `Evaluation/00_decisions.md`, given as a table at the start of the section.
+1. **Final KG Statistics**: instance triples, instances per EType (`Gene`, `Pathway`, `CellType`, `Disease`), links per relation (`participatesIn`, `isMarkerFor` and its two sub-properties, `observedIn`), external `rdfs:seeAlso` links, shared genes, HGNC resolution of the source symbols (from `01_kg_statistics.md`).
+2. **Knowledge Layer Evaluation**: structural consistency (the Phase 3 and Phase 4 checks), then the coverage metrics of the guide with their formulas: purpose coverage ($Cov_E^{CQ}$, $Cov_E^{DS}$, $Cov_P^{CQ}$, $Cov_P^{DS}$), language coverage against the reference language teleontology ($Cov_{ET}$, $Cov_{OPT}$, $Cov_{DPT}$), knowledge coverage of the knowledge atoms (from `02_coverage.md`).
+3. **Data Layer Evaluation** (from `03_data_layer.md`):
+   - Connectivity matrix (diagonal: data property values; off-diagonal: object property values), $EC(X)$, $PC(X)$, $EC(KG)$, $PC(KG)$ as in the guide, and their normalized values (V6).
+   - Sparsity: empty cells over all (instance, data property) cells.
+   - Connectivity during construction, stage by stage (V8).
+4. **Query Execution** (from `04_query_execution.md`): every CQ and sub-CQ with its example input and result in GraphDB, the share of CQs written as SPARQL and fully answered, the checks of answers against the sources, and the limits.
 5. **Qualitative Evaluation**: Issues, highlights, and LLM usage remarks.
 
 #### Section 8: Metadata (`S8.tex`)

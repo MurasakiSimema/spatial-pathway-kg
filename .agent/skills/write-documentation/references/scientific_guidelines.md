@@ -98,7 +98,7 @@ Every source gene symbol must be classified into exactly one of five explicit ca
 ### Query 4: Shared Genes between Activated and Suppressed Pathway Groups
 - **Input**: Two externally supplied lists: activated pathways and suppressed pathways.
 - **Output**: Genes participating in at least one pathway from each group.
-- **Boundary Rule**: The KG does not infer activation/suppression. If either list is empty, the query wrapper must return an empty result safely without executing an invalid query.
+- **Boundary Rule**: The KG does not infer activation/suppression. The two lists are inputs of the query (its `VALUES` block), from an upstream analysis; the example lists in the queries are not results. With an empty list the query returns no rows.
 
 ---
 

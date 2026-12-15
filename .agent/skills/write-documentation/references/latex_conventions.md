@@ -89,9 +89,9 @@ Use `tabularx` with `X` columns for wrapped text (the values below are layout ex
 \begin{tabularx}{\linewidth}{|l|X|r|}
 \hline
 \textbf{Metric} & \textbf{Operational Definition} & \textbf{Value} \\ \hline
-Total Triples & Total distinct RDF triples in production graph & 48,291 \\ \hline
-Gene Entities & Distinct human genes normalized via HGNC & 4,120 \\ \hline
-Resolution Rate & Resolved symbols / valid distinct source symbols & 96.4\% \\ \hline
+Instance triples & RDF triples of the instances, teleology excluded & 48,291 \\ \hline
+Gene & Instances of \texttt{tpkg:Gene} & 4,120 \\ \hline
+Sparsity & Empty (instance, data property) cells / all cells & 0.004 \\ \hline
 \end{tabularx}
 \caption{Knowledge Graph Final Information Statistics}
 \label{tab:kg-stats}
@@ -99,29 +99,28 @@ Resolution Rate & Resolved symbols / valid distinct source symbols & 96.4\% \\ \
 ```
 
 ### 3.2 Code Listings (SPARQL & Turtle)
-Use the `listings` package. Copy queries verbatim from `Evaluation/queries/*.rq`; the prefix and property names below are only an example (use the namespace actually configured in the project):
+Use the `listings` package. Copy queries verbatim from `Phase 4 - Entity Definition/graphdb/queries/*.rq`. `listings` has no SPARQL language definition, so set the style by hand; `float=htbp` keeps a short listing on one page:
 ```latex
-\begin{lstlisting}[language=SPARQL, caption={Query 1: Retrieving genes in a Hallmark pathway}, label={lst:q1}]
-PREFIX : <https://w3id.org/spatial-kg/>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT DISTINCT ?gene ?hgncId ?symbol ?name WHERE {
-  ?gene a :Gene ;
-        :participates_in ?pathway .
-  ?pathway :hasHallmarkId "HALLMARK_HYPOXIA" .
-  OPTIONAL { ?gene :hgncId ?hgncId . }
-  OPTIONAL { ?gene :approvedSymbol ?symbol . }
-  OPTIONAL { ?gene :approvedName ?name . }
+\begin{lstlisting}[float=htbp, basicstyle=\ttfamily\scriptsize, frame=single, breaklines=true,
+                   columns=fullflexible, caption={SPARQL query of CQ1.2}, label={lst:cq1-2}]
+PREFIX tpkg: <http://knowdive.disi.unitn.it/etype#>
+SELECT ?symbol ?hgncId ?name
+WHERE {
+  VALUES ?hallmarkId { "HALLMARK_COMPLEMENT" }
+  ?pathway tpkg:hallmarkId ?hallmarkId .
+  ?gene tpkg:participatesIn ?pathway ; tpkg:approvedSymbol ?symbol ;
+        tpkg:hgncId ?hgncId ; tpkg:approvedName ?name .
 }
 \end{lstlisting}
 ```
 
 ### 3.3 Mathematical Formulas
-Always use standard math environments (`equation`, `align*`, or `\[ ... \]`):
+Always use standard math environments (`equation`, `align*`, `gather*` or `\[ ... \]`). With the 12 pt Arial of the class, two fractions with long set names do not fit on one line: put one formula per line in `gather*`, separated by `\\` (check the log for "Overfull \hbox"):
 ```latex
-\[
-\text{Entity Connectivity (\%)} = \frac{|\mathcal{E}_{\text{connected}}|}{|\mathcal{E}_{\text{total}}|} \times 100\%
-\]
+\begin{gather*}
+EC(X) = \frac{\sum_{Y \neq X} (X,Y)}{OP(X)}, \qquad PC(X) = \frac{(X,X)}{DP(X)} \\
+EC(KG) = \sum_X EC(X), \qquad PC(KG) = \sum_X PC(X)
+\end{gather*}
 ```
 
 ### 3.4 Citations & Bibliography

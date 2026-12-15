@@ -31,7 +31,7 @@ This guide specifies the exact structure, mandatory subsections, LaTeX table str
     1. Purpose: providing biological context for spatial transcriptomics interpretation by linking human genes to MSigDB Hallmark pathways and CellMarker cell-type markers.
     2. Methodology: iTelos purpose-driven, stratified engineering (language, knowledge, data layers).
     3. Technical architecture: RDF/OWL, RDFLib ingestion, SPARQL 1.1 query interface.
-    4. Key results: HGNC gene normalization, query test success rate, graph connectivity and completeness, using the values in `Evaluation/`.
+    4. Key results: HGNC gene normalization, coverage of the purpose, CQs answered, connectivity and sparsity, using the values in `Evaluation/`.
 
 ---
 
@@ -229,35 +229,26 @@ Map data values to knowledge structures, mint deterministic entity URIs, resolve
 Provide comprehensive quantitative, ontological, data-quality, and query-based evaluation of the resulting Knowledge Graph.
 
 ### Mandatory Content
-1. **Final KG Information Statistics**:
-   - Summary table generated from `Evaluation/graph_statistics.json`:
-     - Total RDF Triples.
-     - Distinct Subjects and Objects.
-     - Entity instance counts: `Gene`, `Pathway`, `CellType`, `Disease`.
-     - Object property assertions: `participates_in`, `is_marker_for`.
-     - Total unique symbols in MSigDB vs CellMarker.
-     - Shared genes across MSigDB and CellMarker (by HGNC ID).
-     - HGNC Resolution Rate:
-       $$\text{Resolution Rate} = \frac{\text{Distinct Valid Symbols Resolved to HGNC}}{\text{Total Distinct Valid Source Symbols}} \times 100\%$$
-2. **Knowledge Layer Evaluation**:
-   - Structural consistency: class hierarchy, domain/range adherence, absence of dangling references.
-   - Competency Question coverage: which CQs are answerable by the implemented queries (as measured).
-   - Coverage metrics listed in the Phase 5 questionnaire (CQs vs dataset, dataset vs CQs, language-definition and knowledge-definition coverage), only if computed in `Evaluation/`, each with its formula written out (the example report uses ratios such as $|E_{CQ} \cap E_{DS}| / |E_{CQ}|$).
-3. **Data Layer Evaluation**:
-   - **Source-data completeness / missing-value rates**:
-     $$\text{Missing-value rate} = \frac{\text{Missing values in column}}{\text{Total records parsed}} \times 100\%$$
-     $$\text{Field completeness} = 100\% - \text{Missing-value rate}$$
-     Reported for required columns vs optional columns (e.g., Cell Ontology ID).
-   - **Entity Connectivity**:
-     $$\text{Entity Connectivity} = \frac{\text{Distinct Connected Entities (Gene, Pathway, CellType, Disease)}}{\text{Total Entities (Gene, Pathway, CellType, Disease)}} \times 100\%$$
-     Reported overall and per entity type, with the number of isolated entities per type as measured.
-4. **Query Execution & Competency Validation**:
-   - Evaluation of CQ1, CQ2, CQ3, CQ4.
-   - Execution over:
-     - Synthetic test graph with known ground truth (positive, no-match, empty list tests).
-     - Real-data smoke tests on the production KG.
-   - Query test success rate:
-     $$\text{Query Success Rate} = \frac{\text{Passed Test Cases}}{\text{Total Test Cases}} \times 100\%$$
+The metrics are those of the course guide (`docs/6_evaluation_metadata.pdf`); the sets they count are fixed by the decisions V1–V8 (`Evaluation/00_decisions.md`), given as a table at the start of the section. All values come from the Markdown files and the JSON results of `Evaluation/`.
+1. **Final KG Statistics** (`01_kg_statistics.md`):
+   - Instance triples (the teleology triples are not counted; say so).
+   - Instances per EType: `Gene`, `Pathway`, `CellType`, `Disease`.
+   - Links per relation: `participatesIn`, `isMarkerFor` (with `isReportedMarkerFor` and `isPredictedMarkerFor`), `observedIn`; external `rdfs:seeAlso` links per target.
+   - Shared genes between MSigDB Hallmark and CellMarker (by HGNC ID), isolated instances, HGNC resolution of the distinct source symbols (from Phase 2).
+2. **Knowledge Layer Evaluation** (`02_coverage.md`):
+   - Structural consistency: the checks of Phase 3 (teleology, test graph) and Phase 4 (full KG).
+   - Purpose coverage, with formulas: $Cov_E^{CQ} = |E_{CQ} \cap E_{DS}| / |E_{CQ}|$, $Cov_E^{DS} = |E_{CQ} \cap E_{DS}| / |E_{DS}|$, and the same for properties ($Cov_P^{CQ}$, $Cov_P^{DS}$).
+   - Language coverage: share of ETypes, object properties and data properties aligned to the reference language teleontology ($Cov_{ET}$, $Cov_{OPT}$, $Cov_{DPT}$).
+   - Knowledge coverage: share of the knowledge atoms of the purpose present in the teleology.
+3. **Data Layer Evaluation** (`03_data_layer.md`):
+   - Connectivity matrix: cell $(X,X)$ = data property values of the instances of $X$, cell $(X,Y)$ = object property values from $X$ to $Y$.
+   - $EC(X) = \sum_{Y \neq X}(X,Y) / OP(X)$, $PC(X) = (X,X) / DP(X)$, $EC(KG) = \sum_X EC(X)$, $PC(KG) = \sum_X PC(X)$, plus the normalized values (share of instance–property pairs with at least one value, V6).
+   - Sparsity = empty (instance, data property) cells / all cells.
+   - Connectivity during construction, one row per stage (V8).
+4. **Query Execution** (`04_query_execution.md`):
+   - Every CQ and sub-CQ (12) with its example input and its result in GraphDB.
+   - Share of CQs written as SPARQL and share fully answered; answers checked against the sources.
+   - At least one query as a listing and GraphDB screenshots; the limits of the answers.
 5. **Qualitative Evaluation**:
    - Highlights, unexpected findings, and remarks on LLM usage in Phase 5.
 
