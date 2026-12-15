@@ -8,7 +8,7 @@
 | Prefix | Namespace | Used for |
 |---|---|---|
 | `tpkg:` | `http://knowdive.disi.unitn.it/etype#` | classes and properties (L2) |
-| — | `http://knowdive.disi.unitn.it/tpkg/` | instances (K4) and the dataset resource |
+| — | `http://knowdive.disi.unitn.it/tpkg/` | instances (K4) |
 | `obo:` | `http://purl.obolibrary.org/obo/` | CL and MONDO references |
 | — | `https://www.genenames.org/data/gene-symbol-report/hgnc_id/` | HGNC references (K5) |
 
@@ -67,11 +67,3 @@ do not state that the local resource and the external one are the same. `owl:sam
 A link is built only from an ID that passed its format check. A CellType has as many CL links
 as CL IDs (CellMarker can give several); the CL concept is the general cell type, while our
 CellType is qualified by context, so the link does not mean identity.
-
-## 2.4 Dataset resource
-
-The KG is described by one resource, `http://knowdive.disi.unitn.it/tpkg/dataset`, typed
-`void:Dataset`, with Dublin Core terms (`dcterms:title`, `dcterms:description`,
-`dcterms:created`, `dcterms:source`) and VoID statistics (`void:triples`, …) only with their
-defined meaning. Its full content is written in Phase 5 (Metadata); the test graph already
-has the dataset resource with title, description, date and triple count.

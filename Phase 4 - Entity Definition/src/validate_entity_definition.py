@@ -23,7 +23,7 @@ from rdflib.namespace import OWL
 
 from build_kg import OUT_DIR, SUMMARY, TELEOLOGY, out_name, sha256
 from common import PROCESSED, ROOT
-from kg_vocabulary import DATA_BASE, DATASET_URI, TPKG, celltype_uri, disease_uri, gene_uri, pathway_uri
+from kg_vocabulary import DATA_BASE, TPKG, celltype_uri, disease_uri, gene_uri, pathway_uri
 
 TEST_GRAPH = ROOT / "Phase 3 - Knowledge Definition" / "test_graph.ttl"
 REPORT = OUT_DIR / "kg_validation_summary.json"
@@ -201,9 +201,8 @@ check("no instance without links", not isolated,
       ", ".join(f"{k.n3()}={v}" for k, v in isolated.items()))
 
 test = Graph().parse(TEST_GRAPH, format="turtle")
-test_data = {t for t in test if t[0] != DATASET_URI}
-missing = test_data - kg_data - marker_graph
-check("the Phase 3 test graph (without its dataset resource) is contained in the KG", not missing,
+missing = set(test) - kg_data - marker_graph
+check("the Phase 3 test graph is contained in the KG", not missing,
       f"{len(missing)} test triples missing")
 
 totals = defaultdict(int)

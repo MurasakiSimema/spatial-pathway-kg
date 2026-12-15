@@ -104,8 +104,8 @@ Every source gene symbol must be classified into exactly one of five explicit ca
 
 ## 5. Metadata Rules
 
-- Use Dublin Core Terms (`dcterms`) and VoID only with their standard semantics.
+- The metadata are spreadsheet tables (Field / Value) in `Metadata/`, as in the course guide and the example projects; they are not written in RDF.
 - Do not invent author, license, or creation dates:
-  - If a creator is listed, model as an Agent resource or document in the handover.
+  - Use the values in `Metadata/src/build_metadata.py` or given by the user.
   - If a license is unknown, report it as unstated; do not invent CC-BY or MIT.
-- For VoID statistics, clearly specify whether ontology schema terms and metadata nodes are included in `void:triples` or `void:entities`.
+- When a metadata field gives a count (triples, entities), say whether the teleology triples are included, as the KG files contain both.

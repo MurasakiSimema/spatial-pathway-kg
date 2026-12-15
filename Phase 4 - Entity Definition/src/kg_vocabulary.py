@@ -16,12 +16,10 @@ ONTOLOGY_IRI = URIRef("http://knowdive.disi.unitn.it/etype")
 # Instances (decision K4): one path per entity type under one base
 DATA_BASE = "http://knowdive.disi.unitn.it/tpkg/"
 DATA = Namespace(DATA_BASE)
-DATASET_URI = URIRef(DATA_BASE + "dataset")
 
 # External namespaces used only for references (rdfs:seeAlso)
 OBO = Namespace("http://purl.obolibrary.org/obo/")
 HGNC_LINK_BASE = "https://www.genenames.org/data/gene-symbol-report/hgnc_id/"  # decision K5 (+ full HGNC ID)
-VOID = Namespace("http://rdfs.org/ns/void#")
 
 HGNC_ID_RE = re.compile(r"^HGNC:(\d+)$")
 HALLMARK_ID_RE = re.compile(r"^HALLMARK_[A-Z0-9_]+$")

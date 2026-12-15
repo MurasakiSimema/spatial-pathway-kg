@@ -83,7 +83,7 @@ Before writing any text, inspect the actual artifacts produced in the project re
    - `Phase 3 - Knowledge Definition`: Ontology fragments/atoms, Knowledge Teleontology alignment, data shape alignment.
    - `Phase 4 - Entity Definition`: Single-dataset and multi-dataset Karma/RDFLib mappings, deterministic URI policy, resolution audit (`gene_symbol_resolution.csv`).
    - `Evaluation`: Basic graph statistics (`graph_statistics.json`), validation checks (`validation_summary.json`), entity connectivity, SPARQL query results (Q1–Q4).
-   - `Metadata`: DC Terms, VoID statistics, resource catalog definitions.
+   - `Metadata`: resource catalog metadata tables (`.xlsx` and `.csv`: project, language, knowledge teleology, KG, source datasets).
 3. If Phase 5 has run, generate the evaluation tables with `python .agent/skills/write-documentation/scripts/extract_metrics_to_latex.py --json-path Evaluation/graph_statistics.json`.
 
 ### Stage 2: Master Document Setup (`main.tex`)
@@ -188,9 +188,10 @@ Guide: `docs/2_language_definition.pdf` (worked examples: Oncovirus KG'25, slide
    - Language resources metadata (lexical terms, glosses, UKC IDs).
    - Knowledge resources metadata (teleology ontology, atoms).
    - Data resources metadata (raw files, sources, retrieval dates, licenses).
-   - KG metadata (Dublin Core Terms: title, description, created, source, creator, license; VoID statistics: `void:triples`, `void:entities`, `void:classes`, `void:properties`).
-   - Present each group as a two-column Field / Value table, as in the example report (project, language, knowledge metadata). Only fill fields whose value is in `Metadata/` or given by the user.
-2. **Catalog Distribution Plan**: Publication via DataScientia LiveKnowledge catalog, institutional repositories, and open data portals.
+   - KG metadata (same fields as the knowledge metadata: title, description, resources, keywords, publisher, creator, date, version, type, level, license).
+   - Present each group as a two-column Field / Value table, as in the example reports (project, language, knowledge metadata). Only fill fields whose value is in `Metadata/` or given by the user.
+   - The metadata are spreadsheet tables (`Metadata/*.xlsx` and the same values in `Metadata/*.csv`), written by `Metadata/src/build_metadata.py`. They are not written in RDF: neither the course guide nor the example projects ask for it.
+2. **Catalog Distribution Plan**: language and knowledge metadata for the DataScientia LiveKnowledge catalog, project metadata for the LiveData catalog; the files they point to are in the GitHub repository and in its release `kg-v1.0`.
 3. **Qualitative Evaluation**: Notes on LLM usage and metadata integrity.
 
 ---

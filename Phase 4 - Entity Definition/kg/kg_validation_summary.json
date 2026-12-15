@@ -323,7 +323,7 @@
       "detail": ""
     },
     {
-      "check": "the Phase 3 test graph (without its dataset resource) is contained in the KG",
+      "check": "the Phase 3 test graph is contained in the KG",
       "passed": true,
       "detail": "0 test triples missing"
     }

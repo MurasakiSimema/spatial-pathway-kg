@@ -19,7 +19,7 @@ from rdflib import OWL, RDF, RDFS, XSD, BNode, Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS
 
 from common import PROCESSED
-from kg_vocabulary import (CELLTYPE_SEP, DATA_BASE, DATASET_URI, HGNC_LINK_BASE, OBO, ONTOLOGY_IRI,
+from kg_vocabulary import (CELLTYPE_SEP, DATA_BASE, HGNC_LINK_BASE, OBO, ONTOLOGY_IRI,
                            TPKG, celltype_uri, disease_uri, gene_uri, pathway_uri)
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -107,7 +107,7 @@ check("no instances in the teleology",
 # ---------------------------------------------------------------- 2. test graph
 tg = Graph().parse(P3 / "test_graph.ttl", format="turtle")
 classes = terms["classes"]
-inst = {s: set(tg.objects(s, RDF.type)) & classes for s in tg.subjects(RDF.type, None) if s != DATASET_URI}
+inst = {s: set(tg.objects(s, RDF.type)) & classes for s in tg.subjects(RDF.type, None)}
 check("every instance has exactly one EType", all(len(v) == 1 for v in inst.values()), f"{len(inst)} instances")
 typed = {s: next(iter(v)) for s, v in inst.items() if len(v) == 1}
 
@@ -117,13 +117,8 @@ bad = [str(s) for s, c in typed.items() if not re.fullmatch(re.escape(DATA_BASE)
 check("instance URIs follow the URI policy", not bad, "; ".join(bad))
 
 allowed = terms["object properties"] | terms["data properties"] | {RDF.type, RDFS.label, RDFS.seeAlso}
-meta = {DCTERMS.title, DCTERMS.description, DCTERMS.created, URIRef("http://rdfs.org/ns/void#triples")}
 bad = []
 for s, p, o in tg:
-    if s == DATASET_URI:
-        if p not in meta | {RDF.type}:
-            bad.append(f"dataset: {p}")
-        continue
     if p not in allowed:
         bad.append(f"unknown predicate {p}")
         continue

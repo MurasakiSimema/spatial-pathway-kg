@@ -54,7 +54,7 @@ Traditional ontology and KG engineering often suffers from scope creep, semantic
 | `Phase 3 - Knowledge Definition/` | Phase 3: Knowledge Definition | Section 5 (`S5.tex`) | Composed teleology ontology atoms, Knowledge Teleontology alignment, data shape constraints. |
 | `Phase 4 - Entity Definition/` | Phase 4: Entity Definition | Section 6 (`S6.tex`) | Karma R2RML models, RDFLib ingestion scripts, HGNC resolution table, Turtle serialization (`.ttl`). |
 | `Evaluation/` | Phase 5: Evaluation | Section 7 (`S7.tex`) | `graph_statistics.json`, `validation_summary.json`, entity connectivity, SPARQL query results (Q1–Q4). |
-| `Metadata/` | Phase 5: Metadata | Section 8 (`S8.tex`) | DC Terms, VoID statistics, resource catalog metadata tables. |
+| `Metadata/` | Phase 5: Metadata | Section 8 (`S8.tex`) | Resource catalog metadata tables (`.xlsx` and `.csv`). |
 | Post-Evaluation Analysis | Phase 6: Conclusion | Section 9 (`S9.tex`) | Schedule audit, purpose satisfaction analysis, open issues, future work. |
 | All Phases | Transversal | Appendix A (`secA-Appendix.tex`) | LLM questionnaire answered across all 6 phases using the CFS scale. |
 | Technical Handover | Transversal | Appendix B (`secB-Appendix.tex`) | SPARQL `.rq` files, schema listings, sample query tables. |
@@ -114,8 +114,8 @@ Traditional ontology and KG engineering often suffers from scope creep, semantic
 - **Competency Query Evaluation**:
   - Execute SPARQL templates for CQ1–CQ4 against synthetic test fixtures and production KG.
 - **Metadata Generation**:
-  - Compile Dublin Core Terms and VoID statistics.
-  - Prepare metadata packages for catalog distribution.
+  - Fill the project, language and knowledge metadata spreadsheets with the fields of the course examples (plus the KG and the source datasets).
+  - Prepare them for the LiveKnowledge and LiveData catalogs (spreadsheets, not RDF).
 
 ### Phase 6: Conclusion & Open Problems
 - Review project execution vs timeline.

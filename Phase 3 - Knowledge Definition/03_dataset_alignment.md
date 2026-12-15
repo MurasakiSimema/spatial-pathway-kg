@@ -67,7 +67,7 @@ these entities.
 | `participatesIn` | 5 |
 | `isMarkerFor` (reported / predicted) | 5 (1 / 4) |
 | `observedIn` | 2 |
-| Triples (with the dataset resource) | 102 |
+| Triples | 97 |
 
 ## 3.3 Checks
 

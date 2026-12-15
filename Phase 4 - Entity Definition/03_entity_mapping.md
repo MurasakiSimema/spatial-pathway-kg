@@ -70,8 +70,8 @@ files: 62 checks, 62 passed (details in `kg/kg_validation_summary.json`).
   `isMarkerFor` = 101,897 reported + 771,879 predicted); every link joins instances of its domain
   and range EType that are defined in the entity files; every `isMarkerFor` link has exactly one
   sub-property and every sub-property link has its parent.
-- Whole KG (2): no instance without links; the Phase 3 test graph (without its dataset resource,
-  E5) is contained in the KG, so the full build and the tested sample agree.
+- Whole KG (2): no instance without links; the Phase 3 test graph is contained in
+  the KG, so the full build and the tested sample agree.
 
 The build is also deterministic: two runs gave files with the same SHA-256.
 

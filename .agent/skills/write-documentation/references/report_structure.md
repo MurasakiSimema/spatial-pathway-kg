@@ -273,15 +273,11 @@ Describe metadata for all intermediate and final project assets, ensuring FAIR c
    - *Language Resources Metadata*: Language terms, lexical definitions, UKC concepts.
    - *Knowledge Resources Metadata*: OWL ontology schema, atom definitions.
    - *Data Resources Metadata*: Raw source filenames, retrieval dates, source URLs, licensing constraints.
-   - *KG Dataset Metadata*: Embedded Turtle dataset node using:
-     - `dcterms:title`, `dcterms:description`, `dcterms:created`, `dcterms:source`.
-     - `dcterms:creator` (Agent resource), `dcterms:license`.
-     - `owl:versionInfo`.
-     - VoID properties: `void:triples`, `void:entities`, `void:classes`, `void:properties`, `void:distinctSubjects`, `void:distinctObjects`.
-   - Present each group as a Field / Value table (the example report has "Project Metadata", "Language Metadata", "Knowledge Metadata" tables). Leave out or mark TODO any field whose value is not in `Metadata/` or given by the user.
+   - *KG Metadata*: the same fields as the knowledge metadata (sheet "Knowledge Graph" of `knowledge_metadata.xlsx`, `kg_metadata.csv`). The metadata are tables, not RDF (neither the course guide nor the example projects ask for RDF).
+   - Present each group as a Field / Value table (the example reports have "Project Metadata", "Language Metadata", "Knowledge Metadata" tables). Leave out or mark TODO any field whose value is not in `Metadata/` or given by the user.
 2. **Catalog Distribution Plan**:
-   - Target repositories: DataScientia LiveKnowledge catalog, Zenodo, GitHub.
-   - Packaging of metadata tables as Excel/CSV for LiveKnowledge compatibility.
+   - Language and knowledge metadata for the DataScientia LiveKnowledge catalog, project metadata for the LiveData catalog; the resources themselves in the GitHub repository and its release `kg-v1.0`.
+   - Metadata packaged as Excel files (as in the example projects) and as CSV files with the same values.
 3. **Qualitative Evaluation**:
    - Metadata validation results and remarks on LLM usage.
 

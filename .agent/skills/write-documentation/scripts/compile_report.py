@@ -69,6 +69,20 @@ def main():
     env["BIBINPUTS"] = f"{knowdive_dir}{sep}{sep}"
     env["BSTINPUTS"] = f"{knowdive_dir}{sep}{sep}"
 
+    pdf_path = os.path.join(doc_dir, "main.pdf")
+
+    # A PDF open in a viewer that locks it (e.g. a browser on Windows) cannot be
+    # overwritten: xelatex then ends without writing it and the old PDF stays.
+    if os.path.exists(pdf_path):
+        try:
+            with open(pdf_path, "r+b"):
+                pass
+        except OSError:
+            print(f"[X] ERROR: {pdf_path} is open in another program and cannot be "
+                  "overwritten. Close it and run the build again.", file=sys.stderr)
+            sys.exit(1)
+    old_mtime = os.path.getmtime(pdf_path) if os.path.exists(pdf_path) else None
+
     # Step 1: Initial xelatex pass
     print("\n--- Pass 1: Initial XeLaTeX compilation ---")
     cmd_pass1 = [xelatex_bin, "-interaction=nonstopmode", main_tex]
@@ -88,13 +102,19 @@ def main():
     print("--- Pass 4: Final XeLaTeX pass (table of contents & page count) ---")
     res_final = subprocess.run(cmd_pass1, cwd=doc_dir, env=env, capture_output=True, text=True)
 
-    pdf_path = os.path.join(doc_dir, "main.pdf")
-    if os.path.exists(pdf_path):
+    output = (res_final.stdout or "") + (res_final.stderr or "")
+    written = os.path.exists(pdf_path) and (
+        old_mtime is None or os.path.getmtime(pdf_path) > old_mtime)
+    if written and "No output PDF file written" not in output:
         size_kb = os.path.getsize(pdf_path) / 1024
         print(f"\n[OK] Compilation SUCCEEDED!")
         print(f"PDF Output: {pdf_path} ({size_kb:.1f} KB)")
     else:
-        print(f"\n[X] Compilation FAILED. Check main.log in {doc_dir}", file=sys.stderr)
+        print(f"\n[X] Compilation FAILED: no new PDF was written. Check main.log in {doc_dir}",
+              file=sys.stderr)
+        for line in output.splitlines():
+            if line.startswith("!") or "fatal" in line.lower():
+                print("    " + line, file=sys.stderr)
         sys.exit(1)
 
     if args.clean:

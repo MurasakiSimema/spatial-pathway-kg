@@ -19,7 +19,7 @@
     "isReportedMarkerFor": 1,
     "isPredictedMarkerFor": 4,
     "observedIn": 2,
-    "triples": 102
+    "triples": 97
   },
   "uri_policy_on_processed_keys": {
     "Gene": {
