@@ -1,0 +1,18 @@
+﻿Field,Value
+Title,Transcriptomics Pathways KG
+Description,"The populated KG (iTelos Phase 4): 26,893 genes, 50 pathways, 12,460 cell types and 517 diseases, with 7,321 participatesIn, 873,776 isMarkerFor (each also written with isReportedMarkerFor or isPredictedMarkerFor) and 10,254 observedIn links; 2,104,970 instance triples plus the teleology."
+Resources,GitHub release kg-v1.0 (https://github.com/MurasakiSimema/spatial-pathway-kg/releases/tag/kg-v1.0): the 7 kg_*.ttl.gz files and karma_r2rml_models.zip (the same mapping as R2RML models made in Karma)
+URI (instances),http://knowdive.disi.unitn.it/tpkg/
+DatKeyword,"spatial transcriptomics, biological pathways, MSigDB Hallmark, cell type markers, CellMarker, HGNC, MONDO, knowledge graph, iTelos"
+DatPublisher,DataScientia Foundation
+DatDomain,Health
+DatCreator,Simone Bergonzi
+DatPublicationTimeStamp,2026-12-02
+DatLanguage,en
+DatVersion,v1.0
+LKDatType,RDF/Turtle Integrated Dataset
+DatOwner,Simone Bergonzi
+DatLevel,Instance Level (Knowledge Graph Data Layer)
+DatLicense,Creative Commons Attribution 4.0 International (CC BY 4.0); the source CellMarker 3.0 states no licence
+Sources,"kg_genes.ttl, kg_pathways.ttl, kg_pathway_gene.ttl, kg_cell_types.ttl, kg_cell_type_gene.ttl, kg_diseases.ttl, kg_cell_type_disease.ttl; built from MSigDB Hallmark v2026.2, HGNC, CellMarker 3.0 and MONDO 2026-11-03"
+Type,Biomedical Knowledge Graph

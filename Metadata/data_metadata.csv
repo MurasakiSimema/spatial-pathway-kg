@@ -1,0 +1,5 @@
+﻿Name,File,Version,DownloadDate,DownloadURL,SiteURL,License,Cite,Used for
+MSigDB Hallmark,h.all.v2026.2.Hs.symbols.gmt,v2026.2,2026-11-05,https://www.gsea-msigdb.org/gsea/msigdb/human/collections.jsp,https://www.gsea-msigdb.org/gsea/index.jsp,CC BY 4.0,liberzon2015molecular,"Pathway, participatesIn"
+HGNC,hgnc_complete_set.txt,no version field (downloaded 2026-11-05),2026-11-05,https://www.genenames.org/download/statistics-and-files/,https://www.genenames.org/,CC0 1.0,seal2026genenames,"Gene identity (HGNC ID, approved symbol and name)"
+CellMarker 3.0,human_cell_marker.txt,3.0,2026-11-05,https://bio-bigdata.hrbmu.edu.cn/CellMarker/#/download,https://bio-bigdata.hrbmu.edu.cn/CellMarker/#/home,not stated by the source,hu2026cellmarker,"CellType, isMarkerFor and its sub-properties, observedIn"
+MONDO (Mondo Disease Ontology),mondo.owl,2026-11-03,2026-11-13,https://mondo.monarchinitiative.org/pages/download/,http://purl.obolibrary.org/obo/mondo.owl,CC BY 4.0,vasilevsky2026mondo,"Disease identity (MONDO ID, label), matching of the CellMarker disease names"

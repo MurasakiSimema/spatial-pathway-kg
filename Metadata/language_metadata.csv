@@ -1,0 +1,27 @@
+﻿Field,Value
+Title,Transcriptomics Pathways KG - language teleontology
+Description,"Language teleontology of the KG (iTelos Phase 2): the terms of the KG domain language, each aligned to a concept of the UKC or of a reference ontology (NCIt, EFO, RO, EDAM), or defined as a new concept (TPKG26-01 to TPKG26-07)."
+Resources,"tpkg_language_teleontology.ttl (OWL, Turtle); language_resource_table.csv (Phase 2 - Language Definition, https://github.com/MurasakiSimema/spatial-pathway-kg)"
+Version,v1.0
+Prefix,tpkg
+URI (Namespace),http://knowdive.disi.unitn.it/etype#
+Publisher,DataScientia
+Annotator,Simone Bergonzi
+Owner,Simone Bergonzi
+License,Creative Commons Attribution 4.0 International (CC BY 4.0)
+Other Namespaces Reused,"rdfs, owl, xsd, dcterms"
+Generation DateTime,2026-11-18
+Language,en
+Translators,none
+Keywords,"spatial transcriptomics, biological pathways, MSigDB Hallmark, cell type markers, CellMarker, HGNC, MONDO, knowledge graph, iTelos"
+DatDomain,Health
+Validator,Simone Bergonzi
+Reference (Tele)ontology,UKC (ukc.datascientia.eu); NCIt 26.02d; EFO v3.96.0; Relation Ontology 2026-09-04; EDAM 1.25
+Reference UKC Version,"ukc.datascientia.eu, consulted on 2026-11-18 (no version number shown)"
+Format,"OWL 2, Turtle (.ttl)"
+Tool Used,Python script (rdflib) generating the file from the Language Resource Table; opens in Protege
+Key Classes,"Gene, Pathway, CellType, Disease"
+Key Object Properties,"participatesIn, isMarkerFor, isReportedMarkerFor, isPredictedMarkerFor, observedIn"
+Key Data Properties,"hgncId, approvedSymbol, approvedName, sourceSymbol, hgncResolutionMethod, hallmarkId, sourceUrl, cellName, tissueClass, diseaseCategory, tissueType, cellNameClass, cellOntologyId, mondoId, sourceDiseaseName (+ rdfs:label)"
+Project Page,Interpretation of Pathways from Spatial Transcriptomics (https://github.com/MurasakiSimema/spatial-pathway-kg)
+Type,Language teleontology (Namespace)

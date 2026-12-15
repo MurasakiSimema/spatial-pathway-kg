@@ -72,7 +72,7 @@ spatial-pathway-kg/
 │                                        # MONDO matching, language and knowledge teleology,
 │                                        # URI rules, mapping, test graph, KG build, validation) and tests
 ├── Evaluation/                          # Quantitative graph metrics & SPARQL CQ validation
-├── Metadata/                            # Resource catalog metadata (DC Terms, VoID)
+├── Metadata/                            # Resource catalog metadata (Excel and CSV tables)
 ├── .agent/                              # Automated agent skills & helper workflows
 ├── requirements.txt                     # Python dependencies
 └── README.md                            # Project overview and reference guide

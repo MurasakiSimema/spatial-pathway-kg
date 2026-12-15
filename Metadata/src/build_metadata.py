@@ -1,18 +1,22 @@
-"""Metadata of the project resources (Phase 5), written as Excel files.
+"""Metadata of the project resources (Phase 5), written as CSV and as Excel files.
 
 The fields follow the examples of the course guide (`docs/6_evaluation_metadata.pdf`,
 slides 53-58 and the Territory KG example, slides 77-78). The values come from the phase
 documents (cited next to each block). Writes, in `Metadata/`:
-  - project_metadata.xlsx    (the KG project, for the LiveData catalog)
-  - language_metadata.xlsx   (the language teleontology of Phase 2, for LiveKnowledge)
-  - knowledge_metadata.xlsx  (the knowledge teleology of Phase 3 and the KG of Phase 4)
-  - data_metadata.xlsx       (the four source datasets, from data/raw/SOURCES.md)
+  - project_metadata.csv / .xlsx              (the KG project, for the LiveData catalog)
+  - language_metadata.csv / .xlsx             (the language teleontology of Phase 2, for LiveKnowledge)
+  - knowledge_teleology_metadata.csv          (the knowledge teleology of Phase 3, for LiveKnowledge)
+  - kg_metadata.csv                           (the KG of Phase 4, for LiveKnowledge)
+  - knowledge_metadata.xlsx                   (the two above as two sheets)
+  - data_metadata.csv / .xlsx                 (the four source datasets, from data/raw/SOURCES.md)
 
+The CSV files are UTF-8 with a BOM, comma separated, so that they open correctly in Excel too.
 The .xlsx files are written with the standard library only (an .xlsx file is a zip of XML
-parts), so no extra package is needed.
+parts), so no extra package is needed. Both formats hold the same values.
 
 Run from the repository root:  python Metadata/src/build_metadata.py
 """
+import csv
 import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -47,7 +51,7 @@ PROJECT = [
                     "Trento."),
     ("Resources", f"KG files and Karma R2RML models: GitHub release kg-v1.0 "
                   f"({REPO}/releases/tag/kg-v1.0); project repository ({REPO})"),
-    ("License", LICENSE + "; the source CellMarker 3.0 states no licence (see data_metadata.xlsx)"),
+    ("License", LICENSE + "; the source CellMarker 3.0 states no licence (see data_metadata)"),
     ("Category", "Health"),
     ("Maintainer", AUTHOR),
     ("Maintainer Email", EMAIL),
@@ -243,8 +247,21 @@ def write_xlsx(path, sheets):
             z.writestr(f"xl/worksheets/sheet{i}.xml", sheet_xml(rows, widths))
 
 
+def write_csv(name, rows):
+    with open(OUT / name, "w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f).writerows(rows)
+    print("written", f"Metadata/{name}")
+
+
 def main():
     fv = lambda rows: [("Field", "Value")] + rows  # noqa: E731
+    # CSV: one file per resource
+    write_csv("project_metadata.csv", fv(PROJECT))
+    write_csv("language_metadata.csv", fv(LANGUAGE))
+    write_csv("knowledge_teleology_metadata.csv", fv(TELEOLOGY))
+    write_csv("kg_metadata.csv", fv(KG))
+    write_csv("data_metadata.csv", [DATA_HEADER] + DATA)
+    # Excel: the same values; the knowledge metadata as two sheets of one file
     write_xlsx(OUT / "project_metadata.xlsx", [("Project", fv(PROJECT), (26, 110))])
     write_xlsx(OUT / "language_metadata.xlsx", [("Language teleontology", fv(LANGUAGE), (26, 110))])
     write_xlsx(OUT / "knowledge_metadata.xlsx", [("Knowledge teleology", fv(TELEOLOGY), (26, 110)),

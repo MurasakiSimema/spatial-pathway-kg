@@ -1,0 +1,16 @@
+﻿Field,Value
+Title,Transcriptomics Pathways KG - knowledge teleology
+Description,"Knowledge teleology of the KG (iTelos Phase 3): 4 entity types (pairwise disjoint, directly under owl:Thing), 5 object properties with domain and range, 15 data properties with domain and datatype. No instances."
+Resources,"tpkg_knowledge_teleology.ttl (Phase 3 - Knowledge Definition, https://github.com/MurasakiSimema/spatial-pathway-kg)"
+DatKeyword,"spatial transcriptomics, biological pathways, MSigDB Hallmark, cell type markers, CellMarker, HGNC, MONDO, knowledge graph, iTelos"
+DatPublisher,DataScientia Foundation
+DatDomain,Health
+DatCreator,Simone Bergonzi
+DatPublicationTimeStamp,2026-11-25
+DatLanguage,en
+DatVersion,v1.0
+LKDatType,Teleology
+DatOwner,Simone Bergonzi
+DatLevel,Knowledge Level (L3-4)
+DatLicense,Creative Commons Attribution 4.0 International (CC BY 4.0)
+Type,Schema
